@@ -1,0 +1,31 @@
+From https://github.com/seereason/sr-extra/pull/8
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Sat, 28 Nov 2026 18:32:32 +0100
+Subject: [PATCH] fixing for recent Text
+
+--- a/Extra/Orphans.hs
++++ b/Extra/Orphans.hs
+@@ -14,8 +14,8 @@ import Data.Proxy (Proxy(Proxy))
+ import Data.SafeCopy (base, contain,
+                       SafeCopy(errorTypeName, getCopy, kind, putCopy, version))
+ import Data.Serialize.Get (label)
+-import Data.Text as T hiding (concat, intercalate)
+-import Data.Text.Lazy as LT hiding (concat, intercalate)
++import Data.Text as T hiding (concat, intercalate, show)
++import Data.Text.Lazy as LT hiding (concat, intercalate, show)
+ import Data.Time (UTCTime(..), Day(ModifiedJulianDay), TimeOfDay(..), timeOfDayToTime, DiffTime)
+ import Data.Typeable (Typeable)
+ import Data.UserId (UserId(..))
+--- a/Extra/Serialize.hs
++++ b/Extra/Serialize.hs
+@@ -42,8 +42,8 @@ import Data.SafeCopy (SafeCopy(..), safeGet, safePut)
+ import Data.Semigroup (Semigroup((<>)))
+ #endif
+ import Data.Serialize
+-import Data.Text as T hiding (concat, intercalate)
+-import Data.Text.Lazy as LT hiding (concat, intercalate)
++import Data.Text as T hiding (concat, intercalate, show)
++import Data.Text.Lazy as LT hiding (concat, intercalate, show)
+ import Data.Text.Encoding as TE
+ import Data.Text.Lazy.Encoding as TLE
+ import Data.Time (UTCTime(..), Day(ModifiedJulianDay), toModifiedJulianDay, DiffTime)
