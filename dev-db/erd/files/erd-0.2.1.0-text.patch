@@ -1,0 +1,16 @@
+From 47292d1c669632dbced86d173049b161724911b1 Mon Sep 17 00:00:00 2001
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Sat, 28 Nov 2026 18:05:34 +0100
+Subject: [PATCH] b
+
+--- a/src/Erd/Parse.hs
++++ b/src/Erd/Parse.hs
+@@ -9,7 +9,7 @@ import           Erd.ER
+ import           Control.Monad          (when)
+ import           Data.List              (find)
+ import           Data.Maybe
+-import           Data.Text.Lazy         hiding (find, map, reverse)
++import           Data.Text.Lazy         hiding (find, map, reverse, show)
+ import           Data.Text.Lazy.IO
+ import           System.IO              (Handle)
+ import           Text.Parsec

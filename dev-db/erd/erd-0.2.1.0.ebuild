@@ -15,7 +15,6 @@ SRC_URI="https://hackage.haskell.org/package/${P}/${P}.tar.gz"
 LICENSE="public-domain"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE=""
 
 RDEPEND=">=dev-haskell/gitrev-1.3.1:=
 	>=dev-haskell/graphviz-2999.20:= <dev-haskell/graphviz-2999.21:=
@@ -28,7 +27,10 @@ DEPEND="${RDEPEND}
 	test? ( >=dev-haskell/tasty-0.11
 		>=dev-haskell/tasty-hunit-0.9 )
 "
-PATCHES=("${FILESDIR}/${PN}-0.2.1.0-ghc-9.patch")
+PATCHES=(
+	"${FILESDIR}/${PN}-0.2.1.0-ghc-9.patch"
+	"${FILESDIR}/${PN}-0.2.1.0-text.patch"
+)
 
 CABAL_CHDEPS=(
 	'bytestring == 0.10.*' 'bytestring >= 0.10'

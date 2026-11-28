@@ -49,4 +49,8 @@
 		See the &lt;https://github.com/BurntSushi/erd#readme README.md&gt; file for more
 		examples and instructions on how to write ER files.
 	</longdescription>
+	<upstream>
+		<remote-id type="hackage">erd</remote-id>
+		<remote-id type="github">BurntSushi/erd</remote-id>
+	</upstream>
 </pkgmetadata>
