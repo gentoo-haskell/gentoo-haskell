@@ -19,10 +19,11 @@ KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
 	'bytestring       >= 0.9.2.1 && < 0.12' 'bytestring >= 0.9.2.1'
-	)
+	'http-client-tls                < 0.4' 'http-client-tls'
+)
 
 RDEPEND=">=dev-haskell/http-client-0.2:=[profile?] <dev-haskell/http-client-0.8:=[profile?]
-	<dev-haskell/http-client-tls-0.4:=[profile?]
+	dev-haskell/http-client-tls:=[profile?]
 	>=dev-haskell/pipes-4.0:=[profile?] <dev-haskell/pipes-4.4:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
