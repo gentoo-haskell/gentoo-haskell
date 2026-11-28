@@ -16,6 +16,11 @@ HOMEPAGE="https://msgpack.org/"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base                 >= 4.7     && < 4.20' 'base >= 4.7'
+	'QuickCheck         >= 2.12 && < 2.15' 'QuickCheck >= 2.12'
+	'tasty-quickcheck   == 0.10.*' 'tasty-quickcheck >= 0.10'
+)
 
 RDEPEND=">=dev-haskell/data-binary-ieee754-0.4.4:=[profile?] <dev-haskell/data-binary-ieee754-0.5:=[profile?]
 	>=dev-haskell/hashable-1.1.2.4:=[profile?] <dev-haskell/hashable-1.5:=[profile?]
@@ -27,7 +32,7 @@ RDEPEND=">=dev-haskell/data-binary-ieee754-0.4.4:=[profile?] <dev-haskell/data-b
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 	test? ( >=dev-haskell/async-2.2 <dev-haskell/async-2.3
-		>=dev-haskell/quickcheck-2.12 <dev-haskell/quickcheck-2.15
+		>=dev-haskell/quickcheck-2.12
 		>=dev-haskell/tasty-1.2 <dev-haskell/tasty-1.6
-		>=dev-haskell/tasty-quickcheck-0.10 <dev-haskell/tasty-quickcheck-0.11 )
+		>=dev-haskell/tasty-quickcheck-0.10 )
 "
