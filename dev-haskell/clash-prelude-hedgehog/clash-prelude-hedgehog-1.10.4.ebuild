@@ -15,16 +15,11 @@ LICENSE="BSD-2"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
-CABAL_CHDEPS=(
-	'hedgehog  >= 1.0.3 && < 1.6' 'hedgehog >= 1.0.3'
-	'ghc-typelits-knownnat     >= 0.7.2   && < 0.8' 'ghc-typelits-knownnat >= 0.7.2'
-	'ghc-typelits-natnormalise >= 0.7.2   && < 0.8' 'ghc-typelits-natnormalise >= 0.7.2'
-	)
-
-RDEPEND="~dev-haskell/clash-prelude-1.8.4:=[profile?]
-	>=dev-haskell/ghc-typelits-knownnat-0.7.2:=[profile?]
-	>=dev-haskell/ghc-typelits-natnormalise-0.7.2:=[profile?]
-	>=dev-haskell/hedgehog-1.0.3:=[profile?]
+RDEPEND="~dev-haskell/clash-prelude-1.10.4:=[profile?]
+	dev-haskell/ghc-typelits-knownnat:=[profile?]
+	dev-haskell/ghc-typelits-natnormalise:=[profile?]
+	>=dev-haskell/hedgehog-1.0.3:=[profile?] <dev-haskell/hedgehog-1.8:=[profile?]
+	>=dev-haskell/string-interpolate-0.3:=[profile?] <dev-haskell/string-interpolate-1.1:=[profile?]
 	>=dev-haskell/text-1.2.2:=[profile?] <dev-haskell/text-2.2:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
