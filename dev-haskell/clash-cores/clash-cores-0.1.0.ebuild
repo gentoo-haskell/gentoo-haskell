@@ -10,37 +10,42 @@ CABAL_FEATURES="lib profile haddock hoogle hscolour test-suite"
 inherit haskell-cabal
 
 DESCRIPTION="A collection of IP cores for Clash"
-HOMEPAGE="https://github.com/clash-lang/clash-compiler"
+HOMEPAGE="https://github.com/clash-lang/clash-cores"
+GIT_REPO="https://github.com/clash-lang/${PN}"
+GIT_COMMIT="34b87f12fa5e09b477905552b32d747cabaabec3" # 2026-10-30
+GIT_P="${PN}-${GIT_COMMIT}"
 
-SRC_URI="https://github.com/clash-lang/clash-compiler/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
-S="${WORKDIR}/clash-compiler-${PV}/${PN}"
-CABAL_FILE="${S}/${CABAL_PN}.cabal"
+SRC_URI="${GIT_REPO}/archive/${GIT_COMMIT}.tar.gz -> ${GIT_P}.tar.gz"
+S="${WORKDIR}/${GIT_P}"
+CABAL_FILE="${S}/${PN}.cabal"
 
 LICENSE="BSD-2"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
-IUSE="haddock nix +unittests"
+IUSE="clash-18 +unit-tests"
 
-RDEPEND="dev-haskell/clash-lib:=[profile?]
-	dev-haskell/clash-prelude:=[profile?]
-	dev-haskell/constraints:=[profile?]
+RDEPEND=">=dev-haskell/clash-lib-1.10:=[profile?] <dev-haskell/clash-lib-1.12:=[profile?]
+	>=dev-haskell/clash-prelude-1.10:=[profile?] <dev-haskell/clash-prelude-1.12:=[profile?]
+	dev-haskell/clash-protocols:=[profile?]
+	>=dev-haskell/constraints-0.9:=[profile?] <dev-haskell/constraints-1.0:=[profile?]
 	>=dev-haskell/ghc-typelits-extra-0.3.2:=[profile?]
 	>=dev-haskell/ghc-typelits-knownnat-0.6:=[profile?]
 	>=dev-haskell/ghc-typelits-natnormalise-0.6:=[profile?]
 	>=dev-haskell/infinite-list-0.1:=[profile?] <dev-haskell/infinite-list-0.2:=[profile?]
 	dev-haskell/lens:=[profile?]
 	dev-haskell/pretty-show:=[profile?]
-	>=dev-haskell/prettyprinter-1.2.0.1:=[profile?] <dev-haskell/prettyprinter-1.8:=[profile?]
+	>=dev-haskell/prettyprinter-1.7:=[profile?] <dev-haskell/prettyprinter-1.8:=[profile?]
 	>=dev-haskell/prettyprinter-interp-0.2:=[profile?] <dev-haskell/prettyprinter-interp-0.3:=[profile?]
 	dev-haskell/quickcheck:=[profile?]
 	>=dev-haskell/reducers-3.12.2:=[profile?] <dev-haskell/reducers-4.0:=[profile?]
 	>=dev-haskell/string-interpolate-0.3:=[profile?] <dev-haskell/string-interpolate-0.4:=[profile?]
 	>=dev-haskell/text-1.2.2:=[profile?] <dev-haskell/text-2.2:=[profile?]
-	>=dev-lang/ghc-9.0.2:=
+	dev-haskell/unordered-containers:=[profile?]
+	>=dev-lang/ghc-9.6.2:=
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.4.1.0
-	test? ( unittests? ( dev-haskell/clash-prelude-hedgehog
+	>=dev-haskell/cabal-3.10.3.0
+	test? ( unit-tests? ( dev-haskell/clash-prelude-hedgehog
 				dev-haskell/hedgehog
 				>=dev-haskell/tasty-1.2 <dev-haskell/tasty-1.6
 				>=dev-haskell/tasty-hedgehog-1.2.0
@@ -51,8 +56,7 @@ DEPEND="${RDEPEND}
 
 src_configure() {
 	haskell-cabal_src_configure \
+		$(cabal_flag clash-18 clash-18) \
 		--flag=-doctests \
-		$(cabal_flag haddock haddock) \
-		$(cabal_flag nix nix) \
-		$(cabal_flag unittests unittests)
+		$(cabal_flag unit-tests unit-tests)
 }
