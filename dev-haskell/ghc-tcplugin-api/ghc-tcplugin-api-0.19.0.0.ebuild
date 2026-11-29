@@ -15,7 +15,7 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
-RDEPEND=">=dev-lang/ghc-8.8:=[profile?] <dev-lang/ghc-9.16:=[profile?]
+RDEPEND=">=dev-lang/ghc-8.8:=[profile?] <dev-lang/ghc-10.1:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
 DEPEND="${RDEPEND}
