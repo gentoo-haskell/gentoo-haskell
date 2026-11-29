@@ -18,6 +18,8 @@ KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
 	'bytestring            >= 0.9  && < 0.11' 'bytestring >= 0.9'
+	'containers            >= 0.3  && < 0.7' 'containers >= 0.3'
+	'filepath              >= 1.0  && < 1.5' 'filepath >= 1.0'
 	'text                  >= 0.11 && < 1.3' 'text >= 0.11'
 )
 RDEPEND=">=dev-haskell/digestive-functors-0.8:=[profile?] <dev-haskell/digestive-functors-0.9:=[profile?]
