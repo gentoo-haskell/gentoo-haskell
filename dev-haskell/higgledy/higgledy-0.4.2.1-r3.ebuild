@@ -24,6 +24,7 @@ CABAL_CHDEPS=(
 	'doctest >= 0.17 && < 0.22' 'doctest >= 0.17'
 	'hspec >= 2.6.1 && < 2.11' 'hspec >= 2.6.1'
 	'lens >= 4.17 && < 5.3' 'lens >= 4.17'
+	'QuickCheck >= 2.12.6 && < 2.15' 'QuickCheck >= 2.12.6'
 )
 
 PATCHES=(
@@ -35,7 +36,7 @@ RDEPEND="
 	>=dev-haskell/generic-lens-2.1:=[profile?] <dev-haskell/generic-lens-3.0
 	>=dev-haskell/generic-lens-core-2.1:=[profile?] <dev-haskell/generic-lens-core-3.0
 	=dev-haskell/named-0.3*
-	>=dev-haskell/quickcheck-2.12.6:=[profile?] <dev-haskell/quickcheck-2.15
+	>=dev-haskell/quickcheck-2.12.6:=[profile?]
 	>=dev-lang/ghc-8.8.1:=
 "
 DEPEND="${RDEPEND}
