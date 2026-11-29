@@ -17,6 +17,14 @@ LICENSE="GPL-3+"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="debug +threaded"
+CABAL_CHDEPS=(
+	'brick >=2.1.1 && <2.3.2 || >=2.4 && <3' 'brick >= 2.1.1'
+)
+
+PATCHES=(
+	"${FILESDIR}"/${P}-brick-3.0.patch
+	"${FILESDIR}"/${P}-brick-3.1.patch
+)
 
 RDEPEND=">=app-office/hledger-1.52.4:=[profile?] <app-office/hledger-1.53:=[profile?]
 	>=dev-haskell/ansi-terminal-0.9:=[profile?]
@@ -38,7 +46,7 @@ RDEPEND=">=app-office/hledger-1.52.4:=[profile?] <app-office/hledger-1.53:=[prof
 	>=dev-haskell/vty-6.1:=[profile?]
 	>=dev-haskell/vty-crossplatform-0.4.0.0:=[profile?]
 	>=dev-lang/ghc-9.6.2:=
-	>=dev-haskell/brick-2.1.1:=[profile?] <dev-haskell/brick-3:=[profile?]
+	>=dev-haskell/brick-2.1.1:=[profile?]
 	>=dev-haskell/megaparsec-7.0.0:=[profile?] <dev-haskell/megaparsec-9.9:=[profile?]
 "
 DEPEND="${RDEPEND}
