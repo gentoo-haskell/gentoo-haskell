@@ -15,11 +15,15 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="+useghctypelits"
+CABAL_CHDEPS=(
+	'tasty-quickcheck >=0.8 && <0.11' 'tasty-quickcheck >=0.8'
+)
 
 RDEPEND="dev-haskell/hashable:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 	useghctypelits? ( >=dev-haskell/singletons-1.0:=[profile?] )
-	!useghctypelits? ( >=dev-haskell/type-level-numbers-0.1.1.0:=[profile?] <dev-haskell/type-level-numbers-0.2.0.0:=[profile?] )
+	!useghctypelits? ( >=dev-haskell/type-level-numbers-0.1.1.0:=[profile?]
+		<dev-haskell/type-level-numbers-0.2.0.0:=[profile?] )
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
@@ -27,7 +31,7 @@ DEPEND="${RDEPEND}
 		>=dev-haskell/quickcheck-2.5 <dev-haskell/quickcheck-3
 		>=dev-haskell/tasty-0.10.1
 		>=dev-haskell/tasty-hunit-0.9 <dev-haskell/tasty-hunit-0.11
-		>=dev-haskell/tasty-quickcheck-0.8 <dev-haskell/tasty-quickcheck-0.11
+		>=dev-haskell/tasty-quickcheck-0.8
 		dev-haskell/tasty-th )
 "
 
