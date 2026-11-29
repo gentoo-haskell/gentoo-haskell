@@ -15,21 +15,27 @@ HOMEPAGE="https://www.clash-lang.org/"
 LICENSE="BSD-2"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+PATCHES=(
+	"${FILESDIR}"/${P}-doctest.patch
+	)
 
-RDEPEND=">=dev-haskell/ghc-tcplugin-api-0.18.1.0:=[profile?] <dev-haskell/ghc-tcplugin-api-0.19:=[profile?]
+RDEPEND=">=dev-haskell/ghc-tcplugin-api-0.19:=[profile?] <dev-haskell/ghc-tcplugin-api-0.20:=[profile?]
 	>=dev-haskell/ghc-typelits-knownnat-0.7.2:=[profile?] <dev-haskell/ghc-typelits-knownnat-0.9:=[profile?]
-	>=dev-haskell/ghc-typelits-natnormalise-0.9.3:=[profile?] <dev-haskell/ghc-typelits-natnormalise-0.10:=[profile?]
+	>=dev-haskell/ghc-typelits-natnormalise-0.9.5:=[profile?] <dev-haskell/ghc-typelits-natnormalise-0.10:=[profile?]
 	>=dev-lang/ghc-8.8:=[profile?] <dev-lang/ghc-9.17:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
-	test? ( >=dev-haskell/ghc-typelits-knownnat-0.8.2
+	test? ( dev-haskell/interpolate
 		>=dev-haskell/tasty-0.10
-		>=dev-haskell/tasty-hunit-0.9 )
+		>=dev-haskell/tasty-hunit-0.9
+		dev-haskell/temporary
+		dev-haskell/doctest )
 "
 
 src_configure() {
+	use test && export GHC_BOOTSTRAP_PACKAGES+=( cabal-doctest )
 	haskell-cabal_src_configure \
 		--flag=-deverror
 }
