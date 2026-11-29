@@ -27,5 +27,11 @@ DEPEND="${RDEPEND}
 	test? ( >=dev-haskell/doctest-0.18
 		>=dev-haskell/filemanip-0.3.6 <dev-haskell/filemanip-0.3.7
 		>=dev-haskell/tasty-1.2
-		>=dev-haskell/tasty-inspection-testing-0.1 )
+		>=dev-haskell/tasty-inspection-testing-0.1
+		dev-haskell/cabal-doctest )
 "
+
+src_configure() {
+	use test && export GHC_BOOTSTRAP_PACKAGES+=( cabal-doctest )
+	haskell-cabal_src_configure
+}
