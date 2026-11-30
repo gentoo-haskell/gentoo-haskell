@@ -1,0 +1,83 @@
+Use the Build_doctests module of cabal-doctest to pass the in-place package DB
+and only the packages of the test suite.
+
+--- a/Setup.hs
++++ b/Setup.hs
+@@ -0,0 +1,23 @@
++{-# LANGUAGE CPP #-}
++
++module Main (main) where
++
++#ifndef MIN_VERSION_cabal_doctest
++#define MIN_VERSION_cabal_doctest(x,y,z) 0
++#endif
++
++#if MIN_VERSION_cabal_doctest(1,0,0)
++
++import Distribution.Extra.Doctest ( defaultMainWithDoctests )
++
++main :: IO ()
++main = defaultMainWithDoctests "checklistDocTests"
++
++#else
++
++import Distribution.Simple
++
++main :: IO ()
++main = defaultMain
++
++#endif
+--- a/tasty-checklist.cabal
++++ b/tasty-checklist.cabal
+@@ -15,12 +15,18 @@
+ maintainer:         kquick@galois.com
+ copyright:          Kevin Quick
+ category:           Testing
++build-type:         Custom
+ extra-source-files: CHANGELOG.md
+ 
+ source-repository head
+    type: git
+    location: https://github.com/kquick/tasty-checklist
+ 
++custom-setup
++  setup-depends: base
++               , Cabal
++               , cabal-doctest >= 1.0.0
++
+ common bldspec
+   ghc-options:      -Wall
+                     -Wcompat
+@@ -71,7 +77,11 @@
+   main-is:          DocTestChecklist.hs
+   build-depends: base
+                , HUnit
++               , containers
++               , directory
+                , doctest >= 0.10 && < 0.25
++               , exceptions
++               , filepath
+                , parameterized-utils
+                , tasty
+                , tasty-checklist
+--- a/test/DocTestChecklist.hs
++++ b/test/DocTestChecklist.hs
+@@ -1,6 +1,17 @@
+ module Main ( main ) where
+ 
++import Build_doctests (pkgs)
++import System.Directory (getCurrentDirectory, makeAbsolute)
++import System.FilePath ((</>))
+ import qualified Test.DocTest as T
+ 
+ main :: IO ()
+-main = T.doctest ["-isrc", "src/Test/Tasty/Checklist.hs"]
++main = do
++  prefix <- getCurrentDirectory >>= makeAbsolute
++  let customFlags =
++        [ "-package-env=-"
++        , "-hide-all-packages"
++        , "-no-user-package-db"
++        , "-package-db=" ++ prefix </> "dist/package.conf.inplace"
++        ]
++  T.doctest $ customFlags ++ pkgs ++ ["-isrc", "src/Test/Tasty/Checklist.hs"]
