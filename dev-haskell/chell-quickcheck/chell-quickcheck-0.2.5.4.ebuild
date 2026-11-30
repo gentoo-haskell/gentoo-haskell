@@ -16,9 +16,15 @@ HOMEPAGE="https://github.com/typeclasses/chell"
 LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'QuickCheck ^>= 2.14.2' 'QuickCheck >= 2.14.2'
+)
+PATCHES=(
+	"${FILESDIR}"/${P}-quickcheck-2.15.patch
+)
 
 RDEPEND=">=dev-haskell/chell-0.5:=[profile?] <dev-haskell/chell-0.6:=[profile?]
-	>=dev-haskell/quickcheck-2.14.2:=[profile?] <dev-haskell/quickcheck-2.15:=[profile?]
+	>=dev-haskell/quickcheck-2.14.2:=[profile?]
 	>=dev-lang/ghc-9.2.4:=
 	>=dev-haskell/random-1.2.1:=[profile?] <dev-haskell/random-1.4:=[profile?]
 "
