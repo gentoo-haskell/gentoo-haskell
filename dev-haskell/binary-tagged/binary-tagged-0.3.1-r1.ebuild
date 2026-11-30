@@ -16,6 +16,11 @@ HOMEPAGE="https://hackage.haskell.org/package/binary-tagged"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base        >=4.7.0.2  && <4.20' 'base >=4.7.0.2'
+	'containers  >=0.5.5.1  && <0.7' 'containers >=0.5.5.1'
+	'QuickCheck            ^>=2.14' 'QuickCheck >=2.14'
+)
 
 RDEPEND=">=dev-haskell/structured-0.1.1:=[profile?] <dev-haskell/structured-0.1.2:=[profile?]
 	>=dev-haskell/tagged-0.8.6:=[profile?] <dev-haskell/tagged-0.9:=[profile?]
@@ -29,7 +34,7 @@ RDEPEND=">=dev-haskell/structured-0.1.1:=[profile?] <dev-haskell/structured-0.1.
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 	test? ( >=dev-haskell/binary-instances-1 <dev-haskell/binary-instances-1.1
-		>=dev-haskell/quickcheck-2.14 <dev-haskell/quickcheck-2.15
+		>=dev-haskell/quickcheck-2.14
 		dev-haskell/quickcheck-instances
 		>=dev-haskell/singleton-bool-0.1.5 <dev-haskell/singleton-bool-0.2
 		dev-haskell/tasty
