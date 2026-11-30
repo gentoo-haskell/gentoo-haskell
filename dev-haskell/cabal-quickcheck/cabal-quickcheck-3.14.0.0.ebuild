@@ -25,16 +25,15 @@ CABAL_FILE="${S}/${CABAL_PN}.cabal"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'QuickCheck    ^>=2.13.2 || ^>=2.14' 'QuickCheck >=2.13.2'
+)
 
 RDEPEND="
 	>=dev-haskell/cabal-3.14.0.0:=[profile?] <dev-haskell/cabal-3.15:=[profile?]
 	>=dev-haskell/cabal-syntax-3.14.0.0:=[profile?] <dev-haskell/cabal-syntax-3.15:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
-	|| (
-		( >=dev-haskell/quickcheck-2.13.2 <dev-haskell/quickcheck-2.14 )
-		( >=dev-haskell/quickcheck-2.14 <dev-haskell/quickcheck-2.15 )
-	)
-	dev-haskell/quickcheck:=[profile?]
+	>=dev-haskell/quickcheck-2.13.2:=[profile?]
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
