@@ -17,6 +17,7 @@ KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
 	'extra       >=1.7  && <1.8' 'extra >=1.7'
+	'QuickCheck            >=2.14 && <2.15' 'QuickCheck >=2.14'
 	'random      >=1.1  && <1.3' 'random >=1.1'
 	'random                >=1.1  && <1.3' 'random >= 1.1'
 )
@@ -30,6 +31,6 @@ DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 	test? ( >=dev-haskell/data-serializer-0.3 <dev-haskell/data-serializer-0.4
 		>=dev-haskell/hspec-2.7 <dev-haskell/hspec-2.12
-		>=dev-haskell/quickcheck-2.14 <dev-haskell/quickcheck-2.15
+		>=dev-haskell/quickcheck-2.14
 		>=dev-haskell/quickcheck-instances-0.3 <dev-haskell/quickcheck-instances-0.4 )
 "
