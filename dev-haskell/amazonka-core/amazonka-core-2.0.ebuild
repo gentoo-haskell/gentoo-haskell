@@ -19,7 +19,10 @@ KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
 	'base >=4.12 && <4.19' 'base >= 4.12'
-	)
+	'containers            >=0.5      && <0.7' 'containers >=0.5'
+	'crypton               >=0.32     && <0.35 || ^>=1.0.0' 'crypton >=0.32'
+	'memory                >=0.6' 'ram'
+)
 
 RDEPEND=">=dev-haskell/attoparsec-0.11.3:=[profile?]
 	>=dev-haskell/case-insensitive-1.2:=[profile?]
@@ -30,7 +33,7 @@ RDEPEND=">=dev-haskell/attoparsec-0.11.3:=[profile?]
 	>=dev-haskell/http-conduit-2.3:=[profile?] <dev-haskell/http-conduit-3:=[profile?]
 	>=dev-haskell/http-types-0.12:=[profile?]
 	>=dev-haskell/lens-4.14:=[profile?]
-	>=dev-haskell/memory-0.6:=[profile?]
+	dev-haskell/ram[profile?]
 	>=dev-haskell/regex-posix-0.96:=[profile?]
 	>=dev-haskell/resourcet-1.1:=[profile?]
 	>=dev-haskell/scientific-0.3:=[profile?]
@@ -40,7 +43,7 @@ RDEPEND=">=dev-haskell/attoparsec-0.11.3:=[profile?]
 	>=dev-haskell/xml-types-0.3.4:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 	>=dev-haskell/aeson-1.5.0.0:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
-	>=dev-haskell/crypton-0.32:=[profile?] <dev-haskell/crypton-1.1:=[profile?]
+	>=dev-haskell/crypton-0.32:=[profile?]
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
