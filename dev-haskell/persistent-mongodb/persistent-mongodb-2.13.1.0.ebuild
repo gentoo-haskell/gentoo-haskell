@@ -19,12 +19,15 @@ KEYWORDS="~amd64"
 IUSE="high-precision-date"
 
 RESTRICT="test" #needs running database
+CABAL_CHDEPS=(
+	'http-api-data      >= 0.3.7     && < 0.7' 'http-api-data      >= 0.3.7'
+)
 
 RDEPEND=">=dev-haskell/aeson-1.0:=[profile?]
 	>=dev-haskell/bson-0.3.2:=[profile?] <dev-haskell/bson-0.5:=[profile?]
 	>=dev-haskell/cereal-0.5:=[profile?]
 	>=dev-haskell/conduit-1.2:=[profile?]
-	>=dev-haskell/http-api-data-0.3.7:=[profile?] <dev-haskell/http-api-data-0.7:=[profile?]
+	>=dev-haskell/http-api-data-0.3.7:=[profile?]
 	>=dev-haskell/mongodb-2.7.1.2:=[profile?] <dev-haskell/mongodb-2.8:=[profile?]
 	>=dev-haskell/network-2.6:=[profile?]
 	>=dev-haskell/path-pieces-0.2:=[profile?]
