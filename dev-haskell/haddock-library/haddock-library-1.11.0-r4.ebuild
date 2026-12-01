@@ -33,3 +33,5 @@ DEPEND="${RDEPEND}
 		>=dev-haskell/quickcheck-2.11 <dev-haskell/quickcheck-2.16
 		>=dev-haskell/tree-diff-0.2 <dev-haskell/tree-diff-0.4 )
 "
+
+CABAL_CORE_LIB_GHC_PV="9.12.1 9.12.2 9.12.3 9.12.4 9.14.2"
