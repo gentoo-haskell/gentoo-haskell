@@ -11,6 +11,34 @@ dev-haskell/record-dot-preprocessor
 # Removal on 2026-12-30.
 dev-haskell/witherable-class
 
+# Sergey Alirzaev <l29ah@riseup.net> (2026-12-01)
+# These package versions depend on a minimum GHC of 9.14, which is still
+# considered experimental.
+#
+# If you need to use GHC-9.14 or any of these package versions, copy or symlink
+# scripts/package.unmask/ghc-9.14 to your package.mask directory.
+#
+# You can do so by running:
+#
+# ln -s $(portageq get_repo_path / haskell)/scripts/package.unmask/ghc-9.14 \
+#  /etc/portage/package.unmask/ghc-9.14
+#
+# Please report any bugs to
+# https://github.com/gentoo-haskell/gentoo-haskell/issues
+>=dev-lang/ghc-9.14
+>=dev-haskell/cabal-3.16
+>=dev-haskell/cabal-described-3.16
+>=dev-haskell/cabal-install-3.16
+>=dev-haskell/cabal-install-solver-3.16
+>=dev-haskell/cabal-quickcheck-3.16
+>=dev-haskell/cabal-syntax-3.16
+>=dev-haskell/cabal-test-3.16
+>=dev-haskell/ghc-platform-9.14
+>=dev-haskell/ghc-toolchain-9.14
+>=dev-haskell/haddock-2.33
+>=dev-haskell/haddock-api-2.33
+>=dev-haskell/hadrian-9.14
+
 # GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
 # needs ghc-9.12
 >=dev-haskell/ghc-syntax-highlighter-0.0.13.0
