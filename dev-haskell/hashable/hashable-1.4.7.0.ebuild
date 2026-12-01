@@ -25,6 +25,8 @@ RESTRICT_USE="random-initial-seed? ( !test )"
 
 CABAL_CHDEPS=(
 	'base        >=4.12.0.0 && <4.21' 'base        >=4.12.0.0'
+	'containers  >=0.6.0.1  && <0.8' 'containers  >=0.6.0.1'
+	'ghc-bignum >=1.0 && <1.4' 'ghc-bignum >=1.0'
 )
 
 RDEPEND="
