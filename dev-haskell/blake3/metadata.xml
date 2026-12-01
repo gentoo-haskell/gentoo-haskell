@@ -5,6 +5,12 @@
 		<email>haskell@gentoo.org</email>
 		<name>Gentoo Haskell</name>
 	</maintainer>
+	<use>
+		<flag name="avx2">Enable AVX2 instructions</flag>
+		<flag name="avx512">Enable AVX-512 instructions</flag>
+		<flag name="sse2">Enable SSE 2 instructions</flag>
+		<flag name="sse41">Enable SSE 4.1 instructions</flag>
+	</use>
 	<upstream>
 		<remote-id type="hackage">blake3</remote-id>
 		<remote-id type="github">k0001/hs-blake3</remote-id>
