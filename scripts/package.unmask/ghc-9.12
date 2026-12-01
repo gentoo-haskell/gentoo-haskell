@@ -14,7 +14,7 @@
 <dev-haskell/ghc-exactprint-1.13.0.0
 <dev-haskell/haddock-2.33.0
 <dev-haskell/haddock-api-2.33.0
-<dev-haskell/mtl-2.3.2
+<dev-haskell/mtl-2.3.3
 <dev-haskell/parsec-3.1.19
 <dev-haskell/process-1.6.27
 <dev-haskell/stm-2.5.4
