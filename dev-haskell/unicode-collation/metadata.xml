@@ -9,6 +9,7 @@
 		<flag name="doctests">Run doctests as part of test suite.
 Use with: @--write-ghc-environment-files=always@.</flag>
 		<flag name="executable">Build the unicode-collate executable.</flag>
+		<flag name="icu-benchmark">Build the text-icu comparison benchmark (needs ICU C lib).</flag>
 	</use>
 	<upstream>
 		<remote-id type="hackage">unicode-collation</remote-id>
