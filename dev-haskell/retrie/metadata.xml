@@ -7,9 +7,10 @@
 	</maintainer>
 	<use>
 		<flag name="executable">build the retrie executable</flag>
+		<flag name="werror">build with -Werror</flag>
 	</use>
 	<upstream>
 		<remote-id type="hackage">retrie</remote-id>
-		<remote-id type="github">facebookincubator/retrie</remote-id>
+		<remote-id type="github">xich/retrie</remote-id>
 	</upstream>
 </pkgmetadata>
