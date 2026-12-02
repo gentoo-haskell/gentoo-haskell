@@ -1,0 +1,51 @@
+From https://github.com/mgsloan/store/pull/187
+From: Felix Yan <felixonmars@archlinux.org>
+Date: Wed, 12 Aug 2026 04:03:16 +0800
+Subject: [PATCH] Fix tests with smallcheck 1.2.2
+
+smallcheck-1.2.2 added Serial instances for several base newtypes,
+including Any, All, Dual, Sum, Product, First, and Last.
+
+The test suite orphan instances are only necessary when using older
+smallcheck versions, so guard them with the package version macro instead
+of disabling the suite.
+
+Fixes https://github.com/mgsloan/store/issues/186
+---
+ test/Data/StoreSpec.hs | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/test/Data/StoreSpec.hs b/test/Data/StoreSpec.hs
+index 8951919..f73702e 100644
+--- a/test/Data/StoreSpec.hs
++++ b/test/Data/StoreSpec.hs
+@@ -177,9 +177,13 @@ $(do tys <- getAllInstanceTypes1 ''PV.Prim
+                       series = fmap PV.fromList series |]
+      concat <$> mapM f (filter (\ty -> length (unAppsT ty) == 1) tys))
+ 
++-- Serial instances for monoid newtypes from base.
++-- smallcheck-1.2.2 provides these.
++#if !MIN_VERSION_smallcheck(1,2,2)
+ $(do let ns = [ ''Dual, ''Sum, ''Product, ''First, ''Last ]
+          f n = [d| instance (Monad m, Serial m a) => Serial m ($(conT n) a) |]
+      concat <$> mapM f ns)
++#endif
+ 
+ -- Instances for DoNotUnbox types introduced in vector-0.13.2.0
+ #if MIN_VERSION_vector(0,13,2)
+@@ -200,11 +204,15 @@ deriving instance Show a => Show (UV.DoNotUnboxNormalForm a)
+ deriving instance Show a => Show (UV.DoNotUnboxStrict a)
+ #endif
+ 
++-- Serial instances for boolean monoids from base.
++-- smallcheck-1.2.2 provides these.
++#if !MIN_VERSION_smallcheck(1,2,2)
+ instance Monad m => Serial m Any where
+     series = fmap Any series
+ 
+ instance Monad m => Serial m All where
+     series = fmap All series
++#endif
+ 
+ instance Monad m => Serial m Fingerprint where
+     series = generate (\_ -> [Fingerprint 0 0, Fingerprint maxBound maxBound])
