@@ -20,7 +20,7 @@ KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 CABAL_CHDEPS=(
 	'tasty             >=1.5      && <1.6' 'tasty             >=1.4      && <1.6'
 	'tasty-quickcheck  >=0.11     && <0.12' 'tasty-quickcheck >=0.10 && <0.12'
-	'QuickCheck        >=2.15.0.1 && <2.17' 'QuickCheck        >=2.15.0.1 && <2.20'
+	'QuickCheck        >=2.15.0.1 && <2.17' 'QuickCheck        >=2.14.3 && <2.20'
 	'random            >=1.2.1.3  && <1.4' 'random >=1.2.1.3'
 )
 
@@ -30,7 +30,7 @@ RDEPEND=">=dev-haskell/base-orphans-0.9.2:=[profile?] <dev-haskell/base-orphans-
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
-	test? ( >=dev-haskell/quickcheck-2.15.0.1 <dev-haskell/quickcheck-2.20
+	test? ( >=dev-haskell/quickcheck-2.14.3 <dev-haskell/quickcheck-2.20
 		>=dev-haskell/random-1.2.1.3 <dev-haskell/random-1.4
 		>=dev-haskell/tasty-1.5 <dev-haskell/tasty-1.6
 		>=dev-haskell/tasty-hunit-0.10 <dev-haskell/tasty-hunit-0.11
