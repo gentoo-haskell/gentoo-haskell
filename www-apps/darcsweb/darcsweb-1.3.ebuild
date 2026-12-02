@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{{9..13},13t} )
+PYTHON_COMPAT=( python3_{{9..14},13t} )
 inherit webapp python-single-r1
 
 DESCRIPTION="A web interface for darcs"
