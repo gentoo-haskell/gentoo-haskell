@@ -16,6 +16,9 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="test"
+CABAL_CHDEPS=(
+	'mpi, open-rte, open-pal' 'mpi'
+)
 
 RESTRICT=test # requires testrunner, and that can't be built
 

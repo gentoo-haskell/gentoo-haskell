@@ -69,4 +69,8 @@
 		&gt;         1 -&gt; send commWorld 0 unitTag "Hello World"
 		&gt;         _ -&gt; return ()
 	</longdescription>
+	<upstream>
+		<remote-id type="hackage">haskell-mpi</remote-id>
+		<remote-id type="github">bjpop/haskell-mpi</remote-id>
+	</upstream>
 </pkgmetadata>
