@@ -8,14 +8,15 @@
 	<use>
 		<flag name="assistant">Enable git-annex assistant and watch command</flag>
 		<flag name="benchmark">Enable benchmarking</flag>
-		<flag name="gitlfs">Build with git-lfs library (rather than vendored copy)</flag>
+		<flag name="blake3">Enable BLAKE3 support</flag>
+		<flag name="botan">Build with the Botan C++ library for faster hashing</flag>
+		<flag name="dbus">Enable dbus support</flag>
 		<flag name="magicmime">Use libmagic to determine file MIME types</flag>
-		<flag name="pairing">Enable pairing</flag>
+		<flag name="memory">Build with memory rather than ram</flag>
 		<flag name="parallelbuild">Enable production build (slower build; faster binary)</flag>
 		<flag name="torrentparser">Use haskell torrent library to parse torrent files</flag>
 	</use>
 	<upstream>
-		<doc>https://git-annex.branchable.com</doc>
 		<remote-id type="hackage">git-annex</remote-id>
 	</upstream>
 </pkgmetadata>
