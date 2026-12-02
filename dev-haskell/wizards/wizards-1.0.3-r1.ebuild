@@ -17,6 +17,10 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
+CABAL_CHDEPS=(
+	'containers >= 0.4 && < 0.8' 'containers >= 0.4'
+)
+
 RDEPEND=">=dev-haskell/control-monad-free-0.5:=[profile?] <dev-haskell/control-monad-free-0.7:=[profile?]
 	>=dev-haskell/haskeline-0.6:=[profile?] <dev-haskell/haskeline-0.9:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
