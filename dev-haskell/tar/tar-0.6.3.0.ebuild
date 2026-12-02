@@ -17,6 +17,11 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
+CABAL_CHDEPS=(
+	'containers >= 0.2  && < 0.8' 'containers >= 0.2'
+	'time                  < 1.15' 'time'
+)
+
 RDEPEND=">=dev-haskell/os-string-2.0:=[profile?] <dev-haskell/os-string-2.1:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
