@@ -16,6 +16,11 @@ HOMEPAGE="https://hackage.haskell.org/package/shh"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'Cabal  <3.13' 'Cabal'
+	'base             >= 4.9 && < 4.21' 'base >= 4.9'
+	'template-haskell >= 2.13.0 && < 2.23' 'template-haskell >= 2.13.0'
+)
 
 RESTRICT=test #needs specific binaries in $PATH
 
@@ -27,7 +32,7 @@ RDEPEND=">=dev-haskell/async-2.2.1:=[profile?] <dev-haskell/async-2.3:=[profile?
 	>=dev-lang/ghc-9.0.2:=
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.4.1.0 <dev-haskell/cabal-3.13
+	dev-haskell/cabal
 	test? ( dev-haskell/pyf
 		dev-haskell/tasty
 		dev-haskell/tasty-hunit
