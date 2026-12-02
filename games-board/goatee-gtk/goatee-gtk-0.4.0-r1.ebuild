@@ -18,6 +18,8 @@ KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
 	'mtl >= 2.1 && < 2.3' 'mtl >= 2.1'
+	'containers >= 0.4 && < 0.7' 'containers >= 0.4'
+	'filepath >= 1.3 && < 1.5' 'filepath >= 1.3'
 )
 
 RDEPEND=">=dev-games/goatee-0.4:=[profile?] <dev-games/goatee-0.5:=[profile?]
