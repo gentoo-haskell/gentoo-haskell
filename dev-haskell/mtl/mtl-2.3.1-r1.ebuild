@@ -19,7 +19,7 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 RDEPEND="
-	>=dev-lang/ghc-9.6:= <dev-lang/ghc-9.13
+	>=dev-lang/ghc-9.6:= <dev-lang/ghc-9.15
 "
 DEPEND="${RDEPEND}
 "
