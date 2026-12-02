@@ -21,13 +21,6 @@ KEYWORDS="~amd64"
 
 RESTRICT="test" # Tests fail to build
 
-CABAL_CHDEPS=(
-	'base             >= 4.16 && < 4.22' 'base             >= 4.16'
-	'hspec           ^>= 2.9' 'hspec >= 2.9'
-	'hspec-discover:hspec-discover ^>= 2.9' 'hspec-discover:hspec-discover >= 2.9'
-	'ghc             ^>= 9.7' 'ghc ^>=9.12'
-)
-
 PATCHES=(
 	"${FILESDIR}/${PN}-2.30.0-add-test-module.patch"
 )
@@ -36,7 +29,7 @@ RDEPEND="
 	>=dev-haskell/haddock-library-1.11:=[profile?] <dev-haskell/haddock-library-1.12:=[profile?]
 	>=dev-haskell/parsec-3.1.13.0:=[profile?] <dev-haskell/parsec-3.2:=[profile?]
 	>=dev-haskell/xhtml-3000.2.2:=[profile?] <dev-haskell/xhtml-3000.3:=[profile?]
-	>=dev-lang/ghc-9.12:= <dev-lang/ghc-9.13:=
+	>=dev-lang/ghc-9.14:= <dev-lang/ghc-9.15:=
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.6.3.0
