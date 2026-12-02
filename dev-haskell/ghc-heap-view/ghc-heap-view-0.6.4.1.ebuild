@@ -15,11 +15,14 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="prim-supports-any"
+CABAL_CHDEPS=(
+	'base >= 4.12 && < 4.20' 'base >= 4.12'
+)
 
 RDEPEND=">=dev-lang/ghc-9.0.2:=
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.4.1.0 <dev-haskell/cabal-3.11
+	>=dev-haskell/cabal-3.4.1.0
 "
 
 src_configure() {
