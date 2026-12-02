@@ -15,6 +15,10 @@ LICENSE="AGPL-3"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
+CABAL_CHDEPS=(
+	'containers >= 0.5 && < 0.8' 'containers >= 0.5'
+)
+
 RDEPEND=">=dev-haskell/aeson-1.3:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 	>=dev-haskell/case-insensitive-1.2:=[profile?] <dev-haskell/case-insensitive-1.3:=[profile?]
 	>=dev-haskell/http-client-0.5:=[profile?] <dev-haskell/http-client-0.8:=[profile?]
