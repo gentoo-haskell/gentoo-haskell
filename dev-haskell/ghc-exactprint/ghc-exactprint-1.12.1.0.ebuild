@@ -17,7 +17,7 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
 RDEPEND="
-	>=dev-haskell/mtl-2.2.1:=[profile?] <dev-haskell/mtl-2.5:=[profile?]
+	>=dev-haskell/mtl-2.3:=[profile?] <dev-haskell/mtl-2.5:=[profile?]
 	>=dev-haskell/syb-0.5:=[profile?] <dev-haskell/syb-0.8:=[profile?]
 	>=dev-lang/ghc-9.12:= <dev-lang/ghc-9.13
 "
