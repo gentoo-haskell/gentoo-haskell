@@ -84,25 +84,25 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
-	test? (
-		dev-haskell/fuzzy
-		dev-haskell/ghc-typelits-knownnat
-		dev-haskell/hls-plugin-api
-		>=dev-haskell/lsp-test-0.16.0.0 <dev-haskell/lsp-test-0.17
-		dev-haskell/monoid-subclasses
-		dev-haskell/network-uri
-		dev-haskell/quickcheck
-		dev-haskell/record-dot-preprocessor
-		dev-haskell/record-hasfield
-		>=dev-haskell/regex-tdfa-1.3.1 <dev-haskell/regex-tdfa-1.4
-		dev-haskell/tasty
-		dev-haskell/tasty-expected-failure
-		>=dev-haskell/tasty-hunit-0.10
-		dev-haskell/tasty-quickcheck
-		dev-haskell/tasty-rerun
-		dev-util/shake
-	)
 "
+#	test? (
+#		dev-haskell/fuzzy
+#		dev-haskell/ghc-typelits-knownnat
+#		dev-haskell/hls-plugin-api
+#		>=dev-haskell/lsp-test-0.16.0.0 <dev-haskell/lsp-test-0.17
+#		dev-haskell/monoid-subclasses
+#		dev-haskell/network-uri
+#		dev-haskell/quickcheck
+#		dev-haskell/record-dot-preprocessor
+#		dev-haskell/record-hasfield
+#		>=dev-haskell/regex-tdfa-1.3.1 <dev-haskell/regex-tdfa-1.4
+#		dev-haskell/tasty
+#		dev-haskell/tasty-expected-failure
+#		>=dev-haskell/tasty-hunit-0.10
+#		dev-haskell/tasty-quickcheck
+#		dev-haskell/tasty-rerun
+#		dev-util/shake
+#	)
 
 src_configure() {
 	local flags=(
