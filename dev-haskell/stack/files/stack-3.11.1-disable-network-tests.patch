@@ -1,0 +1,33 @@
+Disable network tests.
+
+These tests fail when run with network-sandbox.
+
+--- a/tests/unit/Stack/ConfigSpec.hs
++++ b/tests/unit/Stack/ConfigSpec.hs
+@@ -48,7 +48,7 @@
+ import           System.IO ( writeFile )
+ import           Test.Hspec
+                    ( Selector, Spec, anyException, beforeAll, describe, example
+-                   , it, shouldBe, shouldThrow
++                   , it, shouldBe, shouldThrow, xit
+                    )
+ 
+ sampleConfig :: String
+@@ -288,7 +288,7 @@
+         bopts.haddockForHackage `shouldBe` True
+         bopts.forceDirty `shouldBe` True
+ 
+-    it "finds the config file in a parent directory" $ inTempDir $ do
++    xit "finds the config file in a parent directory" $ inTempDir $ do
+       writeFile "package.yaml" "name: foo"
+       writeFile (toFilePath stackDotYaml) sampleConfig
+       parentDir <- getCurrentDirectory >>= parseAbsDir
+@@ -299,7 +299,7 @@
+         bc <- runRIO config $ withBuildConfig ask
+         view configFileRootL bc `shouldBe` parentDir
+ 
+-    it "respects the STACK_YAML env variable" $ inTempDir $ do
++    xit "respects the STACK_YAML env variable" $ inTempDir $ do
+       withSystemTempDir "config-is-here" $ \dir -> do
+         let stackYamlFp = toFilePath (dir </> stackDotYaml)
+         writeFile stackYamlFp sampleConfig
