@@ -11,6 +11,6 @@
 	</use>
 	<upstream>
 		<remote-id type="hackage">rere</remote-id>
-		<remote-id type="github">phadej/rere</remote-id>
+		<remote-id type="github">ulysses4ever/rere</remote-id>
 	</upstream>
 </pkgmetadata>
