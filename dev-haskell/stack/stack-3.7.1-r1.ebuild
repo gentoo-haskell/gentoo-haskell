@@ -23,6 +23,7 @@ PATCHES=(
 
 CABAL_CHDEPS=(
 	'persistent >=2.14.0.0 && <2.18,' 'persistent >=2.14.0.0,'
+	'memory' 'ram'
 )
 
 RDEPEND=">=dev-haskell/aeson-2.0.3.0:=[profile?]
