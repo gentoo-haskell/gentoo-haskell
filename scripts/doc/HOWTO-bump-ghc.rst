@@ -9,41 +9,22 @@ Quick-n-dirty start (aka. initial preparation):
 - build hadrian
 - go to ``dev-lang/ghc/``
   - copy latest ebuild
-  - #comment-out the Gentoo-made binary ``URIs`` from there (as we don't have them yet)
+  - #comment-out the Gentoo-made binary ``URIs`` from there (if there are any, as we switch to upstream binaries)
     - #comment-out the relevant options in ``yet_binary()``
   - adjust ``GHC_BRANCH_COMMIT``
-  - when major-bumping: adjust ``GHC_BINARY_PV``
+  - when major-bumping: adjust ``GHC_BINARY_PV`` (see ``https://downloads.haskell.org/~ghc/<release>/hadrian-bootstrap-sources/``)
 - look at ``CABAL_CORE_LIB_GHC_PV`` variable in ebuilds and check
   what ones you need to update. I usually look at ``ghc/libraries/*/*.cabal``
   in ghc source tarball.
   - ``grep -l -r CABAL_CORE_LIB_GHC_PV= */*/*.ebuild | sort``
   - ``grep -i '^version:' **/*.cabal | grep -v tests | sort``
+  - (wisely) Use `hackport <https://raw.github.com/gentoo-haskell/hackport/master/README.rst>`_ for that!
 - write/update the corresponding scripts/package.unmask/* file with the new bundled library versions
 
 Done! You can safely try to emerge your shiny new ghc, ideally with FEATURES=test!
 
 Or not quite done (aka final cleanup):
 ======================================
-
-If you really want to expose this ghc to users you'll need to add some
-packages to the overlay. Those packages are **the only ones we allow to
-update**. As of ghc-8.6.1, they are:
-
-- binary
-- Cabal
-- haddock
-- haddock-library
-- haddock-api
-- haskeline
-- mtl
-- parsec
-- stm
-- terminfo
-- text
-- transformers
-- xhtml
-
-(wisely) Use `hackport <https://raw.github.com/gentoo-haskell/hackport/master/README.rst>`_ for that!
 
 Chances are high ghc will not be able to build quite a bit of packages. So mask
 your shiny new ghc (and its libs) in ``profiles/package.mask`` like that:
