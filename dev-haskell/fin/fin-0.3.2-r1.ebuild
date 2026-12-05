@@ -7,7 +7,7 @@ EAPI=8
 
 CABAL_HACKAGE_REVISION=2
 
-CABAL_FEATURES="lib profile haddock hoogle hscolour" # test-suite
+CABAL_FEATURES="lib profile haddock hoogle hscolour test-suite"
 inherit haskell-cabal
 
 DESCRIPTION="Nat and Fin: peano naturals and finite numbers"
@@ -17,7 +17,7 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
-RESTRICT=test # tests fail during src_compile
+# RESTRICT=test # tests fail during src_compile
 
 CABAL_CHDEPS=(
 	'base     >=4.12.0.0 && <4.23' 'base     >=4.12.0.0'
@@ -35,7 +35,6 @@ RDEPEND=">=dev-haskell/boring-0.2.2:=[profile?] <dev-haskell/boring-0.3:=[profil
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
+	test? ( >=dev-haskell/inspection-testing-0.2.0.1
+		dev-haskell/tagged )
 "
-
-#	test? ( >=dev-haskell/inspection-testing-0.2.0.1
-#		dev-haskell/tagged )
