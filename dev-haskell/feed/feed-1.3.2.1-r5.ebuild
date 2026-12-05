@@ -18,6 +18,7 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 CABAL_CHDEPS=(
 	'xml-conduit < 1.10' 'xml-conduit >= 1.10'
+	'base-compat >= 0.9 && < 0.15' 'base-compat >= 0.9'
 )
 
 PATCHES=(
@@ -25,7 +26,7 @@ PATCHES=(
 	"${FILESDIR}/${P}-xml-conduit.patch"
 )
 
-RDEPEND=">=dev-haskell/base-compat-0.9:=[profile?] <dev-haskell/base-compat-0.15:=[profile?]
+RDEPEND=">=dev-haskell/base-compat-0.9:=[profile?]
 	>=dev-haskell/old-locale-1.0:=[profile?] <dev-haskell/old-locale-1.1:=[profile?]
 	>=dev-haskell/old-time-1:=[profile?] <dev-haskell/old-time-1.2:=[profile?]
 	>=dev-haskell/safe-0.3:=[profile?] <dev-haskell/safe-0.4:=[profile?]
