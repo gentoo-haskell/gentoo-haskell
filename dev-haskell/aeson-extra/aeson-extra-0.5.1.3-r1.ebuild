@@ -19,6 +19,7 @@ KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
 	'base                   >=4.7      && <4.20' 'base                   >=4.7      && <4.23'
+	'base-compat-batteries  >=0.11.2   && <0.14' 'base-compat-batteries >=0.11.2'
 	'template-haskell       >=2.8      && <2.22' 'template-haskell       >=2.8      && <2.25'
 	'quickcheck-instances   >=0.3  && <0.4' 'quickcheck-instances   >=0.3  && <0.5'
 	'tasty                  >=0.10 && <1.5' 'tasty                  >=0.10'
@@ -27,7 +28,7 @@ CABAL_CHDEPS=(
 
 RDEPEND=">=dev-haskell/attoparsec-0.11.3.4:=[profile?] <dev-haskell/attoparsec-0.15:=[profile?]
 	>=dev-haskell/attoparsec-aeson-2.1.0.0:=[profile?] <dev-haskell/attoparsec-aeson-2.3:=[profile?]
-	>=dev-haskell/base-compat-batteries-0.11.2:=[profile?] <dev-haskell/base-compat-batteries-0.14:=[profile?]
+	>=dev-haskell/base-compat-batteries-0.11.2:=[profile?]
 	>=dev-haskell/recursion-schemes-4.1.2:=[profile?] <dev-haskell/recursion-schemes-5.3:=[profile?]
 	>=dev-haskell/scientific-0.3:=[profile?] <dev-haskell/scientific-0.4:=[profile?]
 	>=dev-haskell/semialign-1:=[profile?] <dev-haskell/semialign-1.4:=[profile?]
