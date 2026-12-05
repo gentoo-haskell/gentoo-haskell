@@ -28,7 +28,7 @@ DEPEND="
 "
 
 src_prepare() {
-	default
+	haskell-cabal_src_prepare
 
 	if use prefix; then
 		sed -i -e "s,/var/db/pkg,${EPREFIX}&,g" \
@@ -48,11 +48,12 @@ src_configure() {
 		--constraint="Cabal == $(cabal-version)"
 	)
 
-	cabal_src_configure "${config_flags[@]}"
+	haskell-cabal_src_configure "${config_flags[@]}"
 }
 
 src_install() {
-	cabal_src_install
+	haskell-cabal_src_install
 
-	dodoc CHANGELOG.md README.md TODO
+	dodoc CHANGELOG.md README.md USAGE.md TODO
+	doman man/haskell-updater.1
 }
