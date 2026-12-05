@@ -18,6 +18,9 @@ KEYWORDS="~amd64"
 CABAL_CHDEPS=(
 	'base >=4.16 && <4.22' 'base >=4.16'
 )
+PATCHES=(
+	"${FILESDIR}"/${P}-botan-3.14.patch
+)
 
 RDEPEND=">=dev-haskell/botan-bindings-0.3:=[profile?] <dev-haskell/botan-bindings-0.4:=[profile?]
 	>=dev-lang/ghc-9.2.4:=
@@ -26,6 +29,7 @@ RDEPEND=">=dev-haskell/botan-bindings-0.3:=[profile?] <dev-haskell/botan-binding
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.6.3.0
 	test? ( dev-haskell/async
+		>=dev-libs/botan-3.14
 		dev-haskell/hspec
 		dev-haskell/quickcheck
 		dev-haskell/tasty
