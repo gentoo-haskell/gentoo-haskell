@@ -31,7 +31,10 @@ CABAL_CHDEPS=(
 	'Diff                >=0.4   && <0.6' 'Diff >=0.4'
 	'Diff              >=0.4     && <0.6' 'Diff >=0.4'
 	'Diff          >=0.4     && <0.6' 'Diff >=0.4'
-	)
+	'QuickCheck          >=2.14  && <2.15' 'QuickCheck >=2.14'
+	'base-compat       >=0.11.0  && <0.14' 'base-compat >=0.11.0'
+	'base-compat           >=0.11.0   && <0.14' 'base-compat >=0.11.0'
+)
 
 RDEPEND="
 	dev-haskell/cabal:=[profile?]
@@ -40,7 +43,7 @@ RDEPEND="
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 	test? (
-		>=dev-haskell/base-compat-0.11.0 <dev-haskell/base-compat-0.14
+		>=dev-haskell/base-compat-0.11.0
 		>=dev-haskell/base-orphans-0.6 <dev-haskell/base-orphans-0.10
 		dev-haskell/cabal-described
 		dev-haskell/cabal-quickcheck
@@ -50,7 +53,7 @@ DEPEND="${RDEPEND}
 		>=dev-haskell/diff-0.4
 		>=dev-haskell/nothunks-0.1.1.0
 		>=dev-haskell/optparse-applicative-0.13.2.0 <dev-haskell/optparse-applicative-0.19
-		>=dev-haskell/quickcheck-2.14 <dev-haskell/quickcheck-2.15
+		>=dev-haskell/quickcheck-2.14
 		>=dev-haskell/tar-0.5.0.3 <dev-haskell/tar-0.7
 		>=dev-haskell/tasty-1.2.3 <dev-haskell/tasty-1.6
 		>=dev-haskell/tasty-golden-2.3.1.1 <dev-haskell/tasty-golden-2.4
