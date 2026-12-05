@@ -16,11 +16,12 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="call-stacks check-unchecked"
 
-RDEPEND=">=dev-haskell/aeson-0.11.3.0:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
+RDEPEND=">=dev-haskell/aeson-0.11.3.0:=[profile?] <dev-haskell/aeson-2.4:=[profile?]
 	>=dev-haskell/attoparsec-0.11:=[profile?] <dev-haskell/attoparsec-0.15:=[profile?]
-	>=dev-haskell/base-compat-0.9.0:=[profile?] <dev-haskell/base-compat-0.15:=[profile?]
+	>=dev-haskell/base-compat-0.9.0:=[profile?] <dev-haskell/base-compat-0.16:=[profile?]
 	>=dev-haskell/base64-bytestring-1.0.0.1:=[profile?] <dev-haskell/base64-bytestring-1.3:=[profile?]
 	>=dev-haskell/http-types-0.8.6:=[profile?] <dev-haskell/http-types-0.13:=[profile?]
+	>=dev-haskell/kan-extensions-5:=[profile?] <dev-haskell/kan-extensions-6:=[profile?]
 	>=dev-haskell/lens-3.8.5:=[profile?] <dev-haskell/lens-5.4:=[profile?]
 	>=dev-haskell/primitive-0.6.1.0:=[profile?] <dev-haskell/primitive-0.10:=[profile?]
 	>=dev-haskell/random-1.1:=[profile?] <dev-haskell/random-1.4:=[profile?]
