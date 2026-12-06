@@ -1,6 +1,23 @@
 # Package masks for the ::haskell overlay.
 # Keep this header followed by an empty line (needed by pkgdev mask).
 
+# hololeap <hololeap@protonmail.com> (2026-12-06)
+# 
+# These package versions depend on a minimum GHC of 10.0, which is still
+# considered experimental.
+#
+# If you need to use GHC-10.0 or any of these package versions, copy or symlink
+# scripts/package.unmask/ghc-10.0 to your package.mask directory.
+#
+# You can do so by running:
+#
+# ln -s $(portageq get_repo_path / haskell)/scripts/package.unmask/ghc-10.0 \
+#  /etc/portage/package.unmask/ghc-10.0
+#
+# Please report any bugs to
+# https://github.com/gentoo-haskell/gentoo-haskell/issues
+>=dev-haskell/cabal-syntax-3.18
+
 # GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-12-02)
 # Superseded by OverloadedRecordDot / OverlodedRecordUpdate
 # Removal on 2027-01-01.
