@@ -24,3 +24,6 @@ RDEPEND=">=dev-haskell/data-default-class-0.2:=[profile?] <dev-haskell/data-defa
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 "
+CABAL_CHDEPS=(
+	'time >= 1.8 && < 1.15' 'time >= 1.8'
+)
