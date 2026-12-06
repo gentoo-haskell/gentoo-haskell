@@ -1,0 +1,19 @@
+From c3cbe2a2a010e1e3b3cc9c66c227285ab7b25c90 Mon Sep 17 00:00:00 2001
+From: hololeap <hololeap@protonmail.com>
+Date: Sun, 6 Dec 2026 00:51:26 -0700
+Subject: [PATCH 1/1] Disable network-dependent tests
+
+Signed-off-by: hololeap <hololeap@protonmail.com>
+--- a/hie-bios.cabal
++++ b/hie-bios.cabal
+@@ -254,6 +254,7 @@ test-suite parser-tests
+   main-is: ParserTests.hs
+ 
+ test-suite bios-tests
++  buildable: False
+   type: exitcode-stdio-1.0
+   default-language: Haskell2010
+   build-depends:
+-- 
+2.56.1
+
