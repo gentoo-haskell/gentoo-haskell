@@ -15,6 +15,10 @@ LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64"
 
+CABAL_CHDEPS=(
+	'tasty-quickcheck >=0.11.1 && <0.12' 'tasty-quickcheck >=0.10 && <0.12'
+)
+
 RDEPEND=">=dev-haskell/text-1.2:=[profile?] <dev-haskell/text-3:=[profile?]
 	>=dev-haskell/text-builder-core-0.1.1.1:=[profile?] <dev-haskell/text-builder-core-0.2:=[profile?]
 	>=dev-lang/ghc-9.4.5:=
