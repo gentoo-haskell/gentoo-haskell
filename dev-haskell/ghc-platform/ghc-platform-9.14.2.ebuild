@@ -25,7 +25,7 @@ DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 "
 
-CABAL_CORE_LIB_GHC_PV="9.12.4 9.14.2"
+CABAL_CORE_LIB_GHC_PV="9.14.2"
 
 src_prepare() {
 	sed -i -e \
