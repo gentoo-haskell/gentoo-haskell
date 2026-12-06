@@ -13,6 +13,7 @@ code-range - Enable codeRange plugin
 eval - Enable eval plugin
 explicit-fields - Enable explicit-fields plugin
 explicit-fixity - Enable explicit-fixity plugin
+export - Enable export plugin
 floskell - Enable floskell plugin
 fourmolu - Enable fourmolu plugin 
 gadt - Enable GADT plugin

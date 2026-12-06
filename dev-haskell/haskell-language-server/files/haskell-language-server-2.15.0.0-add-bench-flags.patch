@@ -1,0 +1,38 @@
+From 992eeebee0ecefd57c7424a830679a5c4a45afd6 Mon Sep 17 00:00:00 2001
+From: hololeap <hololeap@protonmail.com>
+Date: Sun, 6 Dec 2026 01:37:59 -0700
+Subject: [PATCH 1/1] Add bench flags
+
+Allows for disabling the benchmark executable/library
+
+Signed-off-by: hololeap <hololeap@protonmail.com>
+--- a/haskell-language-server.cabal
++++ b/haskell-language-server.cabal
+@@ -2244,7 +2244,8 @@ test-suite ghcide-tests
+ 
+ flag ghcide-bench
+   description: Build the ghcide-bench executable
+-  default:     True
++  default:     False
++  manual:      True
+ 
+ executable ghcide-bench
+     import: defaults
+@@ -2279,7 +2280,14 @@ executable ghcide-bench
+         RecordWildCards
+         ViewPatterns
+ 
++flag ghcide-bench-lib
++    description: Build the ghcide-bench-lib library
++    default:     False
++    manual:      True
++
+ library ghcide-bench-lib
++    if !flag(ghcide-bench-lib)
++      buildable: False
+     import: defaults
+     hs-source-dirs: ghcide-bench/src
+     ghc-options: -Wall -Wno-name-shadowing
+-- 
+2.56.1
+

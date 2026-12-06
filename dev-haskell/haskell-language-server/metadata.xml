@@ -13,12 +13,14 @@
 		<flag name="hls_plugins_cabal-fmt">Enable cabalfmt plugin</flag>
 		<flag name="hls_plugins_cabal-gild">Enable cabalgild plugin</flag>
 		<flag name="hls_plugins_call-hierarchy">Enable callHierarchy plugin</flag>
+<!--		<flag name="hls_plugins_case-split">Enable case-split plugin</flag> -->
 		<flag name="hls_plugins_change-type-signature">Change a declarations type signature with a Code Action</flag>
 		<flag name="hls_plugins_class">Enable class plugin</flag>
 		<flag name="hls_plugins_code-range">Enable codeRange plugin</flag>
 		<flag name="hls_plugins_eval">Enable eval plugin</flag>
 		<flag name="hls_plugins_explicit-fields">Enable explicit-fields plugin</flag>
 		<flag name="hls_plugins_explicit-fixity">Enable explicit-fixity plugin</flag>
+		<flag name="hls_plugins_export">Enable export plugin</flag>
 		<flag name="hls_plugins_floskell">Enable floskell plugin</flag>
 <!-- 		<flag name="hls_plugins_fourmolu">Enable fourmolu plugin</flag> -->
 		<flag name="hls_plugins_gadt">Enable GADT plugin</flag>
