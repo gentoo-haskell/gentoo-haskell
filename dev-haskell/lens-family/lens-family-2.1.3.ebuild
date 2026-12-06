@@ -21,3 +21,6 @@ RDEPEND=">=dev-haskell/lens-family-core-2.1.0:=[profile?] <dev-haskell/lens-fami
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 "
+CABAL_CHDEPS=(
+	'containers           >= 0.5.8   && < 0.8' 'containers           >= 0.5.8'
+	)
