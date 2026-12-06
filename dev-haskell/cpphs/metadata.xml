@@ -7,6 +7,6 @@
 	</maintainer>
 	<upstream>
 		<remote-id type="hackage">cpphs</remote-id>
-		<remote-id type="github">hackage-trustees/malcolm-wallace-universe</remote-id>
+		<remote-id type="github">haskell-pkg-janitors/cpphs</remote-id>
 	</upstream>
 </pkgmetadata>
