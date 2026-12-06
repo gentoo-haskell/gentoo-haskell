@@ -26,6 +26,7 @@ CABAL_CHDEPS=(
 	'base                    >= 4.11    && < 4.21' 'base          >=4.10     && <6'
 	'ghc-prim                >= 0.3.1.0 && < 0.12' 'ghc-prim                >= 0.3.1.0'
 	'tasty-quickcheck        >= 0.8     && < 0.11' 'tasty-quickcheck >= 0.8 && < 0.12'
+	'containers              >= 0.5     && < 0.8' 'containers              >= 0.5'
 )
 
 RDEPEND=">=dev-haskell/half-0.2.2.3:=[profile?] <dev-haskell/half-0.4:=[profile?]
