@@ -1,0 +1,35 @@
+microlens 0.5 moved the FieldN classes from Lens.Micro.Internal to Lens.Micro.
+
+--- a/src/Pixelpusher/Custom/Fixed.hs
++++ b/src/Pixelpusher/Custom/Fixed.hs
+@@ -76,7 +76,7 @@
+ import Foreign.C.Types (CFloat, CInt (CInt))
+ import GHC.Exts ((*#), (+#))
+ import GHC.Generics (Generic)
+-import Lens.Micro.Internal (Field1 (..), Field2 (..))
++import Lens.Micro (Field1 (..), Field2 (..))
+ import Numeric.Fixed qualified as F
+ import System.Random.MWC qualified as MWC
+ 
+--- a/src/Pixelpusher/Custom/Float.hs
++++ b/src/Pixelpusher/Custom/Float.hs
+@@ -29,7 +29,7 @@
+ import Data.Functor ((<&>))
+ import Foreign (castPtr)
+ import Foreign.Storable
+-import Lens.Micro.Internal (Field1 (..), Field2 (..), Field3 (..), Field4 (..))
++import Lens.Micro (Field1 (..), Field2 (..), Field3 (..), Field4 (..))
+ 
+ import Pixelpusher.Custom.Linear (V2 (V2), nearZero)
+ 
+--- a/src/Pixelpusher/Custom/Linear.hs
++++ b/src/Pixelpusher/Custom/Linear.hs
+@@ -43,7 +43,7 @@
+ import Data.Serialize (Serialize)
+ import Foreign.C.Types (CDouble, CFloat)
+ import GHC.Generics
+-import Lens.Micro.Internal (Field1 (..), Field2 (..))
++import Lens.Micro (Field1 (..), Field2 (..))
+ 
+ --------------------------------------------------------------------------------
+ -- Strict versions of vectors (assuming StrictData is enabled)

@@ -285,6 +285,7 @@ dev-haskell/country-codes
 >=dev-haskell/singletons-base-3.5
 >=dev-haskell/singletons-base-code-generator-0.1
 >=dev-haskell/stack-3.11
+>=games-arcade/pixelpusher-0.96.0
 
 # hololeap <hololeap@protonmail.com> (2024-06-09)
 #
