@@ -17,6 +17,8 @@
 # Please report any bugs to
 # https://github.com/gentoo-haskell/gentoo-haskell/issues
 >=dev-haskell/cabal-syntax-3.18
+>=dev-haskell/cabal-3.18
+>=dev-haskell/hooks-exe-3.18
 
 # GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-12-02)
 # Superseded by OverloadedRecordDot / OverlodedRecordUpdate
