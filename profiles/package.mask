@@ -38,6 +38,7 @@ dev-haskell/witherable-class
 >=dev-haskell/haddock-2.33
 >=dev-haskell/haddock-api-2.33
 >=dev-haskell/hadrian-9.14
+>=dev-haskell/ghc-exactprint-1.14
 
 # GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
 # needs ghc-9.12
