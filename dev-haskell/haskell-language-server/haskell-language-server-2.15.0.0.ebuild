@@ -3,7 +3,7 @@
 
 EAPI=8
 
-#hackport: flags: alternateNumberFormat:hls_plugins_alternate-number-format,cabal:hls_plugins_cabal,cabalfmt:hls_plugins_cabal-fmt,cabalgild:hls_plugins_cabal-gild,callHierarchy:hls_plugins_call-hierarchy,caseSplit:hls_plugins_case-split,changeTypeSignature:hls_plugins_change-type-signature,class:hls_plugins_class,codeRange:hls_plugins_code-range,eval:hls_plugins_eval,explicitFields:hls_plugins_explicit-fields,explicitFixity:hls_plugins_explicit-fixity,export:hls_plugins_export,fourmolu:hls_plugins_fourmolu,gadt:hls_plugins_gadt,hlint:hls_plugins_hlint,importLens:hls_plugins_import-lens,notes:hls_plugins_notes,ormolu:hls_plugins_ormolu,overloadedRecordDot:hls_plugins_overloaded-record-dot,plugin-tutorial:examples,pragmas:hls_plugins_pragmas,qualifyImportedNames:hls_plugins_qualify-imported-names,refactor:hls_plugins_refactor,rename:hls_plugins_rename,semanticTokens:hls_plugins_semantic-tokens,splice:hls_plugins_splice,stan:hls_plugins_stan,stylishhaskell:hls_plugins_stylish-haskell,-dynamic,+ghc-lib,+ignore-plugins-ghc-bounds,-pedantic,-isolateCabalfmtTests
+#hackport: flags: alternateNumberFormat:hls_plugins_alternate-number-format,cabal:hls_plugins_cabal,cabalfmt:hls_plugins_cabal-fmt,cabalgild:hls_plugins_cabal-gild,callHierarchy:hls_plugins_call-hierarchy,caseSplit:hls_plugins_case-split,changeTypeSignature:hls_plugins_change-type-signature,class:hls_plugins_class,codeRange:hls_plugins_code-range,eval:hls_plugins_eval,explicitFields:hls_plugins_explicit-fields,explicitFixity:hls_plugins_explicit-fixity,export:hls_plugins_export,fourmolu:hls_plugins_fourmolu,gadt:hls_plugins_gadt,hlint:hls_plugins_hlint,importLens:hls_plugins_import-lens,notes:hls_plugins_notes,ormolu:hls_plugins_ormolu,overloadedRecordDot:hls_plugins_overloaded-record-dot,plugin-tutorial:examples,pragmas:hls_plugins_pragmas,qualifyImportedNames:hls_plugins_qualify-imported-names,refactor:hls_plugins_refactor,rename:hls_plugins_rename,semanticTokens:hls_plugins_semantic-tokens,signatureHelp:hls_plugins_signature-help,splice:hls_plugins_splice,stan:hls_plugins_stan,stylishHaskell:hls_plugins_stylish-haskell,-dynamic,+ghc-lib,+ignore-plugins-ghc-bounds,-pedantic,-isolateCabalfmtTests,-isolateCabalGildTests,test-exe:ghcide-test-exe
 
 CABAL_HACKAGE_REVISION=1
 
@@ -49,6 +49,7 @@ IUSE="
 	+hls_plugins_refactor
 	+hls_plugins_rename
 	+hls_plugins_semantic-tokens
+	+hls_plugins_signature-help
 	+hls_plugins_splice
 	hls_plugins_stylish-haskell
 "
@@ -301,6 +302,7 @@ BDEPEND="
 
 src_configure() {
 	config_flags=(
+		# Enabled plugins
 		$(cabal_flag examples plugin-tutorial)
 		$(cabal_flag hls_plugins_alternate-number-format alternateNumberFormat)
 		$(cabal_flag hls_plugins_cabal cabal)
@@ -324,19 +326,28 @@ src_configure() {
 		$(cabal_flag hls_plugins_refactor refactor)
 		$(cabal_flag hls_plugins_rename rename)
 		$(cabal_flag hls_plugins_semantic-tokens semanticTokens)
+		$(cabal_flag hls_plugins_signature-help signatureHelp)
 		$(cabal_flag hls_plugins_splice splice)
 		$(cabal_flag hls_plugins_stylish-haskell stylishhaskell)
+
+		# Test flags
 		$(cabal_flag ghcide-bench)
 		$(cabal_flag ghcide-bench-lib)
 		$(cabal_flag ghcide-test-exe test-exe)
+
+		# Disabled plugins
+		--flag=-caseSplit
 		--flag=-fourmolu
 		--flag=-ormolu
 		--flag=-stan
+
+		# Unwanted misc flags
 		--flag=-dynamic
 		--flag=ghc-lib
 		--flag=ignore-plugins-ghc-bounds
 		--flag=-pedantic
-		--flag=-isoloateCabalfmtTests
+		--flag=-isolateCabalfmtTests
+		--flag=-isolateCabalGildTests
 	)
 
 	haskell-cabal_src_configure "${config_flags[@]}"

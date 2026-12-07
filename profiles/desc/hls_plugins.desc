@@ -1,13 +1,14 @@
 # hololeap <hololeap@protonmail.com> (2021-01-30)
-# Plugins for dev-util/haskell-language-server
-# (Updated 2024-01-20)
+# Plugins for dev-haskell/haskell-language-server
+# (Updated 2026-12-06)
 
-alternate-number-format - Enable Alternate Number Format plugin
+alternate-number-format - Enable alternateNumberFormat plugin
 cabal - Enable cabal plugin
-cabal-fmt - Enable cabalFmt plugin
-cabal-gild - Enable cabalgild plugin
+cabal-fmt - Enable cabal-fmt plugin
+cabal-gild - Enable cabal-gild plugin
 call-hierarchy - Enable callHierarchy plugin
-change-type-signature - Change a declarations type signature with a Code Action
+case-split - Enable caseSplit plugin
+change-type-signature - Enable changeTypeSignature plugin
 class - Enable class plugin
 code-range - Enable codeRange plugin
 eval - Enable eval plugin
@@ -15,20 +16,21 @@ explicit-fields - Enable explicit-fields plugin
 explicit-fixity - Enable explicit-fixity plugin
 export - Enable export plugin
 floskell - Enable floskell plugin
-fourmolu - Enable fourmolu plugin 
-gadt - Enable GADT plugin
+fourmolu - Enable fourmolu plugin
+gadt - Enable gadt plugin
 hlint - Enable hlint plugin
 import-lens - Enable importLens plugin
 module-name - Enable moduleName plugin
 notes - Enable notes plugin
 ormolu - Enable ormolu plugin
-overloaded-record-dot - Enable overloadedRecordDot plugin
-pragmas - Enable pragmas plugin
+overloaded-record-dot - Enable overloaded-record-dot plugin
+pragmas - Enable pragmas plugins
 qualify-imported-names - Enable qualifyImportedNames plugin
-refactor - Enable refactor plugin
+refactor - Enable refactor plugins
 rename - Enable rename plugin
 retrie - Enable retrie plugin
 semantic-tokens - Enable semanticTokens plugin
+signature-help - Enable signatureHelp plugin
 splice - Enable splice plugin
 stan - Enable stan plugin
-stylish-haskell - Enable stylishHaskell plugin
+stylish-haskell - Enable stylish-haskell plugin
