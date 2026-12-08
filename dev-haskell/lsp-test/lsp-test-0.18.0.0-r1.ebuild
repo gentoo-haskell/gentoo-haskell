@@ -38,5 +38,6 @@ RDEPEND=">=dev-haskell/aeson-2:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.6.3.0
 	test? ( dev-haskell/hspec
+		dev-haskell/lsp[examples]
 		dev-haskell/unliftio )
 "
