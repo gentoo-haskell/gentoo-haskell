@@ -18,21 +18,21 @@ Signed-off-by: hololeap <hololeap@protonmail.com>
  
  executable ghcide-bench
      import: defaults
-@@ -2279,7 +2280,14 @@ executable ghcide-bench
+@@ -2279,6 +2280,13 @@ executable ghcide-bench
          RecordWildCards
          ViewPatterns
  
 +flag ghcide-bench-lib
 +    description: Build the ghcide-bench-lib library
-+    default:     False
++    default:     False
 +    manual:      True
 +
  library ghcide-bench-lib
++    import: defaults
 +    if !flag(ghcide-bench-lib)
 +      buildable: False
-     import: defaults
+-    import: defaults
      hs-source-dirs: ghcide-bench/src
-     ghc-options: -Wall -Wno-name-shadowing
 -- 
 2.56.1
 
