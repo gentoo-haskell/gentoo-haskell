@@ -49,7 +49,7 @@ DEPEND="${RDEPEND}
 		>=dev-haskell/tasty-1.5 <dev-haskell/tasty-1.6
 		>=dev-haskell/tasty-golden-2.3.5 <dev-haskell/tasty-golden-2.4
 		>=dev-haskell/trifecta-2.1.4 <dev-haskell/trifecta-2.2
-		>=dev-haskell/tasty-quickcheck-0.10.3 <dev-haskell/tasty-quickcheck-0.12 )
+		>=dev-haskell/tasty-quickcheck-0.10.2 <dev-haskell/tasty-quickcheck-0.12 )
 "
 
 src_configure() {
