@@ -621,7 +621,6 @@ src_prepare() {
 		# Loosen base depends
 		for f in "${WORKDIR}/cryptohash-sha256.cabal" \
 					 "${WORKDIR}/hashable.cabal" \
-					 "${WORKDIR}/process.cabal" \
 					 "${WORKDIR}/splitmix.cabal"
 		do
 			sed -i ${f} -e 's@\(base.*\)4.21@\15@g' || die
