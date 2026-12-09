@@ -1,0 +1,24 @@
+From https://github.com/phoityne/haskell-debug-adapter/pull/40 
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Wed, 9 Dec 2026 21:13:38 +0100
+Subject: [PATCH] fixing for hie_bios >= 0.20.0
+
+---
+ src/Haskell/Debug/Adapter/State/Init/Launch.hs | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/Haskell/Debug/Adapter/State/Init/Launch.hs b/src/Haskell/Debug/Adapter/State/Init/Launch.hs
+index 5e83fff..a4f6ff1 100644
+--- a/src/Haskell/Debug/Adapter/State/Init/Launch.hs
++++ b/src/Haskell/Debug/Adapter/State/Init/Launch.hs
+@@ -167,7 +167,9 @@ startGHCi req = do
+ 
+     -- getCompilerOptions depends on CWD being the proper root dir.
+     let compilerOpts = D.withCurrentDirectory cwd $
+-#if MIN_VERSION_hie_bios(0,14,0)
++#if MIN_VERSION_hie_bios(0,20,0)
++                          HIE.getCompilerOptions (HIE.singleTarget startup_file) HIE.LoadFile cradle
++#elif MIN_VERSION_hie_bios(0,14,0)
+                           HIE.getCompilerOptions startup_file HIE.LoadFile cradle
+ #else
+                           HIE.getCompilerOptions startup_file [] cradle

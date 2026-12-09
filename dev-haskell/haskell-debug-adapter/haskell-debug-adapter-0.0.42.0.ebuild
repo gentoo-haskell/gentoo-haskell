@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/phoityne/haskell-debug-adapter/"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+PATCHES=(
+	"${FILESDIR}"/${P}-hie-bios-0.20.patch
+)
 
 RDEPEND="dev-haskell/aeson:=[profile?]
 	dev-haskell/async:=[profile?]
