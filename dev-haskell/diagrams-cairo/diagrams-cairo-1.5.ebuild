@@ -16,12 +16,15 @@ HOMEPAGE="https://diagrams.github.io"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+CABAL_CHDEPS=(
+	'diagrams-lib >=1.3 && <1.6' 'diagrams-lib >=1.3'
+)
 
 RDEPEND=">=dev-haskell/cairo-0.12.4:=[profile?] <dev-haskell/cairo-0.14:=[profile?]
 	dev-haskell/colour:=[profile?]
 	>=dev-haskell/data-default-0.8:=[profile?] <dev-haskell/data-default-0.9:=[profile?]
 	>=dev-haskell/diagrams-core-1.3:=[profile?] <dev-haskell/diagrams-core-1.6:=[profile?]
-	>=dev-haskell/diagrams-lib-1.3:=[profile?] <dev-haskell/diagrams-lib-1.6:=[profile?]
+	>=dev-haskell/diagrams-lib-1.3:=[profile?]
 	>=dev-haskell/hashable-1.1:=[profile?] <dev-haskell/hashable-1.6:=[profile?]
 	>=dev-haskell/juicypixels-3.1.3.2:=[profile?] <dev-haskell/juicypixels-3.4:=[profile?]
 	>=dev-haskell/lens-3.8:=[profile?] <dev-haskell/lens-5.4:=[profile?]
