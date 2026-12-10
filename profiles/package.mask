@@ -53,6 +53,7 @@ dev-haskell/witherable-class
 >=dev-haskell/cabal-syntax-3.16
 >=dev-haskell/cabal-test-3.16
 >=dev-haskell/ghc-lib-parser-9.14
+>=dev-haskell/ghc-lib-parser-ex-9.14
 >=dev-haskell/ghc-platform-9.14
 >=dev-haskell/ghc-toolchain-9.14
 >=dev-haskell/haddock-2.33
