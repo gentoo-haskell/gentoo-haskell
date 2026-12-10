@@ -18,6 +18,11 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="profile +threads"
+CABAL_CHDEPS=(
+	'base                  >=4.15.1.0  && <4.22' 'base >=4.15.1.0'
+	'base               >=4.15.1.0  && <4.22' 'base >=4.15.1.0'
+	'time                            >=1.9.3     && <1.15' 'time >= 1.9.3'
+)
 
 RDEPEND=">=dev-haskell/async-2.2.5:=[profile?] <dev-haskell/async-2.3:=[profile?]
 	>=dev-haskell/conduit-1.3.6:=[profile?] <dev-haskell/conduit-1.4:=[profile?]
