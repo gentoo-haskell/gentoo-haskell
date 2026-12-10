@@ -17,6 +17,10 @@ HOMEPAGE="https://github.com/gentoo-haskell/cabal-portage/tree/main/portage-hs"
 LICENSE="AGPL-3"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >=4.13 && <4.22' 'base >=4.13'
+	'containers <0.8' 'containers'
+)
 
 RDEPEND="<dev-haskell/hashable-1.6:=[profile?]
 	<dev-haskell/parsable-0.2:=[profile?]
