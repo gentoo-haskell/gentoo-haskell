@@ -16,10 +16,13 @@ HOMEPAGE="https://projects.haskell.org/diagrams/"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'diagrams-lib >= 1.3 && < 1.6' 'diagrams-lib >= 1.3'
+)
 
 RDEPEND=">=dev-haskell/cairo-0.12.4:=[profile?] <dev-haskell/cairo-0.14:=[profile?]
 	>=dev-haskell/diagrams-cairo-1.3:=[profile?] <dev-haskell/diagrams-cairo-1.6:=[profile?]
-	>=dev-haskell/diagrams-lib-1.3:=[profile?] <dev-haskell/diagrams-lib-1.6:=[profile?]
+	>=dev-haskell/diagrams-lib-1.3:=[profile?]
 	>=dev-haskell/gtk-0.12.0:=[profile?] <dev-haskell/gtk-0.16:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
