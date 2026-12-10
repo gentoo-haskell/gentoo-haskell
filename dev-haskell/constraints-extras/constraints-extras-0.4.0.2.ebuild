@@ -15,6 +15,9 @@ HOMEPAGE="https://github.com/obsidiansystems/constraints-extras"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'template-haskell >=2.11 && <2.24' 'template-haskell >=2.11'
+	)
 
 RDEPEND=">=dev-haskell/constraints-0.9:=[profile?] <dev-haskell/constraints-0.15:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
