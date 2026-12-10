@@ -16,6 +16,9 @@ SRC_URI="https://github.com/gentoo-haskell/${PN}/releases/download/${P}/${P}.tar
 LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >=4.16 && <4.22' 'base >= 4.16'
+	)
 
 RDEPEND=">=dev-haskell/conduit-1.3.0:= <dev-haskell/conduit-1.4:=
 	>=dev-haskell/conduit-extra-1.1.12:= <dev-haskell/conduit-extra-1.4:=
