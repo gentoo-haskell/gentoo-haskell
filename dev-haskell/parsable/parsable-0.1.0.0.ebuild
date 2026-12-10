@@ -17,6 +17,9 @@ HOMEPAGE="https://github.com/gentoo-haskell/cabal-portage/tree/main/parsable"
 LICENSE="AGPL-3"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >=4.13 && <4.22' 'base >=4.13'
+)
 
 RDEPEND="<dev-haskell/parsec-3.2:=[profile?]
 	<dev-haskell/text-2.2:=[profile?]
