@@ -17,6 +17,10 @@ HOMEPAGE="https://github.com/bgamari/monoidal-containers"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base                  >=4.7   && <4.22' 'base >= 4.7'
+	'containers            >=0.5.9 && <0.8' 'containers >=0.5.9'
+)
 
 RDEPEND=">=dev-haskell/aeson-1.0:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 	>=dev-haskell/hashable-1.2:=[profile?] <dev-haskell/hashable-1.6:=[profile?]
