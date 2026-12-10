@@ -7,6 +7,7 @@
 	</maintainer>
 	<use>
 		<flag name="debug-conflict-sets">Add additional information to ConflictSets</flag>
+		<flag name="legacy-comparison">Enable comparison between the new and legacy cabal.project parser</flag>
 		<flag name="lukko">Use @lukko@ for file-locking</flag>
 		<flag name="native-dns">Enable use of the [resolv](https://hackage.haskell.org/package/resolv) &amp; [windns](https://hackage.haskell.org/package/windns) packages for performing DNS lookups</flag>
 	</use>
