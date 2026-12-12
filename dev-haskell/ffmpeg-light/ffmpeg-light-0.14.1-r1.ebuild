@@ -7,7 +7,7 @@ EAPI=8
 #hackport: flags: BuildDemo:exmaples,BuildRasterDemo:examples,BuildVPlayDemo:examples,BuildTranscodeDemo:examples,BuildAudioExtractDemo:examples,BuildAudioSinDemo:examples
 
 CABAL_FEATURES="lib profile haddock hoogle hscolour"
-inherit haskell-cabal
+inherit ffmpeg-compat haskell-cabal
 
 DESCRIPTION="Minimal bindings to the FFmpeg library"
 HOMEPAGE="https://github.com/acowley/ffmpeg-light"
@@ -40,7 +40,7 @@ RDEPEND="dev-haskell/either:=[profile?]
 	>=dev-haskell/juicypixels-3.2:=[profile?] <dev-haskell/juicypixels-3.4:=[profile?]
 	>=dev-haskell/vector-0.10.9:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
-	<media-video/ffmpeg-5.1:=
+	media-video/ffmpeg-compat:4=
 	examples? (
 		dev-haskell/monad-loops:=[profile?]
 		>=dev-haskell/rasterific-0.3:=[profile?]
@@ -54,6 +54,9 @@ DEPEND="${RDEPEND}
 "
 
 src_configure() {
+	# FFmpeg 4 from ffmpeg-compat, so that the system FFmpeg can stay current
+	ffmpeg_compat_setup 4
+	#
 	# vplay demo fails to build
 	haskell-cabal_src_configure \
 		$(cabal_flag examples buildaudioextractdemo) \
