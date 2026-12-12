@@ -1,0 +1,33 @@
+From: https://github.com/snoyberg/mono-traversable/commit/56a8d39a019fef3aca5533c0a6edb2e8df07a5de
+From: sternenseemann <sternenseemann@systemli.org>
+Date: Wed, 25 Feb 2026 12:26:31 +0100
+Subject: [PATCH] mono-traversable/test: write out type signature for
+ Containers test
+
+Without this, the test suite fails to compile with GHC 9.14.1. For
+some reason, it infers a concrete type (e.g. Map Int Int) which then
+prevent the other two test statements (IntMap, HashMap Int Int) from
+compiling.
+---
+ mono-traversable/test/Main.hs | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/mono-traversable/test/Main.hs b/mono-traversable/test/Main.hs
+index 87166598..2cbc031d 100644
+--- a/test/Main.hs
++++ b/test/Main.hs
+@@ -357,7 +357,13 @@ main = hspec $ do
+         test "List" ([5 :: Int])
+ 
+     describe "Containers" $ do
+-        let test typ dummy xlookup xinsert xdelete = describe typ $ do
++        let test :: (IsMap a, Eq a, Show a, MapValue a ~ Int, ContainerKey a ~ Int)
++                 => String -> a
++                 -> (ContainerKey a -> a -> Maybe (MapValue a)) -- ^ lookup
++                 -> (ContainerKey a -> MapValue a -> a -> a)    -- ^ insert
++                 -> (ContainerKey a -> a -> a)                  -- ^ delete
++                 -> Spec
++            test typ dummy xlookup xinsert xdelete = describe typ $ do
+                 prop "difference" $ \(DuplPairs xs) (DuplPairs ys) ->
+                     let m1 = mapFromList xs `difference` mapFromList ys
+                         m2 = mapFromListAs (xs `difference` ys) dummy

@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/snoyberg/mono-traversable#readme"
 LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+PATCHES=(
+	"${FILESDIR}"/${P}-ghc-914.patch
+)
 
 RDEPEND="dev-haskell/hashable:=[profile?]
 	>=dev-haskell/split-0.2:=[profile?]
