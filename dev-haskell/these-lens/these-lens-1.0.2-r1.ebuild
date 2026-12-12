@@ -16,6 +16,9 @@ HOMEPAGE="https://github.com/haskellari/these"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >=4.12.0.0 && <4.22' 'base >=4.12.0.0'
+)
 
 RDEPEND=">=dev-haskell/lens-5.2.1:=[profile?] <dev-haskell/lens-5.4:=[profile?]
 	>=dev-haskell/these-1.2.1:=[profile?] <dev-haskell/these-1.3:=[profile?]
