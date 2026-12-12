@@ -1,0 +1,43 @@
+From 2485f9c2e966722bd870af41fc760ef8f9624960 Mon Sep 17 00:00:00 2001
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Sat, 12 Dec 2026 19:07:31 +0100
+Subject: [PATCH] b
+
+---
+ src/Control/Monad/Search.hs | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/Control/Monad/Search.hs b/src/Control/Monad/Search.hs
+index f2e32fa..391fa6e 100644
+--- a/src/Control/Monad/Search.hs
++++ b/src/Control/Monad/Search.hs
+@@ -275,7 +275,7 @@ instance MonadSearch c m => MonadSearch c (ReaderT r m) where
+     junction lhs rhs = ReaderT $
+         \r -> junction (runReaderT lhs r) (runReaderT rhs r)
+     abandon = lift abandon
+-    seal m = ReaderT $ \r -> seal (runReaderT m r)
++    seal m = ReaderT $ seal . runReaderT m
+     collapse = lift collapse
+ 
+ instance (Monoid w, MonadSearch c m) => MonadSearch c (Lazy.WriterT w m) where
+@@ -299,7 +299,7 @@ instance MonadSearch c m => MonadSearch c (Lazy.StateT s m) where
+     junction lhs rhs = Lazy.StateT $
+         \s -> junction (Lazy.runStateT lhs s) (Lazy.runStateT rhs s)
+     abandon = lift abandon
+-    seal m = Lazy.StateT $ \s -> seal (Lazy.runStateT m s)
++    seal m = Lazy.StateT $ seal . Lazy.runStateT m
+     collapse = lift collapse
+ 
+ instance MonadSearch c m => MonadSearch c (Strict.StateT s m) where
+@@ -307,7 +307,7 @@ instance MonadSearch c m => MonadSearch c (Strict.StateT s m) where
+     junction lhs rhs = Strict.StateT $
+         \s -> junction (Strict.runStateT lhs s) (Strict.runStateT rhs s)
+     abandon = lift abandon
+-    seal m = Strict.StateT $ \s -> seal (Strict.runStateT m s)
++    seal m = Strict.StateT $ seal . Strict.runStateT m
+     collapse = lift collapse
+ 
+ instance (Monoid w, MonadSearch c m) => MonadSearch c (Lazy.RWST r w s m) where
+-- 
+2.56.1
+

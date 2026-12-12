@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/ennocramer/monad-dijkstra"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+PATCHES=(
+	"${FILESDIR}"/${P}-hlint.patch
+)
 
 RDEPEND="
 	>=dev-haskell/free-4.12.0:=[profile?] <dev-haskell/free-5.3:=[profile?]
