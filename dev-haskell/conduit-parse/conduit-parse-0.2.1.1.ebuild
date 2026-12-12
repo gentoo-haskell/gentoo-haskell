@@ -15,7 +15,9 @@ SRC_URI="https://hackage.haskell.org/package/${P}/${P}.tar.gz"
 LICENSE="WTFPL-2"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
-IUSE=""
+PATCHES=(
+	"${FILESDIR}"/${P}-hlint.patch
+)
 
 RDEPEND=">=dev-haskell/conduit-1.3:=[profile?]
 	dev-haskell/dlist:=[profile?]

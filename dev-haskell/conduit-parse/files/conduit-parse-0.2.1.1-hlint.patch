@@ -1,0 +1,26 @@
+From 447d3dda6c403fa926472cf0d3de9175cc3eefc7 Mon Sep 17 00:00:00 2001
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Sat, 12 Dec 2026 19:21:35 +0100
+Subject: [PATCH] b
+
+---
+ Data/Conduit/Parser/Internal.hs | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/Data/Conduit/Parser/Internal.hs b/Data/Conduit/Parser/Internal.hs
+index 419a2f3..033e4e9 100644
+--- a/Data/Conduit/Parser/Internal.hs
++++ b/Data/Conduit/Parser/Internal.hs
+@@ -72,8 +72,7 @@ instance Alternative (ConduitParser i m) where
+   empty = ConduitParser $ throwError $ Unexpected "ConduitParser.empty"
+ 
+   parserA <|> parserB = catchError parserA $ \ea ->
+-    catchError parserB $ \eb ->
+-      throwError $ BothFailed ea eb
++    catchError parserB $ throwError . BothFailed ea
+ 
+ -- | Parsing combinators can be used with 'ConduitParser's.
+ instance (Monad m) => Parsing (ConduitParser i m) where
+-- 
+2.56.1
+
