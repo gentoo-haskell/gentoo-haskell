@@ -1,0 +1,29 @@
+From: https://github.com/haskell/vector/commit/b8290c30e2
+
+--- a/tests-inspect/Inspect/DerivingVia.hs
++++ b/tests-inspect/Inspect/DerivingVia.hs
+@@ -17,6 +17,7 @@
+ import qualified Data.Vector.Generic         as VG
+ import qualified Data.Vector.Generic.Mutable as VGM
+ import qualified Data.Vector.Unboxed         as VU
++import GHC.Base (IP)
+ import GHC.Generics (Generic)
+ 
+ import Inspect.DerivingVia.OtherFoo
+@@ -64,12 +65,12 @@
+ -- and even mentions of Foo data type.
+ tests :: TestTree
+ tests = testGroup "iso-deriving"
+-  [ $(inspectObligations [(`doesNotUse` 'Foo), hasNoGenerics, hasNoTypeClasses]
++  [ $(inspectObligations [(`doesNotUse` 'Foo), hasNoGenerics, (`hasNoTypeClassesExcept` [''IP])]
+        'map_Foo)
+-  , $(inspectObligations [(`doesNotUse` 'OtherFoo), hasNoGenerics, hasNoTypeClasses]
++  , $(inspectObligations [(`doesNotUse` 'OtherFoo), hasNoGenerics, (`hasNoTypeClassesExcept` [''IP])]
+        'pipeline_Foo)
+-  , $(inspectObligations [(`doesNotUse` 'OtherFoo), hasNoGenerics, hasNoTypeClasses]
++  , $(inspectObligations [(`doesNotUse` 'OtherFoo), hasNoGenerics, (`hasNoTypeClassesExcept` [''IP])]
+        'map_OtherFoo)
+-  , $(inspectObligations [(`doesNotUse` 'OtherFoo), hasNoGenerics, hasNoTypeClasses]
++  , $(inspectObligations [(`doesNotUse` 'OtherFoo), hasNoGenerics, (`hasNoTypeClassesExcept` [''IP])]
+        'pipeline_OtherFoo)
+   ]

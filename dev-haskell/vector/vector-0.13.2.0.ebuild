@@ -21,6 +21,7 @@ IUSE="+boundschecks internalchecks unsafechecks"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-0.12.3.1-disable-doctests.patch"
+	"${FILESDIR}/${P}-inspection-ip.patch"
 )
 
 CABAL_CHDEPS=(
