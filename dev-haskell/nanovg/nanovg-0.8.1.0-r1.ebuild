@@ -22,6 +22,7 @@ IUSE="examples gles +truetype"
 # Make example executables more resiliant to name collisions
 CABAL_CHDEPS=(
 	'executable example00' 'executable nanovg-example'
+	'containers >= 0.5 && < 0.7' 'containers >= 0.5'
 )
 
 RDEPEND="
