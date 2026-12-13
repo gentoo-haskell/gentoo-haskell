@@ -18,6 +18,8 @@ KEYWORDS="~amd64"
 
 # The <hlint-3.5 restriction on ghc-9.0 shouldn't be necessary with ghc-lib
 CABAL_CHDEPS=(
+	'base >=4.9 && <=4.22' 'base >=4.9'
+	'containers >=0.6 && <0.8' 'containers >=0.6'
 	'hlint (<2.1 || >=2.2.2) && <3.5' 'hlint >= 2.2.2'
 	'hlint >=3.5 && <3.6' 'hlint >=3.5'
 	'lens >=4.7 && <5.4' 'lens >= 4.7'
