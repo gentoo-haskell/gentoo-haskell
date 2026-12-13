@@ -16,6 +16,9 @@ HOMEPAGE="https://jaspervdj.be/blaze"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+CABAL_CHDEPS=(
+	'containers                 >= 0.3 && < 0.8' 'containers >= 0.3'
+)
 
 RDEPEND=">=dev-haskell/blaze-builder-0.3:=[profile?] <dev-haskell/blaze-builder-0.5:=[profile?]
 	>=dev-haskell/blaze-markup-0.8:=[profile?] <dev-haskell/blaze-markup-0.9:=[profile?]
