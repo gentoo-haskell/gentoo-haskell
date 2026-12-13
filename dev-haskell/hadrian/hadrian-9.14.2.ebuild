@@ -27,6 +27,9 @@ PATCHES=(
 	"${FILESDIR}/${PN}-9.10.1-remove-with-cc-configure-flag.patch"
 	"${FILESDIR}/${PN}-9.4.8-disable-doc-archives.patch"
 )
+CABAL_CHDEPS=(
+	'QuickCheck           >= 2.6     && < 2.15' 'QuickCheck >= 2.6'
+)
 
 RDEPEND="
 	>=dev-haskell/base16-bytestring-0.1.1:= <dev-haskell/base16-bytestring-1.1.0.0:=
