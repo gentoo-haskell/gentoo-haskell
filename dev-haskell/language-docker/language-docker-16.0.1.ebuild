@@ -16,7 +16,7 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 CABAL_CHDEPS=(
 	'time                >=1.12.2 && <1.14' 'time >=1.12.2'
-	)
+)
 
 RDEPEND=">=dev-haskell/data-default-0.8.0:=[profile?] <dev-haskell/data-default-0.10:=[profile?]
 	>=dev-haskell/data-default-class-0.2.0:=[profile?] <dev-haskell/data-default-class-0.4:=[profile?]
