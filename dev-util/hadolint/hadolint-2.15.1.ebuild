@@ -26,6 +26,7 @@ CABAL_CHDEPS=(
 	'megaparsec            >=9.0.0    && <9.8' 'megaparsec >=9.7.0'
 	'megaparsec            >=9.7.0     && <9.8' 'megaparsec >=9.7.0'
 	'parsec                >=3.1.18   && <3.2' 'parsec'
+	'parallel              >=3.2.2    && <3.3' 'parallel >=3.2.2'
 	'optparse-applicative  >=0.19.0    && <0.20' 'optparse-applicative >=0.18.0'
 	'text                  >=2.1.2    && <2.2' 'text'
 	'text                  >=2.1.2     && <2.2' 'text'
@@ -46,7 +47,7 @@ RDEPEND=">=dev-haskell/aeson-2.2.3:=[profile?] <dev-haskell/aeson-2.3:=[profile?
 	>=dev-haskell/megaparsec-9.7.0:=[profile?]
 	>=dev-haskell/network-uri-2.6.4:=[profile?] <dev-haskell/network-uri-2.7:=[profile?]
 	>=dev-haskell/optparse-applicative-0.18.0:=[profile?]
-	>=dev-haskell/parallel-3.2.2:=[profile?] <dev-haskell/parallel-3.3:=[profile?]
+	>=dev-haskell/parallel-3.2.2:=[profile?]
 	>=dev-haskell/parsec-3.1.15:=[profile?] <dev-haskell/parsec-3.2:=[profile?]
 	>=dev-haskell/prettyprinter-1.7.1:=[profile?] <dev-haskell/prettyprinter-1.8:=[profile?]
 	>=dev-haskell/semver-0.4.0:=[profile?] <dev-haskell/semver-0.5:=[profile?]
