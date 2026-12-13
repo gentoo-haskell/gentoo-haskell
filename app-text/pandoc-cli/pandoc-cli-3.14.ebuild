@@ -16,7 +16,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="+lua nightly +repl +server"
 
-RDEPEND="~dev-haskell/pandoc-3.13:=
+RDEPEND="~dev-haskell/pandoc-3.14:=
 	dev-haskell/text:=
 	>=dev-lang/ghc-9.6.2:=
 	lua? ( >=dev-haskell/pandoc-lua-engine-0.5.1:= <dev-haskell/pandoc-lua-engine-0.6:= )
