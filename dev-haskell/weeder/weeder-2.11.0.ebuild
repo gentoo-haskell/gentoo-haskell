@@ -14,19 +14,16 @@ HOMEPAGE="https://github.com/ocharles/weeder#readme"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
-
 RESTRICT="test" #some tests unexpectedly pass with GHC >=9.10. See https://github.com/ocharles/weeder/issues/198
 
-CABAL_CHDEPS=('generic-lens         ^>= 2.2.0.0' 'generic-lens >=2.2.0.0 && <2.4')
-
-RDEPEND=">=dev-haskell/algebraic-graphs-0.7:=[profile?] <dev-haskell/algebraic-graphs-0.8:=[profile?]
+RDEPEND=">=dev-haskell/algebraic-graphs-0.7:=[profile?] <dev-haskell/algebraic-graphs-0.9:=[profile?]
 	>=dev-haskell/async-2.2.0:=[profile?] <dev-haskell/async-2.3:=[profile?]
-	>=dev-haskell/generic-lens-2.2.0.0:=[profile?] <dev-haskell/generic-lens-2.4:=[profile?]
+	>=dev-haskell/generic-lens-2.2:=[profile?] <dev-haskell/generic-lens-2.4:=[profile?]
 	>=dev-haskell/lens-5.1:=[profile?] <dev-haskell/lens-5.4:=[profile?]
 	>=dev-haskell/optparse-applicative-0.14.3:=[profile?] <dev-haskell/optparse-applicative-0.20:=[profile?]
-	>=dev-haskell/parallel-3.2.0.0:=[profile?] <dev-haskell/parallel-3.3:=[profile?]
+	>=dev-haskell/parallel-3.2:=[profile?] <dev-haskell/parallel-3.4:=[profile?]
 	>=dev-haskell/toml-reader-0.2.0.0:=[profile?] <dev-haskell/toml-reader-0.3.1:=[profile?]
-	>=dev-lang/ghc-9.4:=[profile?] <dev-lang/ghc-9.13:=[profile?]
+	>=dev-lang/ghc-9.4:=[profile?] <dev-lang/ghc-9.16:=[profile?]
 	>=dev-lang/ghc-9.4.5:=
 	>=dev-haskell/glob-0.9:=[profile?] <dev-haskell/glob-0.11:=[profile?]
 	>=dev-haskell/regex-tdfa-1.2.0.0:=[profile?] <dev-haskell/regex-tdfa-1.4:=[profile?]
