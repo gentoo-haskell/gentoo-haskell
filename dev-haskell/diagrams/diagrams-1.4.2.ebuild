@@ -18,13 +18,14 @@ KEYWORDS="~amd64"
 IUSE="cairo canvas gtk pgf postscript rasterific +svg"
 CABAL_CHDEPS=(
 	'diagrams-cairo >= 1.4 && < 1.5' 'diagrams-cairo >= 1.4'
+	'diagrams-lib >= 1.4 && < 1.6' 'diagrams-lib >= 1.4'
 	'diagrams-pgf >= 1.4 && < 1.5' 'diagrams-pgf >= 1.4'
 	'diagrams-rasterific >= 1.4 && < 1.5' 'diagrams-rasterific >= 1.4'
 	)
 
 RDEPEND=">=dev-haskell/diagrams-contrib-1.4:=[profile?] <dev-haskell/diagrams-contrib-1.5:=[profile?]
 	>=dev-haskell/diagrams-core-1.4:=[profile?] <dev-haskell/diagrams-core-1.6:=[profile?]
-	>=dev-haskell/diagrams-lib-1.4:=[profile?] <dev-haskell/diagrams-lib-1.6:=[profile?]
+	>=dev-haskell/diagrams-lib-1.4:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 	cairo? ( >=dev-haskell/diagrams-cairo-1.4:=[profile?] )
 	canvas? ( >=dev-haskell/diagrams-canvas-1.4:=[profile?] <dev-haskell/diagrams-canvas-1.5:=[profile?] )
