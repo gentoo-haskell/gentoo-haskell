@@ -17,6 +17,9 @@ HOMEPAGE="https://github.com/lierdakil/pandoc-crossref#readme"
 LICENSE="GPL-2"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'pandoc >=3.12 && <3.14' 'pandoc >=3.12'
+)
 
 RDEPEND=">=dev-haskell/data-default-0.4:=[profile?] <dev-haskell/data-default-0.9:=[profile?]
 	>=dev-haskell/gitrev-1.3.1:=[profile?] <dev-haskell/gitrev-1.4:=[profile?]
@@ -26,7 +29,7 @@ RDEPEND=">=dev-haskell/data-default-0.4:=[profile?] <dev-haskell/data-default-0.
 	>=dev-haskell/microlens-th-0.4.3.10:=[profile?] <dev-haskell/microlens-th-0.5:=[profile?]
 	>=dev-haskell/open-browser-0.2:=[profile?] <dev-haskell/open-browser-0.6:=[profile?]
 	>=dev-haskell/optparse-applicative-0.13:=[profile?] <dev-haskell/optparse-applicative-0.20:=[profile?]
-	>=dev-haskell/pandoc-3.12:=[profile?] <dev-haskell/pandoc-3.14:=[profile?]
+	>=dev-haskell/pandoc-3.12:=[profile?]
 	>=dev-haskell/pandoc-types-1.23:=[profile?] <dev-haskell/pandoc-types-1.24:=[profile?]
 	>=dev-haskell/syb-0.4:=[profile?] <dev-haskell/syb-0.8:=[profile?]
 	>=dev-haskell/temporary-1.2:=[profile?] <dev-haskell/temporary-1.4:=[profile?]
