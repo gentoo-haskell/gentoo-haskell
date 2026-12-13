@@ -14,19 +14,13 @@ HOMEPAGE="https://github.com/cchalmers/diagrams-pgf"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
-CABAL_CHDEPS=(
-	'texrunner            <= 0.0.2,' 'texrunner,'
-)
 
-RDEPEND="<dev-haskell/bytestring-builder-1.1:=[profile?]
-	dev-haskell/colour:=[profile?]
-	>=dev-haskell/diagrams-core-1.4:=[profile?] <dev-haskell/diagrams-core-1.6:=[profile?]
-	>=dev-haskell/diagrams-lib-1.4:=[profile?] <dev-haskell/diagrams-lib-1.6:=[profile?]
+RDEPEND=">=dev-haskell/diagrams-core-1.4:=[profile?] <dev-haskell/diagrams-core-1.6:=[profile?]
+	>=dev-haskell/diagrams-lib-1.4:=[profile?] <dev-haskell/diagrams-lib-1.7:=[profile?]
 	>=dev-haskell/hashable-1.1:=[profile?] <dev-haskell/hashable-1.6:=[profile?]
 	dev-haskell/juicypixels:=[profile?]
 	>=dev-haskell/optparse-applicative-0.13:=[profile?] <dev-haskell/optparse-applicative-0.20:=[profile?]
-	>=dev-haskell/split-0.1.2:=[profile?] <dev-haskell/split-0.3:=[profile?]
-	dev-haskell/texrunner:=[profile?]
+	<dev-haskell/texrunner-0.0.4:=[profile?]
 	dev-haskell/vector:=[profile?]
 	dev-haskell/zlib:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
