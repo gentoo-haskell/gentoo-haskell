@@ -19,6 +19,7 @@ KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 CABAL_CHDEPS=(
 	'base-compat  >= 0.12.0 && <0.15.0' 'base-compat >= 0.12.0'
 	'base-compat           ^>= 0.12.0 || ^>= 0.13.0' 'base-compat >= 0.12.0'
+	'tree-diff             ^>= 0.2' 'tree-diff >= 0.2'
 	)
 
 RDEPEND=">=dev-haskell/parsec-3.1.13.0:=[profile?] <dev-haskell/parsec-3.2:=[profile?]
@@ -31,7 +32,7 @@ DEPEND="${RDEPEND}
 		>=dev-haskell/hspec-2.4.4 <dev-haskell/hspec-2.12
 		>=dev-haskell/optparse-applicative-0.15 <dev-haskell/optparse-applicative-0.19
 		>=dev-haskell/quickcheck-2.11 <dev-haskell/quickcheck-2.16
-		>=dev-haskell/tree-diff-0.2 <dev-haskell/tree-diff-0.4 )
+		>=dev-haskell/tree-diff-0.2 )
 "
 
 CABAL_CORE_LIB_GHC_PV="9.12.1 9.12.2 9.12.3 9.12.4 9.14.2"
