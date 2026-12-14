@@ -21,6 +21,7 @@ RDEPEND="dev-haskell/parsec:=[profile?]
 	>=dev-lang/ghc-9.6.2:=
 "
 DEPEND="${RDEPEND}
+	=dev-lang/ghc-9.10*
 	>=dev-haskell/alex-3.1
 	>=dev-haskell/cabal-3.10.1.0
 	|| ( ( >=dev-haskell/happy-1.20 <dev-haskell/happy-1.21 )

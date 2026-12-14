@@ -22,6 +22,7 @@ RDEPEND=">=dev-haskell/os-string-2.0.1:=[profile?] <dev-haskell/os-string-2.1:=[
 	>=dev-lang/ghc-9.10.1:=
 "
 DEPEND="${RDEPEND}
+	=dev-lang/ghc-9.14*
 	>=dev-haskell/alex-3.1
 	>=dev-haskell/cabal-3.12.0.0
 	|| ( ( >=dev-haskell/happy-1.20 <dev-haskell/happy-1.21 )

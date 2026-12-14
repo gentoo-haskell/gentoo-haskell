@@ -22,6 +22,7 @@ RDEPEND="
 	>=dev-lang/ghc-9.2.4:=
 "
 DEPEND="${RDEPEND}
+	=dev-lang/ghc-9.6*
 	>=dev-haskell/alex-3.1
 	>=dev-haskell/cabal-3.6.3.0
 	>=dev-haskell/happy-1.19.4

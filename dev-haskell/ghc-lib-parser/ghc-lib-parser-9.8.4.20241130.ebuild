@@ -23,6 +23,7 @@ RDEPEND="dev-haskell/parsec:=[profile?]
 	>=dev-lang/ghc-9.4.5:=
 "
 DEPEND="${RDEPEND}
+	=dev-lang/ghc-9.8*
 	>=dev-haskell/alex-3.1
 	>=dev-haskell/cabal-3.8.1.0
 	|| (
