@@ -18,6 +18,10 @@ IUSE="+closure-signals"
 
 PATCHES=(
 	"${FILESDIR}/${P}-rtsapi.patch"
+)
+CABAL_CHDEPS=(
+	'Cabal >= 3.0 && < 3.15' 'Cabal >= 3.0'
+	'containers < 0.8' 'containers'
 	)
 
 RDEPEND=">=dev-haskell/text-1.0.0.0:=[profile?] <dev-haskell/text-2.2:=[profile?]
@@ -26,7 +30,7 @@ RDEPEND=">=dev-haskell/text-1.0.0.0:=[profile?] <dev-haskell/text-2.2:=[profile?
 	dev-libs/glib:2
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.4.1.0 <dev-haskell/cabal-3.15
+	>=dev-haskell/cabal-3.4.1.0
 	>=dev-haskell/gtk2hs-buildtools-0.13.2.0 <dev-haskell/gtk2hs-buildtools-0.14
 	virtual/pkgconfig
 "
