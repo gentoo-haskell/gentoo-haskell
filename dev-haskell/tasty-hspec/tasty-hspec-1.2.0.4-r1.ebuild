@@ -17,6 +17,10 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
+CABAL_CHDEPS=(
+	'base ^>= 4.11' 'base >= 4.11'
+)
+
 RDEPEND=">=dev-haskell/hspec-2.11.0:=[profile?] <dev-haskell/hspec-2.12:=[profile?]
 	>=dev-haskell/hspec-api-2.11.0:=[profile?] <dev-haskell/hspec-api-2.12:=[profile?]
 	>=dev-haskell/hspec-core-2.11.0:=[profile?] <dev-haskell/hspec-core-2.12:=[profile?]
