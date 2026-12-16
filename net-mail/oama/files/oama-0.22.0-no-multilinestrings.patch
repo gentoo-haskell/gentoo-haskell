@@ -1,0 +1,164 @@
+MultilineStrings needs GHC >= 9.12. Use the string-qq quasiquoter, which
+oama already depends on, to build the very same string with older GHCs.
+
+--- a/lib/OAMa/Environment.hs
++++ b/lib/OAMa/Environment.hs
+@@ -3,7 +3,7 @@
+ {-# LANGUAGE DuplicateRecordFields #-}
+ {-# LANGUAGE ImportQualifiedPost #-}
+ {-# LANGUAGE LambdaCase #-}
+-{-# LANGUAGE MultilineStrings #-}
++{-# LANGUAGE QuasiQuotes #-}
+ {-# LANGUAGE OverloadedRecordDot #-}
+ {-# LANGUAGE OverloadedStrings #-}
+ 
+@@ -26,6 +26,7 @@
+ )
+ where
+ 
++import Data.String.QQ qualified as QQ
+ import Control.Applicative ((<|>))
+ import Control.Monad (when)
+ import Crypto.Manager (secretMethod)
+@@ -396,73 +397,73 @@
+ initialConfig =
+   "## oama version "
+     <> versionInfo
+-    <> """
++    <> [QQ.s|
+ 
+-       ## This is a YAML configuration file, indentation matters.
+-       ## Double ## indicates comments while single # default values.
+-       ## Not all defaults are shown, for full list run `oama printenv`
+-       ## and look at the `services:` section.
+-
+-       ## Possible options for keeping refresh and access tokens:
+-       ## GPG - in a gpg encrypted file $XDG_STATE_HOME/oama/<email-address>.oauth
+-       ##       (XDG_STATE_HOME defaults to ~/.local/state)
+-       ## GPG - in a gpg encrypted file ~/.local/state/oama/<email-address>.oauth
+-       ## KEYRING - in the keyring of a password manager with Secret Service API
+-       ##
+-       ## Choose exactly one.
+-
+-       encryption:
+-           tag: KEYRING
+-
+-       # encryption:
+-       #   tag: GPG
+-       #   contents: your-KEY-ID
+-
+-       ## Builtin service providers
+-       ## - google
+-       ## - microsoft
+-       ## Required fields: client_id, client_secret
+-       ##
+-       services:
+-         google:
+-           client_id: application-CLIENT-ID
+-           client_secret: application-CLIENT-SECRET
+-         ## Alternatively get them from a password manager using a shell command.
+-         ## If both variants are present then the _cmd versions get the priority.
+-         ## For example:
+-         # client_id_cmd: |
+-         #   pass email/my-app | head -1
+-         # client_secret_cmd: |
+-         #   pass email/my-app | head -2 | tail -1
+-         #  auth_scope: https://mail.google.com/
+-
+-         microsoft:
+-            client_id: application-CLIENT-ID
+-         ## client_secret is not needed for device code flow
+-         #  auth_endpoint: https://login.microsoftonline.com/common/oauth2/v2.0/devicecode
+-         ##
+-         ## client_secret might be needed for other authorization flows
+-         #  client_secret: application-CLIENT_SECRET
+-         ## auth_endpoint: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
+-         #
+-         #  auth_scope: https://outlook.office.com/IMAP.AccessAsUser.All
+-         #     https://outlook.office.com/SMTP.Send
+-         #     offline_access
+-         #  tenant: common
+-
+-         ## User configured providers
+-         ## Required fields: client_id, client_secret, auth_endpoint, auth_scope, token_endpoint
+-         ##
+-         ## For example:
+-         # yahoo:
+-         #   client_id: application-CLIENT-ID
+-         #   client_id_cmd: |
+-         #     password manager command ...
+-         #   client_secret: application-CLIENT_SECRET
+-         #   client_secret_cmd: |
+-         #     password manager command ...
+-         #   auth_endpoint: EDIT-ME!
+-         #   auth_scope: EDIT-ME!
+-         #   token_endpoint: EDIT-ME!
++## This is a YAML configuration file, indentation matters.
++## Double ## indicates comments while single # default values.
++## Not all defaults are shown, for full list run `oama printenv`
++## and look at the `services:` section.
++
++## Possible options for keeping refresh and access tokens:
++## GPG - in a gpg encrypted file $XDG_STATE_HOME/oama/<email-address>.oauth
++##       (XDG_STATE_HOME defaults to ~/.local/state)
++## GPG - in a gpg encrypted file ~/.local/state/oama/<email-address>.oauth
++## KEYRING - in the keyring of a password manager with Secret Service API
++##
++## Choose exactly one.
++
++encryption:
++    tag: KEYRING
++
++# encryption:
++#   tag: GPG
++#   contents: your-KEY-ID
++
++## Builtin service providers
++## - google
++## - microsoft
++## Required fields: client_id, client_secret
++##
++services:
++  google:
++    client_id: application-CLIENT-ID
++    client_secret: application-CLIENT-SECRET
++  ## Alternatively get them from a password manager using a shell command.
++  ## If both variants are present then the _cmd versions get the priority.
++  ## For example:
++  # client_id_cmd: |
++  #   pass email/my-app | head -1
++  # client_secret_cmd: |
++  #   pass email/my-app | head -2 | tail -1
++  #  auth_scope: https://mail.google.com/
++
++  microsoft:
++     client_id: application-CLIENT-ID
++  ## client_secret is not needed for device code flow
++  #  auth_endpoint: https://login.microsoftonline.com/common/oauth2/v2.0/devicecode
++  ##
++  ## client_secret might be needed for other authorization flows
++  #  client_secret: application-CLIENT_SECRET
++  ## auth_endpoint: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
++  #
++  #  auth_scope: https://outlook.office.com/IMAP.AccessAsUser.All
++  #     https://outlook.office.com/SMTP.Send
++  #     offline_access
++  #  tenant: common
++
++  ## User configured providers
++  ## Required fields: client_id, client_secret, auth_endpoint, auth_scope, token_endpoint
++  ##
++  ## For example:
++  # yahoo:
++  #   client_id: application-CLIENT-ID
++  #   client_id_cmd: |
++  #     password manager command ...
++  #   client_secret: application-CLIENT_SECRET
++  #   client_secret_cmd: |
++  #     password manager command ...
++  #   auth_endpoint: EDIT-ME!
++  #   auth_scope: EDIT-ME!
++  #   token_endpoint: EDIT-ME!
+ 
+-       """
++|]
