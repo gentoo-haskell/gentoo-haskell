@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="project">
+		<email>haskell@gentoo.org</email>
+		<name>Gentoo Haskell</name>
+	</maintainer>
+	<use>
+		<flag name="gpgme">Use the gpgme library (<pkg>dev-haskell/h-gpgme</pkg>) instead of the gpg executable for encrypted credential storage</flag>
+		<flag name="keyring">Use the libsecret library (<pkg>dev-haskell/gi-secret</pkg>) instead of the secret-tool executable for keyring access</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">pdobsan/oama</remote-id>
+	</upstream>
+</pkgmetadata>
