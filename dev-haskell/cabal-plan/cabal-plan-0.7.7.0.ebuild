@@ -18,6 +18,7 @@ KEYWORDS="~amd64"
 IUSE="+exe underline"
 CABAL_CHDEPS=(
 	'aeson              ^>=2.3.1.0' 'aeson >= 2.2.5'
+	'optics-core           ^>=0.4' 'optics-core >=0.4'
 	'semialign             ^>=1.4' 'semialign >= 1.3'
 )
 
@@ -27,7 +28,7 @@ RDEPEND=">=dev-haskell/aeson-2.2.5:=[profile?]
 	>=dev-haskell/text-2.0.2:=[profile?] <dev-haskell/text-2.2:=[profile?]
 	exe? ( >=dev-haskell/ansi-terminal-1.1:=[profile?] <dev-haskell/ansi-terminal-1.2:=[profile?]
 		>=dev-haskell/async-2.2.2:=[profile?] <dev-haskell/async-2.3:=[profile?]
-		>=dev-haskell/optics-core-0.4:=[profile?] <dev-haskell/optics-core-0.5:=[profile?]
+		>=dev-haskell/optics-core-0.4:=[profile?]
 		>=dev-haskell/parsec-3.1.13:=[profile?] <dev-haskell/parsec-3.2:=[profile?]
 		>=dev-haskell/semialign-1.3:=[profile?]
 		>=dev-haskell/singleton-bool-0.1.8:=[profile?] <dev-haskell/singleton-bool-0.2:=[profile?]
