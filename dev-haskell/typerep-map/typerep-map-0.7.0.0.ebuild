@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/kowainik/typerep-map"
 LICENSE="MPL-2.0"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >= 4.13 && < 4.22' 'base >= 4.13'
+)
 
 RDEPEND=">=dev-haskell/primitive-0.7.0:=[profile?] <dev-haskell/primitive-0.10:=[profile?]
 	>=dev-haskell/vector-0.12.0.1:=[profile?] <dev-haskell/vector-0.14:=[profile?]
