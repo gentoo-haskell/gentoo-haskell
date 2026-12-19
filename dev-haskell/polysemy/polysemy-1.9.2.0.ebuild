@@ -18,6 +18,8 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 CABAL_CHDEPS=(
+	'Cabal <3.15' 'Cabal'
+	'containers >=0.5 && <0.8' 'containers >=0.5'
 	'doctest >=0.16.0.1 && <0.25' 'doctest >=0.16.0.1'
 )
 
@@ -34,7 +36,7 @@ RDEPEND=">=dev-haskell/async-2.2:=[profile?] <dev-haskell/async-3:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.4.1.0 <dev-haskell/cabal-3.15
+	>=dev-haskell/cabal-3.4.1.0
 	>=dev-haskell/cabal-doctest-1.0.6 <dev-haskell/cabal-doctest-1.1
 	test? ( >=dev-haskell/doctest-0.16.0.1
 		>=dev-haskell/hspec-2.6.0 <dev-haskell/hspec-3
