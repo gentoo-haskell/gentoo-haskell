@@ -16,6 +16,10 @@ HOMEPAGE="https://hackage.haskell.org/package/alex-tools"
 LICENSE="ISC"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >=4.7 && <4.22' 'base >=4.7'
+	'template-haskell >=2.9.0 && <2.24' 'template-haskell >=2.9.0'
+)
 
 RDEPEND=">=dev-haskell/text-1.2.4:=[profile?] <dev-haskell/text-2.2:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
