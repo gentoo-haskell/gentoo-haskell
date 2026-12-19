@@ -22,6 +22,7 @@ CABAL_CHDEPS=(
 
 RDEPEND="dev-haskell/mtl:=[profile?]
 	>=dev-haskell/transformers-0.1:=[profile?]
+	dev-haskell/list-t
 	>=dev-lang/ghc-6.10.1:="
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-1.6"
