@@ -1,0 +1,16 @@
+From https://github.com/k0001/di/pull/52
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Sat, 19 Dec 2026 14:09:08 +0100
+Subject: [PATCH] fixing a conflict between Data.Foldable and Data.Sequence
+
+--- a/lib/Df1/Types.hs
++++ b/lib/Df1/Types.hs
+@@ -29,7 +29,7 @@ import qualified Data.Fixed as Fixed
+ import Data.Foldable (toList)
+ import Data.Int (Int16, Int32, Int64, Int8)
+ import Data.Semigroup (Semigroup ((<>)))
+-import Data.Sequence as Seq
++import qualified Data.Sequence as Seq
+ import Data.String (IsString (fromString))
+ import qualified Data.Text as T
+ import qualified Data.Text.Lazy as TL
