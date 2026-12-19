@@ -27,7 +27,7 @@ RDEPEND=">=dev-haskell/ghc-tcplugins-extra-0.3:=[profile?] <dev-haskell/ghc-tcpl
 	>=dev-lang/ghc-9.0.2:=
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.4.1.0 <dev-haskell/cabal-3.15
+	>=dev-haskell/cabal-3.4.1.0
 	>=dev-haskell/cabal-doctest-1.0.6 <dev-haskell/cabal-doctest-1.1
 	test? ( >=dev-haskell/doctest-0.16.0.1 <dev-haskell/doctest-0.26
 		>=dev-haskell/hspec-2.6.0 <dev-haskell/hspec-3
