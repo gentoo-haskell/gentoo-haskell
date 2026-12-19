@@ -16,6 +16,7 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
 CABAL_CHDEPS=(
+	'containers             >= 0.5.5.1 && < 0.8' 'containers >= 0.5.5.1'
 	'QuickCheck             >= 2.8     && < 2.15,' 'QuickCheck >= 2.8 && < 2.16,'
 )
 
