@@ -17,18 +17,20 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 PATCHES=(
 	"${FILESDIR}"/${P}-doctest.patch
-)
+	"${FILESDIR}"/${P}-tests.patch
+	)
 
-RDEPEND=">=dev-haskell/ghc-tcplugin-api-0.19:=[profile?] <dev-haskell/ghc-tcplugin-api-0.20:=[profile?]
-	>=dev-lang/ghc-8.8.1:=[profile?] <dev-lang/ghc-9.15:=[profile?]
+RDEPEND=">=dev-haskell/ghc-tcplugin-api-0.20.1:=[profile?] <dev-haskell/ghc-tcplugin-api-0.21:=[profile?]
+	>=dev-lang/ghc-8.8.1:=[profile?] <dev-lang/ghc-10.3:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 	test? ( dev-haskell/interpolate
+		dev-haskell/singletons
 		>=dev-haskell/tasty-0.10
 		>=dev-haskell/tasty-hunit-0.9
-		dev-haskell/temporary
+		dev-haskell/temporary 
 		dev-haskell/doctest )
 "
 

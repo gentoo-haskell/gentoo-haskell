@@ -11,8 +11,8 @@ and only the packages of the test suite.
 +build-type:          Custom
  extra-doc-files:     README.md
                       CHANGELOG.md
- tested-with:         GHC == 8.8.4, GHC == 8.10.7, GHC == 9.0.2, GHC == 9.2.8,
-@@ -56,6 +56,11 @@
+ extra-source-files:  tests/WithTimeout/Test131.hs
+@@ -57,6 +57,11 @@
    type: git
    location: https://github.com/clash-lang/ghc-typelits-natnormalise.git
  
@@ -24,7 +24,7 @@ and only the packages of the test suite.
  flag deverror
    description:
      Enables `-Werror` for development mode and TravisCI
-@@ -103,6 +108,8 @@
+@@ -102,6 +107,8 @@
    Other-Modules:       ShouldError
                         ShouldError.Tasty
    build-depends:       base >=4.8 && <5,
@@ -75,7 +75,7 @@ and only the packages of the test suite.
  import System.IO
  import System.IO.Temp
  import System.Process
-@@ -18,10 +21,19 @@
+@@ -21,10 +24,19 @@
    --      isn't set and the test suite is compiled with a GHC compiler other than the
    --      system's default.
    hc <- fromMaybe "ghc" <$> lookupEnv "HC"
@@ -90,17 +90,17 @@ and only the packages of the test suite.
    withSystemTempFile "ShouldError.hs" $ \tempFile tempHandle -> do
      hPutStr tempHandle source
      hClose tempHandle
-     (exitCode, _, stderrOutput) <- readProcessWithExitCode hc
-+      ( packageFlags ++
-       [ "-XCPP"
-       , "-XAllowAmbiguousTypes"
-       , "-XConstraintKinds"
-@@ -38,7 +50,7 @@
-       , "-fno-code"
-       , "-fplugin", "GHC.TypeLits.Normalise"
-       , tempFile
--      ] ""
-+      ] ) ""
-     case exitCode of
-       ExitSuccess -> assertFailure "Expected compilation to fail but it succeeded"
-       ExitFailure _ ->
+     let compile = readProcessWithExitCode hc
++          ( packageFlags ++
+           [ "-XCPP"
+           , "-XAllowAmbiguousTypes"
+           , "-XConstraintKinds"
+@@ -41,7 +53,7 @@
+           , "-fno-code"
+           , "-fplugin", "GHC.TypeLits.Normalise"
+           , tempFile
+-          ] ""
++          ] ) ""
+     result <- case timeLimit of
+       Nothing -> Just <$> compile
+       -- 'timeout' interrupts 'readProcessWithExitCode' with an asynchronous

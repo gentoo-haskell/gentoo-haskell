@@ -1,0 +1,198 @@
+From https://github.com/clash-lang/ghc-typelits-natnormalise/pull/143
+From: Mika Tammi <mikatammi@gmail.com>
+Date: Wed, 9 Dec 2026 07:11:07 +0100
+Subject: [PATCH 1/3] Expect the GHC 9.0 error message format on GHC 9.14 and
+ later
+
+Fixes #139
+
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
+--- a/tests/ShouldError.hs
++++ b/tests/ShouldError.hs
+@@ -40,11 +40,7 @@ test = id
+ 
+ expected1 :: [String]
+ expected1 =
+-#if __GLASGOW_HASKELL__ >= 914
+-  ["Expected: Proxy (2 + x)"
+-  ,"  Actual: Proxy (x + 1)"
+-  ]
+-#elif __GLASGOW_HASKELL__ >= 900
++#if __GLASGOW_HASKELL__ >= 900
+   ["Expected: Proxy (x + 1) -> Proxy (2 + x)"
+   ,"  Actual: Proxy (x + 1) -> Proxy (x + 1)"
+   ]
+@@ -69,11 +65,7 @@ test = id
+ 
+ expected2 :: [String]
+ expected2 =
+-#if __GLASGOW_HASKELL__ >= 914
+-  ["Expected: Proxy (x + GCD 9 6)"
+-  ,"  Actual: Proxy (2 + x)"
+-  ]
+-#elif __GLASGOW_HASKELL__ >= 900
++#if __GLASGOW_HASKELL__ >= 900
+   ["Expected: Proxy (GCD 6 8 + x) -> Proxy (x + GCD 9 6)"
+   ,"  Actual: Proxy (2 + x) -> Proxy (2 + x)"
+   ]
+@@ -97,11 +89,7 @@ test = proxyFun
+ 
+ expected3 :: [String]
+ expected3 =
+-#if __GLASGOW_HASKELL__ >= 914
+-  ["Expected: Proxy ((x0 + x0) + x0)"
+-  ,"  Actual: Proxy 8"
+-  ]
+-#elif __GLASGOW_HASKELL__ >= 900
++#if __GLASGOW_HASKELL__ >= 900
+   ["Expected: Proxy 8 -> ()"
+   ,"  Actual: Proxy ((x0 + x0) + x0) -> ()"
+   ]
+@@ -125,11 +113,7 @@ test = proxyFun
+ 
+ expected4 :: [String]
+ expected4 =
+-#if __GLASGOW_HASKELL__ >= 914
+-  ["Expected: Proxy ((2 * y0) + 4)"
+-  ,"  Actual: Proxy 2"
+-  ]
+-#elif __GLASGOW_HASKELL__ >= 900
++#if __GLASGOW_HASKELL__ >= 900
+   ["Expected: Proxy 2 -> ()"
+   ,"  Actual: Proxy ((2 * y0) + 4) -> ()"
+   ]
+@@ -153,11 +137,7 @@ test = proxyFun
+ 
+ expected5 :: [String]
+ expected5 =
+-#if __GLASGOW_HASKELL__ >= 914
+-  ["Expected: Proxy ((2 * y"
+-  ,"Actual: Proxy 7"
+-  ]
+-#elif __GLASGOW_HASKELL__ >= 900
++#if __GLASGOW_HASKELL__ >= 900
+   ["Expected: Proxy 7 -> ()"
+   ,"Actual: Proxy ((2 * y"
+   ]
+@@ -206,11 +186,7 @@ test = id
+ 
+ expected7 :: [String]
+ expected7 =
+-#if __GLASGOW_HASKELL__ >= 914
+-  ["Expected: Proxy (y + x)"
+-  ,"  Actual: Proxy x"
+-  ]
+-#elif __GLASGOW_HASKELL__ >= 900
++#if __GLASGOW_HASKELL__ >= 900
+   ["Expected: Proxy x -> Proxy (y + x)"
+   ,"  Actual: Proxy x -> Proxy x"
+   ]
+@@ -234,11 +210,7 @@ test = id
+ 
+ expected8 :: [String]
+ expected8 =
+-#if __GLASGOW_HASKELL__ >= 914
+-  ["Expected: Proxy (n + d)"
+-  ,"  Actual: Proxy n"
+-  ]
+-#elif __GLASGOW_HASKELL__ >= 900
++#if __GLASGOW_HASKELL__ >= 900
+   ["Expected: Proxy n -> Proxy (n + d)"
+   ,"  Actual: Proxy n -> Proxy n"
+   ]
+@@ -319,11 +291,7 @@ test _ _ = id
+ 
+ expected11 :: [String]
+ expected11 =
+-#if __GLASGOW_HASKELL__ >= 914
+-  ["Expected: Proxy 5"
+-  ,"  Actual: Proxy ((2 * a) + b)"
+-  ]
+-#elif __GLASGOW_HASKELL__ >= 900
++#if __GLASGOW_HASKELL__ >= 900
+   ["Expected: Proxy ((2 * a) + b) -> Proxy 5"
+   ,"  Actual: Proxy 5 -> Proxy 5"
+   ]
+
+From 9f2314e9adb2176b705bcb8a0f615cac6ff91e63 Mon Sep 17 00:00:00 2001
+From: Mika Tammi <mikatammi@gmail.com>
+Date: Wed, 9 Dec 2026 07:11:07 +0100
+Subject: [PATCH 2/3] Make the test suite not warn on GHC 9.12 and later
+
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
+--- a/tests/Tests.hs
++++ b/tests/Tests.hs
+@@ -123,7 +123,9 @@ powUNat x (USucc y) = multUNat x (powUNat x y)
+ -- 1
+ head :: Vec (n + 1) a -> a
+ head (x :> _) = x
++#if __GLASGOW_HASKELL__ < 912
+ head Nil = error "head: impossible"
++#endif
+ 
+ head'
+   :: forall n a
+@@ -138,7 +140,9 @@ head' = head @(n-1)
+ -- <2,3>
+ tail :: Vec (n + 1) a -> Vec n a
+ tail (_ :> xs) = xs
++#if __GLASGOW_HASKELL__ < 912
+ tail Nil = error "tail: impossible"
++#endif
+ 
+ tail' :: (1 <= m) => Vec m a -> Vec (m-1) a
+ tail' = tail
+@@ -150,7 +154,9 @@ tail' = tail
+ init :: Vec (n + 1) a -> Vec n a
+ init (_ :> Nil)     = Nil
+ init (x :> y :> ys) = x :> init (y :> ys)
++#if __GLASGOW_HASKELL__ < 912
+ init Nil            = error "init: impossible"
++#endif
+ 
+ init' :: (1 <= m) => Vec m a -> Vec (m-1) a
+ init' = init
+@@ -177,7 +183,9 @@ splitAtU :: UNat m -> Vec (m + n) a -> (Vec m a, Vec n a)
+ splitAtU UZero     ys        = (Nil,ys)
+ splitAtU (USucc s) (y :> ys) = let (as,bs) = splitAtU s ys
+                                in  (y :> as, bs)
+-splitAtU (USucc _) Nil       = error "splitAtU: impossible"
++#if __GLASGOW_HASKELL__ < 915
++splitAtU (USucc _) _         = error "splitAtU: impossible"
++#endif
+ 
+ {-# INLINE splitAtI #-}
+ -- | Split a vector into two vectors where the length of the two is determined
+@@ -253,8 +261,9 @@ unconcatU (USucc n') m ys = let (as,bs) = splitAtU m ys
+ merge :: Vec n a -> Vec n a -> Vec (n + n) a
+ merge Nil       Nil       = Nil
+ merge (x :> xs) (y :> ys) = x :> y :> merge xs ys
+-merge Nil       (_ :> _)  = error "merge: impossible"
+-merge (_ :> _)  Nil       = error "merge: impossible"
++#if __GLASGOW_HASKELL__ < 915
++merge _         _         = error "merge: impossible"
++#endif
+ 
+ -- | 'drop' @n xs@ returns the suffix of @xs@ after the first @n@ elements
+ --
+
+From 7444e84ba785445a4c482606a0eddaed4d941015 Mon Sep 17 00:00:00 2001
+From: Mika Tammi <mikatammi@gmail.com>
+Date: Wed, 9 Dec 2026 07:11:07 +0100
+Subject: [PATCH 3/3] Use RankNTypes instead of the deprecated Rank2Types
+
+Assisted-by: Claude Code (Claude Opus 5.5)
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
+--- a/tests/Tests.hs
++++ b/tests/Tests.hs
+@@ -10,7 +10,7 @@
+ {-# LANGUAGE NoImplicitPrelude         #-}
+ {-# LANGUAGE PolyKinds                 #-}
+ {-# LANGUAGE RoleAnnotations           #-}
+-{-# LANGUAGE Rank2Types                #-}
++{-# LANGUAGE RankNTypes                #-}
+ {-# LANGUAGE ScopedTypeVariables       #-}
+ {-# LANGUAGE TypeApplications          #-}
+ {-# LANGUAGE TypeFamilies              #-}
