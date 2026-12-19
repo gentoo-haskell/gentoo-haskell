@@ -15,11 +15,14 @@ HOMEPAGE="https://www.clash-lang.org/"
 LICENSE="BSD-2"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'ghc-tcplugin-api          >= 0.19     && <0.20' 'ghc-tcplugin-api >= 0.19'
+)
 PATCHES=(
 	"${FILESDIR}"/${P}-doctest.patch
 	)
 
-RDEPEND=">=dev-haskell/ghc-tcplugin-api-0.19:=[profile?] <dev-haskell/ghc-tcplugin-api-0.20:=[profile?]
+RDEPEND=">=dev-haskell/ghc-tcplugin-api-0.19:=[profile?]
 	>=dev-haskell/ghc-typelits-knownnat-0.7.2:=[profile?] <dev-haskell/ghc-typelits-knownnat-0.9:=[profile?]
 	>=dev-haskell/ghc-typelits-natnormalise-0.9.5:=[profile?] <dev-haskell/ghc-typelits-natnormalise-0.10:=[profile?]
 	>=dev-lang/ghc-8.8:=[profile?] <dev-lang/ghc-9.17:=[profile?]
