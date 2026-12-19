@@ -11,6 +11,6 @@
 	</use>
 	<upstream>
 		<remote-id type="hackage">hledger-web</remote-id>
-		<remote-id type="github">simonmichael/hledger</remote-id>
+		<remote-id type="github">hledgerorg/hledger</remote-id>
 	</upstream>
 </pkgmetadata>
