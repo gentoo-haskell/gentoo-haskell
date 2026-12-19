@@ -14,6 +14,9 @@ HOMEPAGE="https://www.github.com/goldfirere/singletons"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >= 4.9 && < 4.22' 'base >= 4.9'
+)
 
 RDEPEND=">=dev-lang/ghc-9.0.2:=
 "
