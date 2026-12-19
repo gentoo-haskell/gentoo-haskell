@@ -25,5 +25,6 @@ DEPEND="${RDEPEND}
 	test? ( dev-haskell/hunit
 		dev-haskell/lens
 		dev-haskell/test-framework
-		dev-haskell/test-framework-hunit )
+		dev-haskell/test-framework-hunit
+		dev-texlive/texlive-latex )
 "
