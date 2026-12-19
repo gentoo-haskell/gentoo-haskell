@@ -16,11 +16,14 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
-	'data-default-class    >=0.1     && <0.2' 'data-default-class    >=0.1     && <0.3'
-	'random                >=1.2     && <1.3' 'random >= 1.2'
-	'typerep-map           >=0.5     && <0.7' 'typerep-map >=0.5'
+	'containers            >=0.6     && <0.8' 'containers >=0.6'
 	'crypton-x509-system   >=1.6.6   && <1.7' 'crypton-x509-system   >=1.6.6'
+	'data-default-class    >=0.1     && <0.2' 'data-default-class    >=0.1     && <0.3'
 	'http-api-data         >=0.4.3   && <0.7' 'http-api-data         >=0.4.3'
+	'optics                >=0.4.1   && <0.5' 'optics >=0.4.1'
+	'random                >=1.2     && <1.3' 'random >= 1.2'
+	'time                  >=1.8     && <1.15' 'time >=1.8'
+	'typerep-map           >=0.5     && <0.7' 'typerep-map >=0.5'
 )
 
 RDEPEND=">=dev-haskell/aeson-2.1:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
@@ -45,7 +48,7 @@ RDEPEND=">=dev-haskell/aeson-2.1:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 	>=dev-haskell/http-types-0.12:=[profile?] <dev-haskell/http-types-0.13:=[profile?]
 	>=dev-haskell/megaparsec-8:=[profile?] <dev-haskell/megaparsec-10:=[profile?]
 	>=dev-haskell/mime-types-0.1:=[profile?] <dev-haskell/mime-types-0.2:=[profile?]
-	>=dev-haskell/optics-0.4.1:=[profile?] <dev-haskell/optics-0.5:=[profile?]
+	>=dev-haskell/optics-0.4.1:=[profile?]
 	>=dev-haskell/polysemy-1.5:=[profile?] <dev-haskell/polysemy-2:=[profile?]
 	>=dev-haskell/polysemy-plugin-0.3:=[profile?] <dev-haskell/polysemy-plugin-0.5:=[profile?]
 	>=dev-haskell/random-1.2:=[profile?]
