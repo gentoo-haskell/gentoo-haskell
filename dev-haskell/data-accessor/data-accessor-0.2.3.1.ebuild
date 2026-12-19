@@ -16,6 +16,9 @@ HOMEPAGE="https://www.haskell.org/haskellwiki/Record_access"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers >=0.1 && <0.8' 'containers >=0.1'
+	)
 
 RDEPEND=">=dev-lang/ghc-9.0.2:=
 "
