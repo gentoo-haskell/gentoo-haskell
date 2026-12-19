@@ -15,6 +15,9 @@ HOMEPAGE="https://github.com/mpscholten/inflections-hs"
 LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers   >= 0.5   && < 0.8' 'containers >= 0.5'
+)
 
 RDEPEND=">=dev-haskell/megaparsec-7.0.1:=[profile?] <dev-haskell/megaparsec-10.0:=[profile?]
 	>=dev-haskell/text-1.2.3:=[profile?] <dev-haskell/text-2.2:=[profile?]
