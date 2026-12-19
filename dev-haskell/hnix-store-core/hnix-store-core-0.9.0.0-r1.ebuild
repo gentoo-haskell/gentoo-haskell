@@ -38,5 +38,6 @@ DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 	test? ( dev-haskell/hspec
 		dev-haskell/tasty
+		dev-haskell/tasty-discover
 		>=dev-haskell/tasty-hspec-1.1 )
 "
