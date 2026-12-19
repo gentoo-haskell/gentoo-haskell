@@ -15,6 +15,9 @@ LICENSE="BSD-2"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="deverror"
+PATCHES=(
+	"${FILESDIR}"/${P}-ghc914.patch
+)
 
 RDEPEND=">=dev-lang/ghc-9.0.2:=[profile?]
 "

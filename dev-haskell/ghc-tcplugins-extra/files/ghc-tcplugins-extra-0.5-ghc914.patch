@@ -1,0 +1,382 @@
+From: https://github.com/clash-lang/ghc-tcplugins-extra/pull/30
+From: sheaf <sam.derbyshire@gmail.com>
+Date: Tue, 1 Apr 2025 19:05:57 +0200
+Subject: [PATCH 1/2] ghc-9.14 support
+
+--- a/ghc-tcplugins-extra.cabal
++++ b/ghc-tcplugins-extra.cabal
+@@ -47,7 +47,7 @@ library
+   ghc-options: -Wall
+   build-depends:
+       base >=4.8 && <5
+-    , ghc >=7.10 && <9.13
++    , ghc >=7.10 && <9.17
+   default-language: Haskell2010
+   if impl(ghc >= 8.0.0)
+     ghc-options: -Wcompat -Wincomplete-uni-patterns -Widentities -Wredundant-constraints
+@@ -55,7 +55,20 @@ library
+     ghc-options: -fhide-source-paths
+   if flag(deverror)
+     ghc-options: -Werror
+-  if impl(ghc >= 9.11) && impl(ghc < 9.13)
++  if impl(ghc >= 9.13) && impl(ghc < 9.17)
++    other-modules:
++        GhcApi.Constraint
++        GhcApi.Predicate
++        GhcApi.GhcPlugins
++        Internal.Type
++        Internal.Constraint
++        Internal.Evidence
++    hs-source-dirs:
++        src-ghc-tree-9.14
++        src-ghc-9.14
++    build-depends:
++        ghc >=9.13 && <9.17
++  if impl(ghc >= 9.11) && impl(ghc < 9.17)
+     other-modules:
+         GhcApi.Constraint
+         GhcApi.Predicate
+@@ -67,7 +80,7 @@ library
+         src-ghc-tree-9.4
+         src-ghc-9.12
+     build-depends:
+-        ghc >=9.11 && <9.13
++        ghc >=9.11 && <9.17
+   if impl(ghc >= 9.10) && impl(ghc < 9.11)
+     other-modules:
+         GhcApi.Constraint
+--- /dev/null
++++ b/src-ghc-9.14/GhcApi/Constraint.hs
+@@ -0,0 +1,14 @@
++module GhcApi.Constraint
++  ( Ct(..)
++  , CtEvidence(..)
++  , CtLoc
++  , CanEqLHS(..)
++  , ctLoc
++  , ctEvId
++  , mkNonCanonical
++  )
++where
++
++import GHC.Tc.Types.Constraint
++  (Ct (..), CtEvidence (..), CanEqLHS (..), ctLoc, ctEvId, mkNonCanonical)
++import GHC.Tc.Types.CtLoc (CtLoc)
+--- /dev/null
++++ b/src-ghc-9.14/GhcApi/GhcPlugins.hs
+@@ -0,0 +1,5 @@
++module GhcApi.GhcPlugins (module GHC.Plugins, FindResult(..), findPluginModule) where
++
++import GHC.Plugins hiding (TcPlugin)
++import GHC.Unit.Finder (findPluginModule)
++import GHC.Tc.Plugin (FindResult(..))
+--- /dev/null
++++ b/src-ghc-9.14/Internal/Constraint.hs
+@@ -0,0 +1,67 @@
++{-# LANGUAGE RecordWildCards #-}
++
++module Internal.Constraint (newGiven, flatToCt, mkSubst, overEvidencePredType) where
++
++import GhcApi.GhcPlugins
++import GhcApi.Constraint
++  (Ct(..), CtEvidence(..), CanEqLHS(..), CtLoc, ctLoc, ctEvId, mkNonCanonical)
++
++import GHC.Core.Predicate (mkNomEqPred)
++import GHC.Tc.Utils.TcType (TcType)
++import GHC.Tc.Types.Constraint
++  ( DictCt(..), IrredCt(..), EqCt(..), QCInst(..)
++  , GivenCtEvidence(..)
++  , ctEvPred, setCtEvPredType
++  )
++import GHC.Tc.Types.Evidence (EvTerm(..), EvBindsVar)
++import GHC.Tc.Plugin (TcPluginM)
++import qualified GHC.Tc.Plugin as TcPlugin (newGiven)
++
++-- | Create a new [G]iven constraint, with the supplied evidence. This must not
++-- be invoked from 'tcPluginInit' or 'tcPluginStop', or it will panic.
++newGiven :: EvBindsVar -> CtLoc -> PredType -> EvTerm -> TcPluginM CtEvidence
++newGiven tcEvbinds loc pty (EvExpr ev) = TcPlugin.newGiven tcEvbinds loc pty ev
++newGiven _ _ _ ev = panicDoc "newGiven: not an EvExpr: " (ppr ev)
++
++flatToCt :: [((TcTyVar,TcType),Ct)] -> Maybe Ct
++flatToCt [((_,lhs),ct),((_,rhs),_)]
++    = Just
++    $ mkNonCanonical
++    $ CtGiven
++    $ GivenCt (mkNomEqPred lhs rhs)
++              (ctEvId ct)
++              (ctLoc ct)
++
++flatToCt _ = Nothing
++
++-- | Create simple substitution from type equalities
++mkSubst :: Ct -> Maybe ((TcTyVar, TcType),Ct)
++mkSubst ct@(CEqCan (EqCt {..}))
++  | TyVarLHS tyvar <- eq_lhs
++  = Just ((tyvar,eq_rhs),ct)
++mkSubst _ = Nothing
++
++-- | Modify the predicate type of the evidence term of a constraint
++overEvidencePredType :: (TcType -> TcType) -> Ct -> Ct
++overEvidencePredType f (CDictCan di) =
++  let
++    ev :: CtEvidence
++    ev = di_ev di
++  in CDictCan ( di { di_ev = setCtEvPredType ev (f $ ctEvPred ev) } )
++overEvidencePredType f (CIrredCan ir) =
++  let
++    ev :: CtEvidence
++    ev = ir_ev ir
++  in CIrredCan ( ir { ir_ev = setCtEvPredType ev (f $ ctEvPred ev) } )
++overEvidencePredType f (CEqCan eq) =
++  let
++    ev :: CtEvidence
++    ev = eq_ev eq
++  in CEqCan ( eq { eq_ev = setCtEvPredType ev (f $ ctEvPred ev) } )
++overEvidencePredType f (CNonCanonical ev) =
++  CNonCanonical $ setCtEvPredType ev (f $ ctEvPred ev)
++overEvidencePredType f (CQuantCan qci) =
++  let
++    ev :: CtEvidence
++    ev = qci_ev qci
++  in CQuantCan ( qci { qci_ev = setCtEvPredType ev (f $ ctEvPred ev) } )
+--- /dev/null
++++ b/src-ghc-9.14/Internal/Evidence.hs
+@@ -0,0 +1,25 @@
++module Internal.Evidence (evByFiat, evByFiatWithDependencies) where
++
++import GHC.Tc.Types.Evidence (EvTerm(..))
++import GHC.Core.TyCo.Rep (UnivCoProvenance (..))
++
++import GhcApi.GhcPlugins
++
++-- | The 'EvTerm' equivalent for 'Unsafe.unsafeCoerce'
++evByFiat :: String -- ^ Name the coercion should have
++         -> Type   -- ^ The LHS of the equivalence relation (~)
++         -> Type   -- ^ The RHS of the equivalence relation (~)
++         -> EvTerm
++evByFiat name t1 t2 =
++  EvExpr $ Coercion $ mkUnivCo (PluginProv name) [] Nominal t1 t2
++{-# DEPRECATED evByFiat "'evByFiat' creates proofs that can lead to unsoundness, use 'evByFiatWithDependencies' instead.\nSee also https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12037" #-}
++
++-- | The 'EvTerm' equivalent for 'Unsafe.unsafeCoerce'
++evByFiatWithDependencies ::
++  String -- ^ Name the coercion should have
++  -> [Coercion] -- ^ The set of all the in-scope coercion that the proof makes use of.
++  -> Type -- ^ The LHS of the equivalence relation (~)
++  -> Type -- ^ The RHS of the equivalence relation (~)
++  -> EvTerm
++evByFiatWithDependencies name deps t1 t2 =
++  EvExpr $ Coercion $ mkUnivCo (PluginProv name) deps Nominal t1 t2
+--- /dev/null
++++ b/src-ghc-9.14/Internal/Type.hs
+@@ -0,0 +1,30 @@
++module Internal.Type (substType) where
++
++import Data.Maybe (fromMaybe)
++import GHC.Tc.Utils.TcType (TcType)
++import GHC.Core.TyCo.Rep (Type (..))
++import GHC.Types.Var (TcTyVar)
++
++-- | Apply substitutions in Types
++--
++-- __NB:__ Doesn't substitute under binders
++substType
++  :: [(TcTyVar, TcType)]
++  -> TcType
++  -> TcType
++substType subst tv@(TyVarTy v) =
++  fromMaybe tv (lookup v subst)
++substType subst (AppTy t1 t2) =
++  AppTy (substType subst t1) (substType subst t2)
++substType subst (TyConApp tc xs) =
++  TyConApp tc (map (substType subst) xs)
++substType _subst t@(ForAllTy _tv _ty) =
++  -- TODO: Is it safe to do "dumb" substitution under binders?
++  -- ForAllTy tv (substType subst ty)
++  t
++substType subst (FunTy k1 k2 t1 t2) =
++  FunTy k1 k2 (substType subst t1) (substType subst t2)
++substType _ l@(LitTy _) = l
++substType subst (CastTy ty co) =
++  CastTy (substType subst ty) co
++substType _ co@(CoercionTy _) = co
+--- /dev/null
++++ b/src-ghc-tree-9.14/GhcApi/Predicate.hs
+@@ -0,0 +1,7 @@
++module GhcApi.Predicate (mkPrimEqPred) where
++
++import GHC.Core.Predicate (mkNomEqPred)
++import GHC.Core.TyCo.Rep (Type, PredType)
++
++mkPrimEqPred :: Type -> Type -> PredType
++mkPrimEqPred = mkNomEqPred
+--- /dev/null
++++ b/src-ghc-tree-9.14/Internal.hs
+@@ -0,0 +1,134 @@
++{-# LANGUAGE RecordWildCards #-}
++
++{-# OPTIONS_HADDOCK show-extensions #-}
++
++module Internal
++  ( -- * Create new constraints
++    TcPlugin.newWanted
++  , newGiven
++    -- * Creating evidence
++  , evByFiatWithDependencies
++  , evByFiat
++    -- * Lookup
++  , lookupModule
++  , lookupName
++    -- * Trace state of the plugin
++  , tracePlugin
++    -- * Substitutions
++  , flattenGivens
++  , mkSubst
++  , mkSubst'
++  , substType
++  , substCt
++  )
++where
++
++import GHC.Driver.Config.Finder (initFinderOpts)
++import GHC.Tc.Plugin (TcPluginM, lookupOrig, tcPluginTrace)
++import qualified GHC.Tc.Plugin as TcPlugin
++  (newWanted, getTopEnv, tcPluginIO, findImportedModule)
++import GHC.Tc.Types (TcPlugin(..), TcPluginSolveResult(..))
++import Control.Arrow (first, second)
++import Data.Function (on)
++import Data.List (groupBy, partition, sortOn)
++import GHC.Tc.Utils.TcType (TcType)
++import Data.Maybe (mapMaybe)
++
++import GhcApi.Constraint (Ct(..))
++import GhcApi.GhcPlugins
++
++import Internal.Type (substType)
++import Internal.Constraint (newGiven, flatToCt, mkSubst, overEvidencePredType)
++import Internal.Evidence (evByFiatWithDependencies, evByFiat)
++
++-- | Find a module
++lookupModule :: ModuleName -- ^ Name of the module
++             -> FastString -- ^ Name of the package containing the module.
++                           -- NOTE: This value is ignored on ghc>=8.0.
++             -> TcPluginM Module
++lookupModule mod_nm _pkg = do
++  hsc_env <- TcPlugin.getTopEnv
++  let fc         = hsc_FC hsc_env
++      dflags     = hsc_dflags hsc_env
++      fopts      = initFinderOpts dflags
++      units      = hsc_units hsc_env
++      mhome_unit = hsc_home_unit_maybe hsc_env
++  found_module <- TcPlugin.tcPluginIO $ findPluginModule fc fopts units
++                                          mhome_unit mod_nm
++  case found_module of
++    Found _ h -> return h
++    _ -> do
++      let pkg_qual = maybe NoPkgQual (ThisPkg . homeUnitId) mhome_unit
++      found_module' <- TcPlugin.findImportedModule mod_nm pkg_qual
++      case found_module' of
++        Found _ h -> return h
++        _ -> panicDoc "Couldn't find module" (ppr mod_nm)
++
++-- | Find a 'Name' in a 'Module' given an 'OccName'
++lookupName :: Module -> OccName -> TcPluginM Name
++lookupName = lookupOrig
++
++-- | Print out extra information about the initialisation, stop, and every run
++-- of the plugin when @-ddump-tc-trace@ is enabled.
++tracePlugin :: String -> TcPlugin -> TcPlugin
++tracePlugin s TcPlugin{..} = TcPlugin { tcPluginInit    = traceInit
++                                      , tcPluginSolve   = traceSolve
++                                      , tcPluginRewrite = tcPluginRewrite
++                                      , tcPluginStop    = traceStop
++                                      }
++  where
++    traceInit = do
++      tcPluginTrace ("tcPluginInit " ++ s) empty >> tcPluginInit
++
++    traceStop  z = tcPluginTrace ("tcPluginStop " ++ s) empty >> tcPluginStop z
++
++    traceSolve z ev given wanted = do
++      tcPluginTrace ("tcPluginSolve start " ++ s)
++                        (text "given   =" <+> ppr given
++                      $$ text "wanted  =" <+> ppr wanted)
++      r <- tcPluginSolve z ev given wanted
++      case r of
++        TcPluginOk solved new
++          -> tcPluginTrace ("tcPluginSolve ok " ++ s)
++                           (text "solved =" <+> ppr solved
++                         $$ text "new    =" <+> ppr new)
++        TcPluginContradiction bad
++          -> tcPluginTrace ("tcPluginSolve contradiction " ++ s)
++                           (text "bad =" <+> ppr bad)
++        TcPluginSolveResult bad solved new
++          -> tcPluginTrace ("tcPluginSolveResult " ++ s)
++                           (text "solved =" <+> ppr solved
++                         $$ text "bad    =" <+> ppr bad
++                         $$ text "new    =" <+> ppr new)
++      return r
++
++-- | Flattens evidence of constraints by substituting each others equalities.
++--
++-- __NB:__ Should only be used on /[G]iven/ constraints!
++--
++-- __NB:__ Doesn't flatten under binders
++flattenGivens :: [Ct] -> [Ct]
++flattenGivens givens =
++  mapMaybe flatToCt flat ++ map (substCt subst') givens
++ where
++  subst = mkSubst' givens
++  (flat,subst')
++    = second (map fst . concat)
++    $ partition ((>= 2) . length)
++    $ groupBy ((==) `on` (fst.fst))
++    $ sortOn (fst.fst) subst
++
++-- | Create flattened substitutions from type equalities, i.e. the substitutions
++-- have been applied to each others right hand sides.
++mkSubst' :: [Ct] -> [((TcTyVar,TcType),Ct)]
++mkSubst' = foldr substSubst [] . mapMaybe mkSubst
++ where
++  substSubst :: ((TcTyVar,TcType),Ct)
++             -> [((TcTyVar,TcType),Ct)]
++             -> [((TcTyVar,TcType),Ct)]
++  substSubst ((tv,t),ct) s = ((tv,substType (map fst s) t),ct)
++                           : map (first (second (substType [(tv,t)]))) s
++
++-- | Apply substitution in the evidence of Cts
++substCt :: [(TcTyVar, TcType)] -> Ct -> Ct
++substCt subst = overEvidencePredType (substType subst)
+
+From 6842eb467dde87cf6249828011f4c9d717f7f2b0 Mon Sep 17 00:00:00 2001
+From: sheaf <sam.derbyshire@gmail.com>
+Date: Thu, 29 May 2025 14:24:36 +0200
+Subject: [PATCH 2/2] adapt to change in findPluginModule
+
+--- a/src-ghc-tree-9.14/Internal.hs
++++ b/src-ghc-tree-9.14/Internal.hs
+@@ -23,7 +23,6 @@ module Internal
+   )
+ where
+ 
+-import GHC.Driver.Config.Finder (initFinderOpts)
+ import GHC.Tc.Plugin (TcPluginM, lookupOrig, tcPluginTrace)
+ import qualified GHC.Tc.Plugin as TcPlugin
+   (newWanted, getTopEnv, tcPluginIO, findImportedModule)
+@@ -48,13 +47,8 @@ lookupModule :: ModuleName -- ^ Name of the module
+              -> TcPluginM Module
+ lookupModule mod_nm _pkg = do
+   hsc_env <- TcPlugin.getTopEnv
+-  let fc         = hsc_FC hsc_env
+-      dflags     = hsc_dflags hsc_env
+-      fopts      = initFinderOpts dflags
+-      units      = hsc_units hsc_env
+-      mhome_unit = hsc_home_unit_maybe hsc_env
+-  found_module <- TcPlugin.tcPluginIO $ findPluginModule fc fopts units
+-                                          mhome_unit mod_nm
++  let mhome_unit = hsc_home_unit_maybe hsc_env
++  found_module <- TcPlugin.tcPluginIO $ findPluginModule hsc_env mod_nm
+   case found_module of
+     Found _ h -> return h
+     _ -> do
