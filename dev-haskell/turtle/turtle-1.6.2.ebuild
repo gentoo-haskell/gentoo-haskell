@@ -17,6 +17,10 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="+new-deps"
+CABAL_CHDEPS=(
+	'containers           >= 0.5.0.0 && < 0.8' 'containers >= 0.5.0.0'
+	'time                               < 1.15' 'time'
+	)
 
 RDEPEND=">=dev-haskell/async-2.0.0.0:=[profile?] <dev-haskell/async-2.3:=[profile?]
 	>=dev-haskell/clock-0.4.1.2:=[profile?] <dev-haskell/clock-0.9:=[profile?]
