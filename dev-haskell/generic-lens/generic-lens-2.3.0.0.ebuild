@@ -15,7 +15,10 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
-PATCHES=( "${FILESDIR}/${PN}-2.3.0.0-cabal-doctest.patch" )
+PATCHES=( 
+	"${FILESDIR}/${PN}-2.3.0.0-cabal-doctest.patch" 
+	"${FILESDIR}/${P}-tests.patch" 
+)
 
 RDEPEND="~dev-haskell/generic-lens-core-2.3.0.0:=[profile?]
 	dev-haskell/profunctors:=[profile?]

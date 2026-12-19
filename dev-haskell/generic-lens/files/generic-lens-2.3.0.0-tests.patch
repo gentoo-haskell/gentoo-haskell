@@ -1,0 +1,177 @@
+From e1bc18f7572d35399abdc2dccb9382fd7af4301e Mon Sep 17 00:00:00 2001
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Sat, 19 Dec 2026 17:51:53 +0100
+Subject: [PATCH] fix tests for GHC 9.14. Fixes #174
+
+--- a/src/Data/Generics/Product/Positions.hs
++++ b/src/Data/Generics/Product/Positions.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE CPP #-}
+ {-# LANGUAGE PackageImports #-}
+ {-# LANGUAGE TypeInType #-}
+ {-# LANGUAGE PartialTypeSignatures #-}
+@@ -73,20 +74,30 @@ import GHC.TypeLits   (Nat)
+ 
+ -- |Records that have a field at a given position.
+ class HasPosition (i :: Nat) s t a b | s i -> a, t i -> b, s i b -> t, t i a -> s where
+-  -- |A lens that focuses on a field at a given position. Compatible with the
+-  --  lens package's 'Control.Lens.Lens' type.
+-  --
+-  --  >>> human ^. position @1
+-  --  "Tunyasz"
+-  --  >>> human & position @3 .~ "Berlin"
+-  --  Human {name = "Tunyasz", age = 50, address = "Berlin"}
+-  --
+-  --  === /Type errors/
+-  --
+-  --  >>> human & position @4 .~ "Berlin"
+-  --  ...
+-  --  ... The type Human does not contain a field at position 4
+-  --  ...
++  {- |A lens that focuses on a field at a given position. Compatible with the
++   lens package's 'Control.Lens.Lens' type.
++
++   >>> human ^. position @1
++   "Tunyasz"
++   >>> human & position @3 .~ "Berlin"
++   Human {name = "Tunyasz", age = 50, address = "Berlin"}
++
++   === /Type errors/
++
++#if __GLASGOW_HASKELL__ >= 914
++   >>> human & position @4 .~ "Berlin"
++   ...
++   ... Couldn't match type: Nothing
++   ... with: Just ...
++   ...
++
++#else
++   >>> human & position @4 .~ "Berlin"
++   ...
++   ... The type Human does not contain a field at position 4
++   ...
++#endif
++  -}
+   position :: VL.Lens s t a b
+ 
+ class HasPosition_ (i :: Nat) s t a b where
+--- a/src/Data/Generics/Product/Subtype.hs
++++ b/src/Data/Generics/Product/Subtype.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE CPP #-}
+ {-# LANGUAGE PackageImports #-}
+ {-# LANGUAGE AllowAmbiguousTypes       #-}
+ {-# LANGUAGE DataKinds                 #-}
+@@ -85,17 +86,29 @@ class Subtype sup sub where
+     = VL.lens upcast (flip smash)
+   {-# INLINE super #-}
+ 
+-  -- |Cast the more specific subtype to the more general supertype
+-  --
+-  -- >>> upcast human :: Animal
+-  -- Animal {name = "Tunyasz", age = 50}
+-  --
+-  -- >>> upcast (upcast human :: Animal) :: Human
+-  -- ...
+-  -- ... The type 'Animal' is not a subtype of 'Human'.
+-  -- ... The following fields are missing from 'Animal':
+-  -- ... address
+-  -- ...
++  {- |Cast the more specific subtype to the more general supertype
++
++  >>> upcast human :: Animal
++  Animal {name = "Tunyasz", age = 50}
++
++#if __GLASGOW_HASKELL__ >= 914
++  >>> upcast (upcast human :: Animal) :: Human
++  ...
++  ... Couldn't match type ...Int... with ...[Char]...
++  ...
++  ...HasTotalFieldPSym
++  ... "address")
++  ...
++
++#else
++  >>> upcast (upcast human :: Animal) :: Human
++  ...
++  ... The type 'Animal' is not a subtype of 'Human'.
++  ... The following fields are missing from 'Animal':
++  ... address
++  ...
++#endif
++  -}
+   upcast :: sub -> sup
+   upcast s = s ^. super @sup
+   {-# INLINE upcast #-}
+--- a/src/Data/Generics/Product/Typed.hs
++++ b/src/Data/Generics/Product/Typed.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE CPP #-}
+ {-# LANGUAGE PackageImports #-}
+ {-# LANGUAGE UndecidableInstances #-}
+ {-# LANGUAGE FlexibleContexts #-}
+@@ -60,30 +61,40 @@ import "-core" Data.Generics.Internal.Void
+ -- |Types that contain another type, either by being a record with a field
+ -- with that type, or by actually being that type.
+ class HasType a s where
+-  -- |A lens that focuses on a field with a unique type in its parent type.
+-  --  Compatible with the lens package's 'Control.Lens.Lens' type.
+-  --
+-  --  >>> human ^. typed @Int
+-  --  50
+-  --
+-  --  === /Type errors/
+-  --
+-  --  >>> human ^. typed @String
+-  --  ...
+-  --  ...
+-  --  ... The type Human contains multiple values of type [Char].
+-  --  ... The choice of value is thus ambiguous. The offending constructors are:
+-  --  ... Human
+-  --  ... HumanNoTall
+-  --  ...
+-  --
+-  --  >>> human ^. typed @Bool
+-  --  ...
+-  --  ...
+-  --  ... Not all constructors of the type Human contain a field of type Bool.
+-  --  ... The offending constructors are:
+-  --  ... HumanNoTall
+-  --  ...
++  {- |A lens that focuses on a field with a unique type in its parent type.
++   Compatible with the lens package's 'Control.Lens.Lens' type.
++
++   >>> human ^. typed @Int
++   50
++
++   === /Type errors/
++
++   >>> human ^. typed @String
++   ...
++   ...
++   ... The type Human contains multiple values of type [Char].
++   ... The choice of value is thus ambiguous. The offending constructors are:
++   ... Human
++   ... HumanNoTall
++   ...
++
++#if __GLASGOW_HASKELL__ >= 914
++   >>> human ^. typed @Bool
++   ...
++   ... Couldn't match type ...[Char]... with ...Bool...
++   ... arising from a functional dependency between:
++   ...
++
++#else
++   >>> human ^. typed @Bool
++   ...
++   ...
++   ... Not all constructors of the type Human contain a field of type Bool.
++   ... The offending constructors are:
++   ... HumanNoTall
++   ...
++#endif
++  -}
+   typed :: VL.Lens s s a a
+   typed
+     = VL.lens (getTyped @a) (flip (setTyped @a))
