@@ -1,0 +1,64 @@
+Drop the dependency on (a fork of) githash: it needs a git checkout at build
+time, which a release tarball does not provide.
+
+--- a/lib/OAMa/CommandLine.hs
++++ b/lib/OAMa/CommandLine.hs
+@@ -1,7 +1,6 @@
+ {-# LANGUAGE DeriveAnyClass #-}
+ {-# LANGUAGE DeriveGeneric #-}
+ {-# LANGUAGE ImportQualifiedPost #-}
+-{-# LANGUAGE TemplateHaskell #-}
+ 
+ module OAMa.CommandLine (
+   Opts (..),
+@@ -10,31 +9,11 @@
+   versionInfo,
+ ) where
+ 
+-import Data.Time.Clock.POSIX qualified as TCP
+-import Data.Time.Format qualified as TF
+ import Data.Version (showVersion)
+ import Data.Yaml qualified as Yaml
+ import GHC.Generics
+-import GitHash
+ import Options.Applicative
+ import Paths_oama (version)
+-import Text.Printf
+-
+-gi :: GitInfo
+-gi = $$tGitInfoCwd
+-
+-_GIT_STATUS_INFO :: String
+-_GIT_STATUS_INFO =
+-  printf
+-    "%s %04d.%s%s"
+-    ( TF.formatTime
+-        TF.defaultTimeLocale
+-        "%Y-%m-%d"
+-        (TCP.posixSecondsToUTCTime (fromIntegral (giCommitTime gi)))
+-    )
+-    (giCommitCount gi)
+-    (take 8 (giHash gi))
+-    (if giDirty gi then " dirty" else "")
+ 
+ data Opts = Opts
+   { optConfig :: !String,
+@@ -65,7 +44,7 @@
+     )
+ 
+ versionInfo :: String
+-versionInfo = showVersion version <> printf " - %s" _GIT_STATUS_INFO
++versionInfo = showVersion version
+ 
+ versionOption :: Parser (a -> a)
+ versionOption = do
+--- a/oama.cabal
++++ b/oama.cabal
+@@ -28,7 +28,6 @@
+     containers,
+     cryptohash-sha256,
+     directory,
+-    githash,
+     hsyslog,
+     http-conduit,
+     http-types,
