@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/sdiehl/repline"
 LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers  >=0.5  && <0.8' 'containers >=0.5'
+)
 
 RDEPEND=">=dev-haskell/haskeline-0.8:=[profile?] <dev-haskell/haskeline-0.9:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
