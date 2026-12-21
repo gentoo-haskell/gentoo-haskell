@@ -16,6 +16,9 @@ HOMEPAGE="https://github.com/chessai/patience"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers >= 0.5.9 && < 0.8' 'containers >= 0.5.9'
+)
 
 RDEPEND=">=dev-lang/ghc-9.0.2:=
 "
