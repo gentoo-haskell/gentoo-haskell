@@ -14,6 +14,10 @@ HOMEPAGE="https://hackage.haskell.org/package/which"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base                >= 4.9.0 && < 4.22' 'base >= 4.9.0'
+	'template-haskell    >= 2.11.0 && < 2.24' 'template-haskell >= 2.11.0'
+)
 
 RDEPEND=">=dev-haskell/shelly-1.8.0:=[profile?] <dev-haskell/shelly-1.13:=[profile?]
 	>=dev-haskell/text-1.2.3:=[profile?] <dev-haskell/text-2.2:=[profile?]
