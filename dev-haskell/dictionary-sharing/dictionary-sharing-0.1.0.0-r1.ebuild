@@ -16,6 +16,9 @@ HOMEPAGE="https://hackage.haskell.org/package/dictionary-sharing"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+CABAL_CHDEPS=(
+	'containers >=0.5 && <0.8' 'containers >=0.5'
+)
 
 RDEPEND=">=dev-lang/ghc-9.0.2:=
 "
