@@ -16,6 +16,9 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="executable"
 
+CABAL_CHDEPS=(
+	'base                 >=4.12 && <4.22' 'base >=4.12'
+)
 PATCHES=( "${FILESDIR}/${PN}-0.3.0.0-add-executables-flag.patch" )
 
 RDEPEND="dev-db/postgresql
