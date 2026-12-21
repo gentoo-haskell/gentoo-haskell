@@ -20,9 +20,9 @@ GHC_BOOTSTRAP_PACKAGES=(
 	gi-atk
 	gi-dbusmenu
 	gi-gobject
-	gi-gdk
+	gi-gdk3
 	gi-gdkpixbuf
-	gi-gtk
+	gi-gtk3
 )
 RDEPEND=">=dev-haskell/gi-atk-2.0:=[profile?] <dev-haskell/gi-atk-2.1:=[profile?]
 	>=dev-haskell/gi-dbusmenu-0.4:=[profile?] <dev-haskell/gi-dbusmenu-0.5:=[profile?]
