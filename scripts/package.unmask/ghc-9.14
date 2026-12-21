@@ -7,6 +7,7 @@
 <dev-haskell/cabal-quickcheck-3.17
 <dev-haskell/cabal-install-solver-3.17
 <dev-haskell/cabal-install-3.17
+<dev-haskell/cabal-install-parsers-0.7
 <dev-haskell/cabal-tree-diff-3.17
 <dev-haskell/cabal-test-3.17
 <dev-haskell/doctest-0.25
