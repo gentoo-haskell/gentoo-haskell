@@ -16,6 +16,7 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
+	'containers >=0.6 && <0.8' 'containers >=0.6'
 	'tasty-quickcheck >=0.11 && <0.12' 'tasty-quickcheck >=0.10'
 	)
 
