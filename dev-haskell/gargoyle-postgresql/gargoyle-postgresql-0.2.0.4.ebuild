@@ -21,6 +21,9 @@ IUSE="executables"
 
 RESTRICT=test
 
+CABAL_CHDEPS=(
+	'base          >=4.12  && <4.22' 'base >=4.12'
+)
 PATCHES=( "${FILESDIR}/${PN}-0.2.0.1-add-executables-flag.patch" )
 
 RDEPEND=">=dev-haskell/gargoyle-0.1.1.0:=[profile?] <dev-haskell/gargoyle-0.2:=[profile?]
