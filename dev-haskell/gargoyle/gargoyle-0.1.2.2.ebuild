@@ -14,6 +14,9 @@ HOMEPAGE="https://hackage.haskell.org/package/gargoyle"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base       >=4.12.0 && <4.22' 'base >=4.12.0'
+)
 
 RDEPEND=">=dev-haskell/filelock-0.1.1:=[profile?] <dev-haskell/filelock-0.2:=[profile?]
 	>=dev-haskell/network-2.6.0:=[profile?] <dev-haskell/network-3.3:=[profile?]
