@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/mainland/mainland-pretty"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers   >= 0.2  && < 0.8' 'containers >= 0.2'
+)
 
 RDEPEND=">=dev-haskell/srcloc-0.2:=[profile?] <dev-haskell/srcloc-0.7:=[profile?]
 	>dev-haskell/text-0.11:=[profile?] <dev-haskell/text-2.2:=[profile?]
