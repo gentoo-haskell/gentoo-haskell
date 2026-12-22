@@ -21,6 +21,7 @@ IUSE="profile +threads"
 CABAL_CHDEPS=(
 	'base                  >=4.15.1.0  && <4.22' 'base >=4.15.1.0'
 	'base               >=4.15.1.0  && <4.22' 'base >=4.15.1.0'
+	'containers            >=0.6.4.1   && <0.8' 'containers >=0.6.4.1'
 	'time                            >=1.9.3     && <1.15' 'time >= 1.9.3'
 )
 
