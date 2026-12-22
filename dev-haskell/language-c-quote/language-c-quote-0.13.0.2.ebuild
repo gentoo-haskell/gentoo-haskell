@@ -15,6 +15,9 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="+full-haskell-antiquotes"
+CABAL_CHDEPS=(
+	'containers             >= 0.4   && < 0.8' 'containers >= 0.4'
+)
 
 RDEPEND=">=dev-haskell/exception-mtl-0.3:=[profile?] <dev-haskell/exception-mtl-0.5:=[profile?]
 	>=dev-haskell/exception-transformers-0.3:=[profile?] <dev-haskell/exception-transformers-0.5:=[profile?]
