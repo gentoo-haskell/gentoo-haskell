@@ -15,6 +15,7 @@ LICENSE="GPL-3+"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 CABAL_CHDEPS=(
+	'containers          >=0.6.7  && <0.8' 'containers >=0.6.7'
 	'time                >=1.12.2 && <1.14' 'time >=1.12.2'
 )
 
