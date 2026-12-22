@@ -17,7 +17,10 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="+ffi +relocatable"
 CABAL_CHDEPS=(
+	'base              >= 4.9 && < 4.22' 'base >= 4.9'
 	'base-compat       >= 0.6 && < 0.13' 'base-compat >= 0.6'
+	'ghc-bignum        >= 1.0 && < 1.4' 'ghc-bignum >= 1.0'
+	'sbv               >= 9.1 && < 11.1' 'sbv >= 9.1'
 )
 
 RDEPEND=">=dev-haskell/aeson-2.0:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
@@ -48,7 +51,7 @@ RDEPEND=">=dev-haskell/aeson-2.0:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 	>=dev-haskell/prettyprinter-1.7.0:=[profile?]
 	dev-haskell/primitive:=[profile?]
 	>=dev-haskell/rme-what4-0.1:=[profile?] <dev-haskell/rme-what4-0.2:=[profile?]
-	>=dev-haskell/sbv-9.1:=[profile?] <dev-haskell/sbv-11.1:=[profile?]
+	>=dev-haskell/sbv-9.1:=[profile?]
 	>=dev-haskell/simple-smt-1.0.1:=[profile?]
 	dev-haskell/strict:=[profile?]
 	dev-haskell/temporary:=[profile?]
