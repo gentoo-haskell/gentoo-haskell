@@ -16,6 +16,9 @@ HOMEPAGE="https://hackage.haskell.org/package/rme-what4"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base                    ^>= {4.17, 4.18, 4.19, 4.20, 4.21}' 'base >= 4.17'
+)
 
 RDEPEND=">=dev-haskell/bv-sized-1.0:=[profile?] <dev-haskell/bv-sized-1.1:=[profile?]
 	>=dev-haskell/rme-0.1.1.99:=[profile?] <dev-haskell/rme-0.2:=[profile?]
