@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/DanBurton/lens-family-th#readme"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'template-haskell >= 2.11 && < 2.24' 'template-haskell >= 2.11'
+)
 
 RDEPEND=">=dev-lang/ghc-9.0.2:=
 "
