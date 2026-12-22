@@ -16,6 +16,9 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="drealtestdisable solvertests stptestdisable"
 RESTRICT="test" #need cvc5
+CABAL_CHDEPS=(
+	'time >= 1.8 && < 1.15' 'time >= 1.8'
+)
 
 RDEPEND="dev-haskell/async:=[profile?]
 	>=dev-haskell/attoparsec-0.13:=[profile?]
