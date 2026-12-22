@@ -14,6 +14,11 @@ HOMEPAGE="https://hackage.haskell.org/package/postgresql-simple"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base              >=4.12.0.0 && <4.22' 'base >=4.12.0.0'
+	'containers        >=0.6.0.1  && <0.8' 'containers >=0.6.0.1'
+	'template-haskell  >=2.14.0.0 && <2.24' 'template-haskell >=2.14.0.0'
+)
 
 RDEPEND=">=dev-haskell/aeson-2.1.2.1:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 	>=dev-haskell/attoparsec-0.14.4:=[profile?] <dev-haskell/attoparsec-0.15:=[profile?]
