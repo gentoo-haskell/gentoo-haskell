@@ -6,7 +6,8 @@
 		<name>Gentoo Haskell</name>
 	</maintainer>
 	<use>
-		<flag name="skip-hlint-tester">Do not build the HLint tester</flag>
+		<flag name="compile-examples">Compile examples for documentation.</flag>
+		<flag name="doctest-is-running">Define this flag during doctest run</flag>
 	</use>
 	<upstream>
 		<remote-id type="hackage">sbv</remote-id>
