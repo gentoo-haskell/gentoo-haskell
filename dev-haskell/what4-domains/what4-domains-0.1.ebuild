@@ -16,6 +16,10 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 RESTRICT="test" #Files missing from hackage tarball
 
+CABAL_CHDEPS=(
+	'-Werror=' '-W' #Three options have been deprecated in ghc 9.14
+)
+
 RDEPEND=">=dev-haskell/parameterized-utils-2.3:=[profile?] <dev-haskell/parameterized-utils-2.4:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
