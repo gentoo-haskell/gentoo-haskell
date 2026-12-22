@@ -15,6 +15,9 @@ HOMEPAGE="https://github.com/haskell-nix/hnix-store"
 LICENSE="Apache-2.0"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'ghc-options:  -Wall' 'ghc-options: -Wall\n  ghc-prof-options: -fexternal-interpreter'
+)
 
 RDEPEND="dev-haskell/aeson:=[profile?]
 	dev-haskell/attoparsec:=[profile?]
