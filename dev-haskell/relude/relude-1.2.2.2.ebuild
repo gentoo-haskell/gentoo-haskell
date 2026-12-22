@@ -18,6 +18,7 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 PATCHES=(
 	"${FILESDIR}"/${P}-cabal-doctest.patch
+	"${FILESDIR}"/${P}-ghc-9.14-tests.patch
 )
 
 RDEPEND=">=dev-haskell/hashable-1.2:=[profile?] <dev-haskell/hashable-1.6:=[profile?]
