@@ -31,6 +31,7 @@ DEPEND="${RDEPEND}
 		dev-haskell/crypton
 		dev-haskell/hspec
 		dev-haskell/tasty
+		dev-haskell/tasty-discover
 		>=dev-haskell/tasty-hspec-1.1
 		dev-haskell/tasty-hunit
 		dev-haskell/tasty-quickcheck
