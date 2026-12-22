@@ -24,6 +24,9 @@ CABAL_CHDEPS=(
 	'QuickCheck     ^>=2.14.2  || ^>=2.15    || ^>=2.18.0.0' 'QuickCheck     ^>=2.14.2  || ^>=2.15    || ^>=2.18.0.0 || ^>=2.19.0.0'
 	'inspection-testing  >=0.2.0.1 && <0.7' 'inspection-testing  >=0.2.0.1'
 )
+PATCHES=(
+	"${FILESDIR}"/${P}-ghc-9.14.patch
+)
 
 RDEPEND=">=dev-haskell/boring-0.2.2:=[profile?] <dev-haskell/boring-0.3:=[profile?]
 	>=dev-haskell/dec-0.0.6:=[profile?] <dev-haskell/dec-0.1:=[profile?]
