@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/obsidiansystems/dependent-sum-template"
 LICENSE="public-domain"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'template-haskell >= 2.11 && < 2.24' 'template-haskell >= 2.11'
+)
 
 RDEPEND=">=dev-haskell/some-1.0.1:=[profile?] <dev-haskell/some-1.1:=[profile?]
 	>=dev-haskell/th-abstraction-0.4:=[profile?]
