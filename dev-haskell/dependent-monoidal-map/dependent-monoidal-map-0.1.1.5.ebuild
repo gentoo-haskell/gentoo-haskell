@@ -14,6 +14,9 @@ HOMEPAGE="https://hackage.haskell.org/package/dependent-monoidal-map"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base                         >=4.9    && <4.22' 'base >=4.9'
+)
 
 RDEPEND=">=dev-haskell/aeson-1.4:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 	>=dev-haskell/constraints-0.10.1:=[profile?] <dev-haskell/constraints-0.15:=[profile?]
