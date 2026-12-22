@@ -35,6 +35,7 @@ PATCHES+=(
 	"${FILESDIR}/${PN}-0.17.0.1_pre20260317-hnix-store-0.9.patch"
 )
 CABAL_CHDEPS=(
+	'containers >= 0.5.11.0 && < 0.8' 'containers >= 0.5.11.0'
 	'megaparsec >= 7.0 && < 9.6' 'megaparsec >= 7.0'
 )
 
