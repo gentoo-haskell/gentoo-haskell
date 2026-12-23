@@ -39,6 +39,14 @@ DEPEND="${RDEPEND}
 	)
 "
 
+src_prepare() {
+	# GHC 9.14 simplifier loops on this module when profiling
+	sed -i -e '1i {-# OPTIONS_GHC -funfolding-use-threshold=0 #-}' \
+		src/RERE/Examples/JSON.hs || die
+
+	haskell-cabal_src_prepare
+}
+
 src_configure() {
 	haskell-cabal_src_configure \
 		$(cabal_flag cfg rere-cfg) \
