@@ -1,0 +1,29 @@
+From: https://github.com/mstksg/nonempty-containers/pull/25
+From: Teo Camarasu <teofilcamarasu@gmail.com>
+Date: Wed, 2 Dec 2026 16:19:33 +0000
+Subject: [PATCH] Support containers 0.8.1
+
+the new version of containers renamed merge to link2
+---
+ src/Data/Set/NonEmpty/Internal.hs | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/Data/Set/NonEmpty/Internal.hs b/src/Data/Set/NonEmpty/Internal.hs
+index 51db615..a0ffe7e 100644
+--- a/src/Data/Set/NonEmpty/Internal.hs
++++ b/src/Data/Set/NonEmpty/Internal.hs
+@@ -468,7 +468,13 @@ instance Semigroup (MergeNESet a) where
+ -- | Unsafely merge two disjoint sets.  Only legal if all items in the
+ -- first set are less than all items in the second set
+ merge :: NESet a -> NESet a -> NESet a
+-merge (NESet x1 s1) n2 = NESet x1 $ s1 `S.merge` toSet n2
++merge (NESet x1 s1) n2 = 
++  NESet x1 $ 
++#if MIN_VERSION_containers(0,8,1)
++    s1 `S.link2` toSet n2
++#else
++    s1 `S.merge` toSet n2
++#endif
+ 
+ -- | /O(n)/. Test if the internal set structure is valid.
+ valid :: Ord a => NESet a -> Bool

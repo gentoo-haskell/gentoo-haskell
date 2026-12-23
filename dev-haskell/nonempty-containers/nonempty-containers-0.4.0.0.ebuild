@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/mstksg/nonempty-containers#readme"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+PATCHES=(
+	"${FILESDIR}"/${P}-containers.patch
+)
 
 RDEPEND="dev-haskell/aeson:=[profile?]
 	dev-haskell/comonad:=[profile?]
