@@ -17,13 +17,14 @@ KEYWORDS="~amd64"
 
 PATCHES=(
 	"${FILESDIR}"/${P}-mtl.patch
-	)
+)
 
 CABAL_CHDEPS=(
 	'containers >= 0.5 && < 0.7,' 'containers >= 0.5,'
 	'data-default >= 0.5 && < 0.8' 'data-default >= 0.5 && < 0.9'
 	'filepath >= 1.4 && < 1.5,' 'filepath >= 1.4,'
 	'microlens >= 0.4 && < 0.5,' 'microlens >= 0.4,'
+	'time >= 1.5 && < 1.15' 'time >= 1.5'
 )
 
 RDEPEND=">=dev-haskell/async-2.0:=[profile?] <dev-haskell/async-3.0:=[profile?]
