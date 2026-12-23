@@ -14,6 +14,9 @@ HOMEPAGE="https://hackage.haskell.org/package/gargoyle-postgresql-connect"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base                     >=4.12  && <4.22' 'base >=4.12'
+	)
 
 RDEPEND=">=dev-haskell/gargoyle-0.1.1.0:=[profile?] <dev-haskell/gargoyle-0.2:=[profile?]
 	>=dev-haskell/gargoyle-postgresql-0.2.0.1:=[profile?] <dev-haskell/gargoyle-postgresql-0.3:=[profile?]
