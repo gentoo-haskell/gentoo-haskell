@@ -20,6 +20,7 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="examples"
 CABAL_CHDEPS=(
+	'containers   >= 0.3  && < 0.8' 'containers >= 0.3'
 	'random >= 1.0 && < 1.3' 'random >=1.0'
 )
 
