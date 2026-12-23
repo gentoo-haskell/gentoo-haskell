@@ -19,9 +19,11 @@ RESTRICT+="test" #requires a running influxdb instance
 CABAL_CHDEPS=(
 	'base >= 4.11 && < 4.21' 'base >= 4.11'
 	'Cabal >= 1.24 && < 3.13' 'Cabal >= 1.24'
+	'containers >= 0.5 && < 0.8' 'containers >= 0.5'
 	'doctest >= 0.11.3 && < 0.23' 'doctest >= 0.11.3'
 	'template-haskell < 2.23' 'template-haskell'
-	)
+	'time >= 1.5 && < 1.15' 'time >= 1.5'
+)
 
 RDEPEND=">=dev-haskell/aeson-0.7:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 	<dev-haskell/attoparsec-0.15:=[profile?]
