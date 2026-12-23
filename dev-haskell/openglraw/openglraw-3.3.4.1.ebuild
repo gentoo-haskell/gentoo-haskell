@@ -18,6 +18,9 @@ HOMEPAGE="https://www.haskell.org/haskellwiki/Opengl"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers   >= 0.3     && < 0.8' 'containers >= 0.3'
+)
 
 RDEPEND="
 	>=dev-haskell/fixed-0.2:=[profile?] <dev-haskell/fixed-0.4:=[profile?]
