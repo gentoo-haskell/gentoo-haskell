@@ -15,6 +15,9 @@ HOMEPAGE="https://github.com/scotty-web/scotty"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers            >= 0.5      && < 0.8' 'containers >= 0.5'
+)
 PATCHES=(
 	"${FILESDIR}/${P}-http-api-data.patch"
 	"${FILESDIR}/${P}-warp.patch"
