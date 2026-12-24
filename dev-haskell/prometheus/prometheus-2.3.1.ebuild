@@ -16,6 +16,9 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="examples"
+CABAL_CHDEPS=(
+	'containers      >= 0.5  && < 0.8' 'containers >= 0.5'
+)
 
 RDEPEND=">=dev-haskell/atomic-primops-0.8:=[profile?] <dev-haskell/atomic-primops-0.9:=[profile?]
 	>=dev-haskell/http-client-0.4:=[profile?] <dev-haskell/http-client-0.8:=[profile?]
