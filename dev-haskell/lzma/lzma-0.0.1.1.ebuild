@@ -19,6 +19,7 @@ KEYWORDS="~amd64"
 IUSE="+pkgconfig"
 
 CABAL_CHDEPS=(
+	'base        >=4.12.0.0 && <4.22' 'base >=4.12.0.0'
 	'tasty             ^>=1.5' 'tasty >=1.4'
 	'tasty-quickcheck  ^>=0.10.3 || ^>=0.11' 'tasty-quickcheck >=0.10.2'
 	)
