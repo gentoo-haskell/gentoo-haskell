@@ -15,6 +15,9 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="tools"
+CABAL_CHDEPS=(
+	'containers >= 0.5.7 && < 0.8' 'containers >= 0.5.7'
+)
 
 RDEPEND=">=dev-haskell/aeson-0.11:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 	>=dev-haskell/text-1.2:=[profile?] <dev-haskell/text-2.2:=[profile?]
