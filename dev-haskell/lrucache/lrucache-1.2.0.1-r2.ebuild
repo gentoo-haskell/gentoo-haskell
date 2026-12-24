@@ -8,7 +8,7 @@ EAPI=8
 CABAL_FEATURES="lib profile haddock hoogle hscolour"
 inherit haskell-cabal
 
-HACKAGE_REV="1"
+HACKAGE_REV="2"
 DESCRIPTION="a simple, pure LRU cache"
 HOMEPAGE="https://github.com/chowells79/lrucache"
 SRC_URI="https://hackage.haskell.org/package/${P}/${P}.tar.gz
