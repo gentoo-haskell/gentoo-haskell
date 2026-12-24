@@ -14,6 +14,10 @@ HOMEPAGE="https://github.com/taffybar/dbus-menu#readme"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers >=0.5 && <0.8' 'containers >=0.5'
+	'template-haskell >=2.10 && <2.24' 'template-haskell >=2.10'
+	)
 
 RDEPEND=">=dev-haskell/dbus-1:=[profile?] <dev-haskell/dbus-2:=[profile?]
 	>=dev-haskell/enclosed-exceptions-1.0.0.1:=[profile?] <dev-haskell/enclosed-exceptions-1.1:=[profile?]
