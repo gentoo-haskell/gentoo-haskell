@@ -16,6 +16,10 @@ HOMEPAGE="https://github.com/phadej/file-embed-lzma"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base              >=4.15.1.0   && <4.22' 'base >=4.15.1.0'
+	'template-haskell  >=2.17.0.0   && <2.24' 'template-haskell >=2.17.0.0'
+)
 
 RDEPEND=">=dev-haskell/lzma-0.0.1.1:=[profile?] <dev-haskell/lzma-0.1:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
