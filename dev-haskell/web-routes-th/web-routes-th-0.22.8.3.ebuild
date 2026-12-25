@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/happstack/web-routes-th"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'template-haskell >= 2.11 && < 2.24' 'template-haskell >= 2.11'
+)
 
 RDEPEND=">=dev-haskell/parsec-2:=[profile?] <dev-haskell/parsec-4:=[profile?]
 	>=dev-haskell/split-0.2:=[profile?] <dev-haskell/split-0.3:=[profile?]
