@@ -61,6 +61,7 @@ dev-haskell/witherable-class
 >=dev-haskell/hadrian-9.14
 >=dev-haskell/hlint-3.12
 >=dev-haskell/ghc-exactprint-1.14
+>=dev-haskell/singletons-base-3.5.1
 >=dev-haskell/singletons-th-3.5.1
 
 # GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
