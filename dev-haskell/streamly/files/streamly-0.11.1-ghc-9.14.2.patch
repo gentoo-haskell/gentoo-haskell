@@ -1,0 +1,41 @@
+From https://github.com/composewell/streamly/pull/3316
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Fri, 25 Dec 2026 20:47:23 +0100
+Subject: [PATCH] add explicit IP import in Generate.hs and Operations.hs
+
+--- a/src/Streamly/Internal/Data/Stream/Channel/Operations.hs
++++ b/src/Streamly/Internal/Data/Stream/Channel/Operations.hs
+@@ -56,6 +56,7 @@ import Prelude hiding (map, concat, concatMap)
+ import Control.Exception (Exception)
+ import Control.Monad.Trans.Control (MonadBaseControl)
+ import Data.Typeable (Typeable)
++import GHC.Base (IP)
+ import Test.Inspection (inspect, hasNoTypeClassesExcept)
+ #endif
+ 
+@@ -207,6 +208,7 @@ inspect $ hasNoTypeClassesExcept 'fromChannelRaw
+     , ''Applicative
+     , ''MonadThrow
+     , ''Exception
++    , ''IP
+     , ''MonadIO
+     , ''MonadBaseControl
+     , ''Typeable
+--- a/src/Streamly/Internal/Data/Stream/SVar/Generate.hs
++++ b/src/Streamly/Internal/Data/Stream/SVar/Generate.hs
+@@ -57,6 +57,7 @@ import Control.Exception (Exception)
+ import Control.Monad.Catch (MonadThrow)
+ import Control.Monad.Trans.Control (MonadBaseControl)
+ import Data.Typeable (Typeable)
++import GHC.Base (IP)
+ import Test.Inspection (inspect, hasNoTypeClassesExcept)
+ #endif
+ 
+@@ -175,6 +176,7 @@ inspect $ hasNoTypeClassesExcept 'fromStreamVar
+     , ''Applicative
+     , ''MonadThrow
+     , ''Exception
++    , ''IP
+     , ''MonadIO
+     , ''MonadBaseControl
+     , ''Typeable

@@ -20,6 +20,9 @@ KEYWORDS="~amd64"
 IUSE="fusion-plugin internal-dev unliftio limit-build-mem test"
 RESTRICT="!test? ( test )"
 REQUIRED_USE="test? ( !internal-dev )"
+PATCHES=(
+	"${FILESDIR}"/${P}-ghc-9.14.2.patch
+)
 
 RDEPEND=">=dev-haskell/atomic-primops-0.8:=[profile?] <dev-haskell/atomic-primops-0.9:=[profile?]
 	>=dev-haskell/fusion-plugin-types-0.1:=[profile?] <dev-haskell/fusion-plugin-types-0.2:=[profile?]
