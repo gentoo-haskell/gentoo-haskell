@@ -1,0 +1,60 @@
+From: https://github.com/phoityne/ghci-dap/pull/19
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Fri, 25 Dec 2026 18:49:41 +0100
+Subject: [PATCH] support for ghc-9.14.2
+
+--- a/app-ghc-9.14/GHCi/UI.hs
++++ b/app-ghc-9.14/GHCi/UI.hs
+@@ -779,20 +779,28 @@ installInteractiveHomeUnits = do
+         }
+ 
+   let
++#if MIN_VERSION_GLASGOW_HASKELL(9,14,2,0)
++#else
+     cached_unit_dbs =
+         concat
+       . catMaybes
+       . fmap homeUnitEnv_unit_dbs
+       $ Foldable.toList
+       $ hsc_HUG hsc_env
++#endif
+ 
+     all_unit_ids =
+       S.insert interactiveGhciUnitId $
+       S.insert interactiveSessionUnitId $
+       hsc_all_home_unit_ids hsc_env
+ 
++#if MIN_VERSION_GLASGOW_HASKELL(9,14,2,0)
++  ghciPromptUnit  <- setupHomeUnitFor logger dflagsPrompt  all_unit_ids
++  ghciSessionUnit <- setupHomeUnitFor logger dflagsSession all_unit_ids
++#else
+   ghciPromptUnit  <- setupHomeUnitFor logger dflagsPrompt  all_unit_ids cached_unit_dbs
+   ghciSessionUnit <- setupHomeUnitFor logger dflagsSession all_unit_ids cached_unit_dbs
++#endif
+   let
+     -- Setup up the HUG, install the interactive home units
+     withInteractiveUnits =
+@@ -814,12 +822,23 @@ installInteractiveHomeUnits = do
+ 
+   pure ()
+   where
++#if MIN_VERSION_GLASGOW_HASKELL(9,14,2,0)
++    setupHomeUnitFor :: GHC.GhcMonad m => Logger -> DynFlags -> S.Set UnitId -> m HomeUnitEnv
++    setupHomeUnitFor logger dflags all_home_units = do
++      env <- GHC.getSession
++      let unitIndex = hscUIC env
++      (unit_state,home_unit,_mconstants) <-
++        liftIO $ initUnits logger dflags unitIndex all_home_units
++      hpt <- liftIO emptyHomePackageTable
++      pure (HUG.mkHomeUnitEnv unit_state dflags hpt (Just home_unit))
++#else
+     setupHomeUnitFor :: GHC.GhcMonad m => Logger -> DynFlags -> S.Set UnitId -> [UnitDatabase UnitId] -> m HomeUnitEnv
+     setupHomeUnitFor logger dflags all_home_units cached_unit_dbs = do
+       (dbs,unit_state,home_unit,_mconstants) <-
+         liftIO $ initUnits logger dflags (Just cached_unit_dbs) all_home_units
+       hpt <- liftIO emptyHomePackageTable
+       pure (HUG.mkHomeUnitEnv unit_state (Just dbs) dflags hpt (Just home_unit))
++#endif
+ 
+ reportError :: GhciMonad m => GhciCommandMessage -> m ()
+ reportError err = do

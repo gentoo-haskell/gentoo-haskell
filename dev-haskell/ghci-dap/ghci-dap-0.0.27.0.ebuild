@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/phoityne/ghci-dap"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+PATCHES=(
+	"${FILESDIR}"/${P}-ghc-9.14.2.patch
+)
 
 RDEPEND="
 	dev-haskell/ghc-paths:=[profile?]
