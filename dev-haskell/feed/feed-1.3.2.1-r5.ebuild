@@ -17,8 +17,11 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 CABAL_CHDEPS=(
-	'xml-conduit < 1.10' 'xml-conduit >= 1.10'
+	'base >= 4.6 && < 4.22' 'base >= 4.6'
+	'base >= 4 && < 4.22' 'base >= 4'
 	'base-compat >= 0.9 && < 0.15' 'base-compat >= 0.9'
+	'time < 1.15' 'time'
+	'xml-conduit < 1.10' 'xml-conduit >= 1.10'
 )
 
 PATCHES=(
