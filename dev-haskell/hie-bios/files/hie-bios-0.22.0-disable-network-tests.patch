@@ -1,0 +1,14 @@
+From: hololeap <hololeap@protonmail.com>
+Subject: [PATCH] Disable network-dependent tests
+
+Signed-off-by: hololeap <hololeap@protonmail.com>
+--- a/hie-bios.cabal
++++ b/hie-bios.cabal
+@@ -266,6 +266,7 @@
+ 
+ test-suite bios-tests
+   import: compopts, runopts
++  buildable: False
+   type: exitcode-stdio-1.0
+   default-language: Haskell2010
+   build-depends:

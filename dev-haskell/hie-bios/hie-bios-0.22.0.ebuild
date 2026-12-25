@@ -16,10 +16,10 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 
 PATCHES=(
-	"${FILESDIR}/${PN}-0.21.0-disable-network-tests.patch"
+	"${FILESDIR}/${P}-disable-network-tests.patch"
 )
 
-RDEPEND=">=dev-haskell/aeson-1.4.4:=[profile?] <dev-haskell/aeson-2.4:=[profile?]
+RDEPEND=">=dev-haskell/aeson-2:=[profile?] <dev-haskell/aeson-2.4:=[profile?]
 	>=dev-haskell/base16-bytestring-0.1.1:=[profile?] <dev-haskell/base16-bytestring-1.1:=[profile?]
 	>=dev-haskell/co-log-core-0.3.0:=[profile?] <dev-haskell/co-log-core-0.4:=[profile?]
 	>=dev-haskell/conduit-1.3:=[profile?] <dev-haskell/conduit-2:=[profile?]
@@ -36,15 +36,11 @@ RDEPEND=">=dev-haskell/aeson-1.4.4:=[profile?] <dev-haskell/aeson-2.4:=[profile?
 	>=dev-haskell/unordered-containers-0.2.9:=[profile?] <dev-haskell/unordered-containers-0.3:=[profile?]
 	>=dev-haskell/yaml-0.10.0:=[profile?] <dev-haskell/yaml-0.12:=[profile?]
 	>=dev-lang/ghc-9.2.1:=[profile?] <dev-lang/ghc-10.2:=[profile?]
-	>=dev-lang/ghc-9.2.4:=
-	|| (
-		( >=dev-haskell/prettyprinter-1.6 <dev-haskell/prettyprinter-1.7 )
-		( >=dev-haskell/prettyprinter-1.7.0 <dev-haskell/prettyprinter-1.8 )
-	)
-	dev-haskell/prettyprinter:=[profile?]
+	>=dev-lang/ghc-9.6.2:=
+	>=dev-haskell/prettyprinter-1.6:=[profile?] <dev-haskell/prettyprinter-1.8:=[profile?]
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.6.3.0
+	>=dev-haskell/cabal-3.10.1.0
 	test? ( dev-haskell/async
 		dev-haskell/tasty
 		dev-haskell/tasty-expected-failure
