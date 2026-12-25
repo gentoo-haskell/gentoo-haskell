@@ -16,6 +16,10 @@ HOMEPAGE="https://ginger.tobiasdammers.nl/"
 LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers >=0.6.4 && <0.8' 'containers >=0.6.4'
+	'time >= 0.1.6.0 && <1.15' 'time >= 0.1.6.0'
+)
 
 RDEPEND=">=dev-haskell/aeson-1.4.2.0:=[profile?] <dev-haskell/aeson-2.3:=[profile?]
 	>=dev-haskell/aeson-pretty-0.8.7:=[profile?] <dev-haskell/aeson-pretty-0.9:=[profile?]
