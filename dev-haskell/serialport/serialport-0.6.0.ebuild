@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/standardsemiconductor/serialport"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base                 >= 4.12 && < 4.22' 'base >= 4.12'
+)
 
 RESTRICT=test # test is not designed to be ran as cabal test
 
