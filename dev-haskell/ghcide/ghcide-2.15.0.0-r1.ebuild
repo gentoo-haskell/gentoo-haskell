@@ -16,6 +16,9 @@ LICENSE="Apache-2.0"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="executable"
+PATCHES=(
+	"${FILESDIR}"/${P}-ghc-9.14.patch
+)
 
 RDEPEND="dev-haskell/aeson:=[profile?]
 	dev-haskell/async:=[profile?]
@@ -36,7 +39,7 @@ RDEPEND="dev-haskell/aeson:=[profile?]
 	dev-haskell/glob:=[profile?]
 	>=dev-haskell/haddock-library-1.8:=[profile?] <dev-haskell/haddock-library-1.12:=[profile?]
 	dev-haskell/hashable:=[profile?]
-	>=dev-haskell/hie-bios-0.21.0:=[profile?] <dev-haskell/hie-bios-0.22:=[profile?]
+	dev-haskell/hie-bios:=[profile?]
 	>=dev-haskell/hiedb-0.8.0.0:=[profile?] <dev-haskell/hiedb-0.9:=[profile?]
 	~dev-haskell/hls-graph-2.15.0.0:=[profile?]
 	~dev-haskell/hls-plugin-api-2.15.0.0:=[profile?]
