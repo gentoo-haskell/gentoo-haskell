@@ -19,6 +19,7 @@ KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
 	'bytestring                               < 0.12' 'bytestring < 0.13'
+	'containers                               < 0.8 ' 'containers'
 	'text                      >= 0.2      && < 2.1' 'text >= 0.2')
 
 RDEPEND="
