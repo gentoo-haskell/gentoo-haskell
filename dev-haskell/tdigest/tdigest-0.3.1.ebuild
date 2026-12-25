@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/phadej/haskell-tdigest#readme"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base          >=4.12.0.0 && <4.22' 'base >=4.12.0.0'
+)
 
 RDEPEND=">=dev-haskell/foldable1-classes-compat-0.1:=[profile?] <dev-haskell/foldable1-classes-compat-0.2:=[profile?]
 	>=dev-haskell/reducers-3.12.2:=[profile?] <dev-haskell/reducers-3.13:=[profile?]
