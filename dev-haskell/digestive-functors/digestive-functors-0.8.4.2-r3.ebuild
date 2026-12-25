@@ -16,6 +16,9 @@ HOMEPAGE="https://github.com/jaspervdj/digestive-functors"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'time                  >= 1.4     && < 1.15' 'time >= 1.4'
+)
 
 RDEPEND=">=dev-haskell/old-locale-1.0:=[profile?] <dev-haskell/old-locale-1.1:=[profile?]
 	>=dev-haskell/semigroups-0.16:=[profile?] <dev-haskell/semigroups-0.21:=[profile?]
