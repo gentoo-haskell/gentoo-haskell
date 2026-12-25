@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/danfran/cabal-macosx"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'Cabal >= 1.6 && < 3.16' 'Cabal >= 1.6'
+	)
 PATCHES=(
 	"${FILESDIR}"/${P}-ghc9.12.patch
 )
