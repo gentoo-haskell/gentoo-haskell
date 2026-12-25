@@ -16,6 +16,7 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 CABAL_CHDEPS=(
 	'base >=4.9 && <4.20' 'base >=4.9'
+	'containers >=0.5 && <0.8' 'containers >=0.5'
 )
 
 RDEPEND=">=dev-haskell/glob-0.10:=[profile?] <dev-haskell/glob-0.11:=[profile?]
