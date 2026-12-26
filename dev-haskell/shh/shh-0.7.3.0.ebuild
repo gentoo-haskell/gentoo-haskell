@@ -19,6 +19,7 @@ KEYWORDS="~amd64"
 CABAL_CHDEPS=(
 	'Cabal  <3.13' 'Cabal'
 	'base             >= 4.9 && < 4.21' 'base >= 4.9'
+	'containers       >= 0.5.11 && < 0.8' 'containers >= 0.5.11'
 	'template-haskell >= 2.13.0 && < 2.23' 'template-haskell >= 2.13.0'
 )
 
