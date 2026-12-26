@@ -16,6 +16,10 @@ HOMEPAGE="https://github.com/typeclasses/options/"
 LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+CABAL_CHDEPS=(
+	'base ^>= 4.16 || ^>= 4.17 || ^>= 4.18 || ^>= 4.19 || ^>= 4.20 || ^>= 4.21' 'base >= 4.16'
+	'containers ^>= 0.6 || ^>= 0.7' 'containers >= 0.6'
+)
 
 RDEPEND="
 	>=dev-haskell/monads-tf-0.3:=[profile?] <dev-haskell/monads-tf-0.4:=[profile?]
