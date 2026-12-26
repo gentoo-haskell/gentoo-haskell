@@ -1,0 +1,69 @@
+From 548887d9a20ca7cab07ea110b5f5361aed69fab7 Mon Sep 17 00:00:00 2001
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Sat, 26 Dec 2026 17:16:36 +0100
+See https://github.com/haskell/time/issues/297
+
+--- a/Data/Time/LocalTime/TimeZone/Series.hs
++++ b/Data/Time/LocalTime/TimeZone/Series.hs
+@@ -31,7 +31,8 @@ where
+ import Data.Time (UTCTime, LocalTime, TimeZone(timeZoneSummerOnly),
+                   ZonedTime(ZonedTime),
+                   utcToLocalTime, localTimeToUTC)
+-#if MIN_VERSION_time(1,9,1)
++#if MIN_VERSION_time(1,15,0) 
++#elif MIN_VERSION_time(1,9,1)
+ import Data.Time.Format.Internal
+   ( FormatTime(formatCharacter)
+   , ParseTime( buildTime
+@@ -93,6 +94,8 @@ instance Read TimeZoneSeries where
+ instance NFData TimeZoneSeries where
+   rnf tzs = rnf (tzsTimeZone tzs, tzsTransitions tzs)
+ 
++#if MIN_VERSION_time(1,15,0)
++#else
+ instance ParseTime TimeZoneSeries where
+   buildTime locale = mapBuiltTime (flip TimeZoneSeries []) . buildTime locale
+ #if MIN_VERSION_time(1,9,1)
+@@ -100,6 +103,7 @@ instance ParseTime TimeZoneSeries where
+   substituteTimeSpecifier _ =
+     substituteTimeSpecifier (Proxy :: Proxy TimeZone)
+ #endif
++#endif
+ 
+ #if MIN_VERSION_time(1,6,0)
+ mapBuiltTime :: Functor f => (a -> b) -> f a -> f b
+@@ -117,11 +121,13 @@ latestNonSummer (TimeZoneSeries d cs) = fromMaybe d . listToMaybe $
+   where
+     tzs = map snd cs
+ 
++#if MIN_VERSION_time(1,15,0)
++#else
+ instance FormatTime TimeZoneSeries where
+   formatCharacter =
+     fmap (mapFormatCharacter latestNonSummer) .
+     formatCharacter
+-
++#endif
+ #if MIN_VERSION_time(1,9,1)
+ mapFormatCharacter ::
+   (a -> b) -> Maybe (x -> b -> String) -> Maybe (x -> a -> String)
+@@ -209,6 +215,8 @@ instance Show ZoneSeriesTime where
+ instance Read ZoneSeriesTime where
+     readsPrec n = map (first zonedTimeToZoneSeriesTime) . readsPrec n
+ 
++#if MIN_VERSION_time(1,15,0)
++#else
+ instance ParseTime ZoneSeriesTime where
+   buildTime locale = mapBuiltTime zonedTimeToZoneSeriesTime . buildTime locale
+ #if MIN_VERSION_time(1,9,1)
+@@ -221,6 +229,7 @@ instance FormatTime ZoneSeriesTime where
+   formatCharacter =
+     fmap (mapFormatCharacter zoneSeriesTimeToZonedTime) .
+     formatCharacter
++#endif
+ 
+ -- | The @ZonedTime@ of a @ZoneSeriesTime@.
+ zoneSeriesTimeToZonedTime :: ZoneSeriesTime -> ZonedTime
+-- 
+2.56.1
+

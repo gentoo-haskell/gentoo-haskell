@@ -16,6 +16,12 @@ HOMEPAGE="https://projects.haskell.org/time-ng/"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+CABAL_CHDEPS=(
+	'time (>= 1.1.4 && < 1.9) || (>= 1.9.1 && < 1.15)' 'time >= 1.1.4'
+)
+PATCHES=(
+	"${FILESDIR}"/${P}-time-1.15.patch
+)
 
 RDEPEND=">=dev-lang/ghc-9.0.2:=
 "
