@@ -17,6 +17,9 @@ HOMEPAGE="https://github.com/timbod7/haskell-chart/wiki"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'time >= 1.12 && < 1.15' 'time >= 1.12'
+)
 
 RDEPEND=">=dev-haskell/cairo-0.9.11:=[profile?] <dev-haskell/cairo-0.14:=[profile?]
 	>=dev-haskell/chart-1.9:=[profile?] <dev-haskell/chart-1.10:=[profile?]
