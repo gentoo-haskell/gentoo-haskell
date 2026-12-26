@@ -19,8 +19,10 @@ KEYWORDS="~amd64"
 IUSE="+color-output"
 
 CABAL_CHDEPS=(
+	'base ^>= 4.16 || ^>= 4.17 || ^>= 4.18 || ^>= 4.19 || ^>= 4.20 || ^>= 4.21' 'base >= 4.16'
 	'bytestring ^>= 0.11.4 || ^>= 0.12' 'bytestring >= 0.10'
 	'transformers ^>= 0.5.6 || ^>= 0.6' 'transformers >= 0.5.6'
+	'template-haskell ^>=2.18 || ^>= 2.19 || ^>= 2.20 || ^>= 2.21 || ^>= 2.22 || ^>= 2.23' 'template-haskell >=2.18'
 )
 
 RDEPEND="
