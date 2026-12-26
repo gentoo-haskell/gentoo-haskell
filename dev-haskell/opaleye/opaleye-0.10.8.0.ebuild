@@ -16,6 +16,9 @@ HOMEPAGE="https://github.com/tomjaguarpaw/haskell-opaleye"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base                >= 4.9     && < 4.22' 'base >= 4.9'
+)
 
 RESTRICT=test # needs running postgresql
 
