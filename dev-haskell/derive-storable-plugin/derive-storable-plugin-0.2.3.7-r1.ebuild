@@ -16,9 +16,8 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64"
 IUSE="sumtypes"
 
-CABAL_CHDEPS=(
-	'ghc >= 8.2 && < 9.7' 'ghc >= 8.2'
-	'ghci >= 8.2 && < 9.7' 'ghci >= 8.2'
+PATCHES=(
+	"${FILESDIR}"/${P}-ghc-9.14.patch
 )
 
 RDEPEND=">=dev-haskell/derive-storable-0.3:=[profile?] <dev-haskell/derive-storable-0.4:=[profile?]

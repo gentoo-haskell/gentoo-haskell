@@ -1,0 +1,69 @@
+From: https://github.com/mkloczko/derive-storable-plugin/pull/15
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Sat, 26 Dec 2026 18:05:48 +0100
+Subject: [PATCH] compatibility with GHC 9.14.2
+
+--- a/derive-storable-plugin.cabal
++++ b/derive-storable-plugin.cabal
+@@ -32,7 +32,7 @@ library
+                        , Foreign.Storable.Generic.Plugin.Internal.Predicates
+                        , Foreign.Storable.Generic.Plugin.Internal.Types
+   other-extensions:    DeriveGeneric, DeriveAnyClass, PatternGuards
+-  build-depends:       base >=4.10 && <5, ghc >= 8.2 && < 9.7, ghci >= 8.2 && < 9.7, derive-storable >= 0.3 && < 0.4
++  build-depends:       base >=4.10 && <5, ghc >= 8.2 && < 9.15, ghci >= 8.2 && < 9.15, derive-storable >= 0.3 && < 0.4
+   hs-source-dirs:      src
+   default-language:    Haskell2010
+ 
+@@ -60,7 +60,7 @@ test-suite c_alignment
+   other-modules:       TestCases
+   build-depends:       base >= 4.10 && < 5, derive-storable, derive-storable-plugin
+                      , hspec >= 2.4, QuickCheck >= 2.10
+-                     , ghc >= 8.2 && < 9.7, ghci >= 8.2 && < 9.7
++                     , ghc >= 8.2 && < 9.15, ghci >= 8.2 && < 9.15
+ 
+   default-language:    Haskell2010
+   if flag(sumtypes)
+--- a/src/Foreign/Storable/Generic/Plugin.hs
++++ b/src/Foreign/Storable/Generic/Plugin.hs
+@@ -18,7 +18,10 @@ How to enable:
+ {-# LANGUAGE CPP #-}
+ module Foreign.Storable.Generic.Plugin (plugin) where
+ 
+-#if   MIN_VERSION_GLASGOW_HASKELL(9,6,1,0)
++#if   MIN_VERSION_GLASGOW_HASKELL(9,14,2,0)
++import GHC.Core.Opt.Simplify.Env (SimplMode (sm_phase), SimplPhase (SimplPhase))
++import GHC.Core.Opt.Simplify (so_mode)
++#elif MIN_VERSION_GLASGOW_HASKELL(9,6,1,0)
+ import GHC.Core.Opt.Simplify.Env (SimplMode (sm_phase))
+ import GHC.Core.Opt.Simplify (so_mode)
+ #endif
+@@ -64,7 +67,11 @@ isPhase0 (CoreDoSimplify simpl_mode) = case sm_phase $ (so_mode simpl_mode) of
+ #else
+ isPhase0 (CoreDoSimplify iters simpl_mode) = case sm_phase $ simpl_mode of
+ #endif
++#if MIN_VERSION_GLASGOW_HASKELL(9,14,2,0)
++    SimplPhase (Phase 0) -> True
++#else
+     Phase 0 -> True
++#endif
+     _       -> False
+ isPhase0 _ = False
+ 
+--- a/src/Foreign/Storable/Generic/Plugin/Internal/Compile.hs
++++ b/src/Foreign/Storable/Generic/Plugin/Internal/Compile.hs
+@@ -668,11 +668,13 @@ replaceIds gstorable_bs other_bs e@(Var id)
+     | isLocalId id
+     , ([id_here],rest) <- partition (\x -> id `elem` (map fst x)) $ [bs | Rec bs <- gstorable_bs]
+     , Just (_,expr) <- find ((id==).fst) id_here
+-    = replaceIds (map Rec rest) other_bs expr
++    = let gs = [b | b@(NonRec _ _) <- gstorable_bs] ++ map Rec rest
++      in Let (Rec [(i, replaceIds gs other_bs e') | (i,e') <- id_here]) (Var id)
+     | isLocalId id
+     , ([id_here],rest) <- partition (\x -> id `elem` (map fst x)) $ [bs | Rec bs <- other_bs]
+     , Just (_,expr) <- find ((id==).fst) id_here
+-    = replaceIds gstorable_bs (map Rec rest) expr
++    = let os = [b | b@(NonRec _ _) <- other_bs] ++ map Rec rest
++      in Let (Rec [(i, replaceIds gstorable_bs os e') | (i,e') <- id_here]) (Var id)
+     -- If is a global id, or id was not found (local inside the expression) - leave it alone.
+     | otherwise = e
+ -- Replace on the left and right side of application.
