@@ -19,8 +19,9 @@ KEYWORDS="~amd64"
 IUSE="glfw +glut"
 
 CABAL_CHDEPS=(
+	'containers                    >= 0.5 && < 0.8' 'containers >= 0.5'
 	'GLFW-b >= 1.4.1.0 && < 2' 'GLFW-b >= 1.4.1.0'
-	)
+)
 
 RDEPEND="
 	>=dev-haskell/bmp-1.2:=[profile?] <dev-haskell/bmp-1.3:=[profile?]
