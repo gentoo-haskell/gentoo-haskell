@@ -17,6 +17,7 @@ LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 CABAL_CHDEPS=(
+	'base ^>= 4.16 || ^>= 4.17 || ^>= 4.18 || ^>= 4.19 || ^>= 4.20 || ^>= 4.21' 'base >= 4.16'
 	'QuickCheck ^>= 2.14.2' 'QuickCheck >= 2.14.2'
 )
 PATCHES=(
