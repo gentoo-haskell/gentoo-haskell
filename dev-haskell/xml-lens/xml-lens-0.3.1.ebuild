@@ -16,6 +16,9 @@ HOMEPAGE="https://github.com/fumieval/xml-lens"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers >= 0.4.0 && < 0.8' 'containers >= 0.4.0'
+)
 
 RDEPEND="dev-haskell/case-insensitive:=[profile?]
 	>=dev-haskell/lens-4.0:=[profile?] <dev-haskell/lens-5.5:=[profile?]
