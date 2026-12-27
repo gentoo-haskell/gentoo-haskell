@@ -16,6 +16,9 @@ HOMEPAGE="https://github.com/ekmett/algebra/"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers              >= 0.3     && < 0.8' 'containers >= 0.3'
+)
 
 RDEPEND=">=dev-haskell/adjunctions-4:=[profile?] <dev-haskell/adjunctions-5:=[profile?]
 	>=dev-haskell/distributive-0.2.2:=[profile?] <dev-haskell/distributive-1:=[profile?]
