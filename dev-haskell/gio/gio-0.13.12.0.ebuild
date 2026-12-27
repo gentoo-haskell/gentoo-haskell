@@ -14,6 +14,9 @@ HOMEPAGE="https://projects.haskell.org/gtk2hs/"
 LICENSE="LGPL-2.1"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers < 0.8' 'containers'
+)
 
 GHC_BOOTSTRAP_PACKAGES=(
 	gtk2hs-buildtools
@@ -24,7 +27,7 @@ RDEPEND=">=dev-haskell/glib-0.13.0.0:=[profile?] <dev-haskell/glib-0.14:=[profil
 	dev-libs/glib:2
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.4.1.0 <dev-haskell/cabal-3.15
+	>=dev-haskell/cabal-3.4.1.0
 	>=dev-haskell/gtk2hs-buildtools-0.13.2.0 <dev-haskell/gtk2hs-buildtools-0.14
 	virtual/pkgconfig
 "
