@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/taffybar/gtk-sni-tray#readme"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers >=0.5 && <0.8' 'containers >=0.5'
+)
 IUSE="executable"
 
 RDEPEND=">=dev-haskell/dbus-1:=[profile?] <dev-haskell/dbus-2:=[profile?]
@@ -30,10 +33,10 @@ RDEPEND=">=dev-haskell/dbus-1:=[profile?] <dev-haskell/dbus-2:=[profile?]
 	>=dev-haskell/gi-gobject-2.0:=[profile?] <dev-haskell/gi-gobject-2.1:=[profile?]
 	>=dev-haskell/gi-gtk-layer-shell-0.1:=[profile?] <dev-haskell/gi-gtk-layer-shell-0.2:=[profile?]
 	>=dev-haskell/gi-gtk3-3.0:=[profile?] <dev-haskell/gi-gtk3-3.1:=[profile?]
-	>=dev-haskell/gtk-scaling-image-0.1.0.1:=[profile?] <dev-haskell/gtk-scaling-image-0.2:=[profile?]
-	>=dev-haskell/gtk-strut-0.1.4.1:=[profile?] <dev-haskell/gtk-strut-0.2:=[profile?]
+	>=dev-haskell/gtk-scaling-image-0.1.0.2:=[profile?] <dev-haskell/gtk-scaling-image-0.2:=[profile?]
+	>=dev-haskell/gtk-strut-0.1.4.2:=[profile?] <dev-haskell/gtk-strut-0.2:=[profile?]
 	>=dev-haskell/haskell-gi-0.21.2:=[profile?] <dev-haskell/haskell-gi-0.28:=[profile?]
-	>=dev-haskell/haskell-gi-base-0.21.1:=[profile?] <dev-haskell/haskell-gi-base-0.27:=[profile?]
+	>=dev-haskell/haskell-gi-base-0.24:=[profile?] <dev-haskell/haskell-gi-base-0.27:=[profile?]
 	>=dev-haskell/hslogger-1.2:=[profile?] <dev-haskell/hslogger-1.4:=[profile?]
 	>=dev-haskell/optparse-applicative-0.14:=[profile?] <dev-haskell/optparse-applicative-0.20:=[profile?]
 	>=dev-haskell/status-notifier-item-0.3.2.16:=[profile?] <dev-haskell/status-notifier-item-0.4:=[profile?]
