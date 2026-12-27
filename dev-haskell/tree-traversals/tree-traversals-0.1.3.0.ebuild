@@ -18,6 +18,7 @@ KEYWORDS="~amd64"
 
 PATCHES=(
 	"${FILESDIR}"/${P}-cabal-doctest.patch
+	"${FILESDIR}"/${P}-tree.patch
 	)
 CABAL_CHDEPS=(
 	'base >=4.10 && <4.20' 'base >=4.10'
