@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/acw/curve25519"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base       >= 4.6  && < 4.22' 'base >= 4.6'
+)
 
 RDEPEND=">=dev-haskell/crypto-api-0.10:=[profile?] <dev-haskell/crypto-api-0.14:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
