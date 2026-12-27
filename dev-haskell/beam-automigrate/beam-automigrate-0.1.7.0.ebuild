@@ -21,6 +21,7 @@ CABAL_CHDEPS=(
 	'aeson                 >=1.4.4    && <2.2' 'aeson >= 1.4.4'
 	'beam-core             >=0.9      && <0.11' 'beam-core >=0.9'
 	'beam-postgres         >=0.5      && <0.6' 'beam-postgres >=0.5'
+	'containers            >=0.5.9.2  && <0.8.0.0' 'containers >=0.5.9.2'
 	'bytestring            >=0.10.8.2 && <0.12.0.0' 'bytestring >= 0.10.8.2'
 	'postgresql-simple     >=0.5.4    && <0.7.0.0' 'postgresql-simple >= 0.5.4'
 	'QuickCheck            >=2.13     && <2.15' 'QuickCheck >=2.13'
