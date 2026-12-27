@@ -15,7 +15,7 @@ inherit haskell-cabal
 # As Agda-stdlib is tied to Agda version we encode
 # both versions in gentoo version.
 ##
-MY_UPSTREAM_AGDA_STDLIB_V="2.3"
+MY_UPSTREAM_AGDA_STDLIB_V="2.4.1"
 MY_GENTOO_AGDA_STDLIB_V="${PV}.${MY_UPSTREAM_AGDA_STDLIB_V}"
 MY_UPSTREAM_AGDA_V="${PV%.${MY_UPSTREAM_AGDA_STDLIB_V}}"
 
