@@ -14,6 +14,10 @@ HOMEPAGE="https://github.com/taffybar/status-notifier-item#readme"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers <0.8' 'containers'
+	'template-haskell <2.24' 'template-haskell'
+)
 
 RDEPEND="<dev-haskell/byte-order-0.2:=[profile?]
 	<dev-haskell/bytestring-to-vector-0.4:=[profile?]
