@@ -20,6 +20,7 @@ CABAL_CHDEPS=(
 	'base >= 4.6 && < 4.20' 'base >= 4.6'
 	'containers >= 0.5 && < 0.7' 'containers >= 0.5'
 	'tasty < 1.5' 'tasty'
+	'time < 1.15' 'time'
 )
 
 RDEPEND="<dev-haskell/attoparsec-0.15:=[profile?]
