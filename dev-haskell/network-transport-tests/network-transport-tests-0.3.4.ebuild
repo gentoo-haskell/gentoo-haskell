@@ -14,6 +14,9 @@ HOMEPAGE="https://haskell-distributed.github.com"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers >= 0.6 && < 0.8' 'containers >= 0.6'
+)
 
 RDEPEND=">=dev-haskell/ansi-terminal-0.5:=[profile?]
 	>=dev-haskell/network-transport-0.4.1.0:=[profile?] <dev-haskell/network-transport-0.6:=[profile?]
