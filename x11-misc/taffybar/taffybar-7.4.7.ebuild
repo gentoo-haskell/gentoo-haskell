@@ -17,7 +17,7 @@ KEYWORDS="~amd64"
 IUSE="+deprecated-pager-hints"
 CABAL_CHDEPS=(
 	'http-client-tls >= 0.3 && < 0.4' 'http-client-tls >= 0.3'
-	'hspec-discover:hspec-discover == 2.*' 'hspec-discover:hspec-discover'
+	'hspec-discover == 2.*' 'hspec-discover'
 )
 
 RDEPEND=">=dev-haskell/aeson-1.4:=[profile?] <dev-haskell/aeson-2.4:=[profile?]
@@ -45,8 +45,8 @@ RDEPEND=">=dev-haskell/aeson-1.4:=[profile?] <dev-haskell/aeson-2.4:=[profile?]
 	>=dev-haskell/gi-gtk-layer-shell-0.1.7:=[profile?] <dev-haskell/gi-gtk-layer-shell-0.2:=[profile?]
 	>=dev-haskell/gi-gtk3-3.0.44:=[profile?] <dev-haskell/gi-gtk3-4:=[profile?]
 	>=dev-haskell/gi-pango-1.0:=[profile?] <dev-haskell/gi-pango-1.1:=[profile?]
-	>=dev-haskell/gtk-scaling-image-0.1.0.1:=[profile?] <dev-haskell/gtk-scaling-image-0.2:=[profile?]
-	>=dev-haskell/gtk-strut-0.1.4.1:=[profile?] <dev-haskell/gtk-strut-0.2:=[profile?]
+	>=dev-haskell/gtk-scaling-image-0.1.0.2:=[profile?] <dev-haskell/gtk-scaling-image-0.2:=[profile?]
+	>=dev-haskell/gtk-strut-0.1.4.2:=[profile?] <dev-haskell/gtk-strut-0.2:=[profile?]
 	>=dev-haskell/haskell-gi-base-0.24:=[profile?] <dev-haskell/haskell-gi-base-0.27:=[profile?]
 	>=dev-haskell/hslogger-1.2:=[profile?] <dev-haskell/hslogger-1.4:=[profile?]
 	>=dev-haskell/hspec-2.8:=[profile?] <dev-haskell/hspec-3:=[profile?]
@@ -77,7 +77,7 @@ RDEPEND=">=dev-haskell/aeson-1.4:=[profile?] <dev-haskell/aeson-2.4:=[profile?]
 	>=dev-haskell/utf8-string-1.0:=[profile?] <dev-haskell/utf8-string-1.1:=[profile?]
 	>=dev-haskell/x11-1.5.0.1:=[profile?] <dev-haskell/x11-1.11:=[profile?]
 	>=dev-haskell/xdg-basedir-0.2:=[profile?] <dev-haskell/xdg-basedir-0.3:=[profile?]
-	>=dev-haskell/xdg-desktop-entry-0.1.1.7:=[profile?] <dev-haskell/xdg-desktop-entry-0.2:=[profile?]
+	>=dev-haskell/xdg-desktop-entry-0.1.1.8:=[profile?] <dev-haskell/xdg-desktop-entry-0.2:=[profile?]
 	>=dev-haskell/xml-1.3:=[profile?] <dev-haskell/xml-1.4:=[profile?]
 	>=dev-haskell/xml-helpers-1.0:=[profile?] <dev-haskell/xml-helpers-1.1:=[profile?]
 	>=dev-haskell/yaml-0.11:=[profile?] <dev-haskell/yaml-0.12:=[profile?]
@@ -85,7 +85,7 @@ RDEPEND=">=dev-haskell/aeson-1.4:=[profile?] <dev-haskell/aeson-2.4:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 	virtual/libudev
 	x11-libs/gtk+:3
-	>=x11-misc/gtk-sni-tray-0.2.1.4:=[profile?] <x11-misc/gtk-sni-tray-0.3:=[profile?]
+	>=x11-misc/gtk-sni-tray-0.2.1.6:=[profile?] <x11-misc/gtk-sni-tray-0.3:=[profile?]
 	>=x11-wm/xmonad-0.17:=[profile?] <x11-wm/xmonad-0.19:=[profile?]
 	>=x11-wm/xmonad-contrib-0.17:=[profile?] <x11-wm/xmonad-contrib-0.19:=[profile?]
 "
@@ -97,12 +97,12 @@ DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0
 	virtual/pkgconfig
 	test? ( dev-haskell/hspec-core
-		>=dev-haskell/hspec-golden-0.2.1
+		dev-haskell/hspec-golden
 		>=dev-haskell/hspec-discover-2 <dev-haskell/hspec-discover-3 )
-		sys-apps/dbus
-		x11-apps/xprop
-		x11-base/xorg-server[xvfb]
-		x11-terms/xterm
+	sys-apps/dbus
+	x11-apps/xprop
+	x11-base/xorg-server[xvfb]
+	x11-terms/xterm
 "
 
 src_configure() {
