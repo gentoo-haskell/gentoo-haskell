@@ -14,6 +14,10 @@ HOMEPAGE="https://github.com/sdiehl/protolude"
 LICENSE="MIT"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base                 >=4.6  && <4.22' 'base >=4.6'
+	'containers           >=0.5  && <0.8' 'containers >=0.5'
+)
 
 RDEPEND=">=dev-haskell/async-2.0:=[profile?] <dev-haskell/async-2.3:=[profile?]
 	>=dev-haskell/hashable-1.2:=[profile?] <dev-haskell/hashable-1.6:=[profile?]
