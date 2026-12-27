@@ -53,3 +53,4 @@ app-portage/hackport
 <dev-haskell/linux-file-extents-0.3
 <dev-haskell/cabal-install-parsers-0.6.3
 <dev-haskell/doctest-0.23
+<dev-haskell/cabal-gild-1.9
