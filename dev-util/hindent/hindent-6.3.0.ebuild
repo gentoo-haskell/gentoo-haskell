@@ -10,6 +10,10 @@ inherit haskell-cabal
 
 DESCRIPTION="Extensible Haskell pretty printer"
 HOMEPAGE="https://github.com/mihaimaruseac/hindent"
+SRC_URI+="
+	https://github.com/mihaimaruseac/hindent/commit/38e5fff0a224dd2137bb6ee4cace6ae792b6a527.patch
+		-> ${P}-ghc-9.14.patch
+"
 
 LICENSE="BSD"
 SLOT="0/${PV}"
@@ -17,7 +21,7 @@ KEYWORDS="~amd64"
 
 RDEPEND=">=dev-haskell/async-2.2.5:=[profile?]
 	dev-haskell/cabal:=[profile?]
-	>=dev-haskell/ghc-lib-parser-9.2:=[profile?] <dev-haskell/ghc-lib-parser-9.13:=[profile?]
+	>=dev-haskell/ghc-lib-parser-9.2:=[profile?] <dev-haskell/ghc-lib-parser-9.15:=[profile?]
 	dev-haskell/ghc-lib-parser-ex:=[profile?]
 	dev-haskell/monad-loops:=[profile?]
 	dev-haskell/optparse-applicative:=[profile?]
@@ -36,3 +40,12 @@ DEPEND="${RDEPEND}
 	test? ( dev-haskell/diff
 		dev-haskell/hspec )
 "
+BDEPEND="dev-util/patchutils"
+
+src_prepare() {
+	filterdiff -p1 -x cabal.project -x package.yaml \
+		"${DISTDIR}/${P}-ghc-9.14.patch" > "${T}/ghc-9.14.patch" || die
+	eapply "${T}/ghc-9.14.patch"
+
+	haskell-cabal_src_prepare
+}
