@@ -16,6 +16,9 @@ HOMEPAGE="https://github.com/haskell/aeson"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+CABAL_CHDEPS=(
+	'time                >=1.8.0.2  && <1.15' 'time                >=1.8.0.2'
+)
 
 RDEPEND=">=dev-haskell/attoparsec-0.14.2:=[profile?] <dev-haskell/attoparsec-0.15:=[profile?]
 	>=dev-haskell/integer-conversion-0.1:=[profile?] <dev-haskell/integer-conversion-0.2:=[profile?]
