@@ -17,6 +17,7 @@ LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
 CABAL_CHDEPS=(
+	'base >= 4.2 && < 4.22' 'base >= 4.2'
 	'diagrams-lib >= 1.3 && < 1.6' 'diagrams-lib >= 1.3'
 )
 
