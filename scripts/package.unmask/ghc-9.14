@@ -56,3 +56,4 @@ app-portage/hackport
 <dev-haskell/extensions-0.1.2
 <dev-haskell/cabal-install-parsers-0.6.3
 <dev-haskell/cabal-gild-1.9
+<dev-haskell/wuss-2.0.2.8

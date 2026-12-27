@@ -54,3 +54,4 @@ app-portage/hackport
 <dev-haskell/cabal-install-parsers-0.6.3
 <dev-haskell/doctest-0.23
 <dev-haskell/cabal-gild-1.9
+<dev-haskell/wuss-2.0.2.8
