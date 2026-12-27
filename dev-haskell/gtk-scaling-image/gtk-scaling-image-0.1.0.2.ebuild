@@ -19,7 +19,9 @@ RDEPEND=">=dev-haskell/gi-cairo-connector-0.1:=[profile?] <dev-haskell/gi-cairo-
 	>=dev-haskell/gi-cairo-render-0.1:=[profile?] <dev-haskell/gi-cairo-render-0.2:=[profile?]
 	>=dev-haskell/gi-gdk3-3.0:=[profile?] <dev-haskell/gi-gdk3-3.1:=[profile?]
 	>=dev-haskell/gi-gdkpixbuf-2.0.16:=[profile?] <dev-haskell/gi-gdkpixbuf-2.1:=[profile?]
+	>=dev-haskell/gi-glib-2.0:=[profile?] <dev-haskell/gi-glib-2.1:=[profile?]
 	>=dev-haskell/gi-gtk3-3.0:=[profile?] <dev-haskell/gi-gtk3-3.1:=[profile?]
+	>=dev-haskell/haskell-gi-base-0.24:=[profile?] <dev-haskell/haskell-gi-base-0.27:=[profile?]
 	>=dev-haskell/hslogger-1.2:=[profile?] <dev-haskell/hslogger-1.4:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
