@@ -17,6 +17,9 @@ HOMEPAGE="https://github.com/gentoo-haskell/cabal-portage/tree/main/parsable-tes
 LICENSE="AGPL-3"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >=4.13 && <4.22' 'base >=4.13'
+)
 IUSE="verbose-tests"
 
 RDEPEND="<dev-haskell/parsable-0.2:=[profile?]
