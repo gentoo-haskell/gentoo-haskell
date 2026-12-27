@@ -16,8 +16,8 @@ HOMEPAGE="https://hackage.haskell.org/package/nix-derivation"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
-
 CABAL_CHDEPS=(
+	'containers                     < 0.8' 'containers'
 	'filepath                       < 1.5' 'filepath'
 )
 
