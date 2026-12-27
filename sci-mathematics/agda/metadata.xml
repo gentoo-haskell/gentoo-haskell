@@ -6,7 +6,6 @@
 		<name>Gentoo Haskell</name>
 	</maintainer>
 	<use>
-		<flag name="cpphs">Use cpphs instead of cpp.</flag>
 		<flag name="dump-core">Write GHC core output.</flag>
 		<flag name="enable-cluster-counting">Enable the --count-clusters flag. (If enable-cluster-counting is
 False, then the --count-clusters flag triggers an error message.)</flag>
