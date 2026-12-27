@@ -17,6 +17,9 @@ GIT_RELEASE_COMMIT="a16e8599df5f3fda38333aff3c55fe357cbf70e7" # tag 1.6.0.1
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'containers >=0.5.11 && <0.8' 'containers >=0.5.11'
+)
 
 PATCHES=(
 	"${FILESDIR}/${PN}-1.5.1.0-examples-01-togglable-test-exe.patch"
