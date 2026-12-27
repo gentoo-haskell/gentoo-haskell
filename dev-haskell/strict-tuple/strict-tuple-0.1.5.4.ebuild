@@ -16,6 +16,9 @@ HOMEPAGE="https://github.com/mitchellwrosen/strict-tuple"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base ^>= 4.11 || ^>= 4.12 || ^>= 4.13 || ^>= 4.14 || ^>= 4.15 || ^>= 4.16 || ^>= 4.17 || ^>= 4.18 || ^>= 4.19 || ^>= 4.20 || ^>= 4.21' 'base >= 4.11'
+)
 
 RDEPEND=">=dev-lang/ghc-9.0.2:=
 	>=dev-haskell/bifunctors-5.5:=[profile?] <dev-haskell/bifunctors-5.7:=[profile?]
