@@ -12,7 +12,7 @@
 <dev-haskell/cabal-test-3.17
 <dev-haskell/doctest-0.25
 <dev-haskell/exceptions-0.10.13
-<dev-haskell/ghc-exactprint-1.13.0.0
+<dev-haskell/ghc-exactprint-1.15.0.0
 <dev-haskell/ghc-lib-parser-9.15
 <dev-haskell/haddock-2.34.0
 <dev-haskell/haddock-api-2.34.0
