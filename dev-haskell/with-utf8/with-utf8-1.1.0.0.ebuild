@@ -16,6 +16,9 @@ HOMEPAGE="https://github.com/serokell/haskell-with-utf8#readme"
 LICENSE="MPL-2.0"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >=4.10 && <4.22' 'base >=4.10'
+)
 
 RDEPEND=">=dev-haskell/safe-exceptions-0.1:=[profile?] <dev-haskell/safe-exceptions-0.2:=[profile?]
 	>=dev-haskell/text-0.7:=[profile?] <dev-haskell/text-2.2:=[profile?]
