@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/tek/polysemy-test#readme"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'base >=4.17.2.1 && <4.22' 'base >=4.17.2.1'
+)
 
 RDEPEND=">=dev-haskell/hedgehog-1.4:=[profile?] <dev-haskell/hedgehog-1.8:=[profile?]
 	>=dev-haskell/incipit-core-0.4.1.0:=[profile?] <dev-haskell/incipit-core-0.8:=[profile?]
