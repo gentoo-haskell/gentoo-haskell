@@ -135,11 +135,6 @@ dev-haskell/gauge
 # Removal on 2026-12-21.
 games-puzzle/bloxorz
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-21)
-# Not compatible with ghc 9.*
-# Removal on 2026-12-21.
-dev-haskell/glfw
-
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
 # net-libs/webkit-gtk:4 has been masked. Masking these until they (are
