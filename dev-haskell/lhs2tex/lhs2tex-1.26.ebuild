@@ -14,6 +14,9 @@ HOMEPAGE="https://github.com/kosmikus/lhs2tex"
 LICENSE="GPL-2+"
 SLOT="0"
 KEYWORDS="~amd64"
+PATCHES=(
+	"${FILESDIR}"/${P}-ghc-9.14.patch
+)
 
 GHC_BOOTSTRAP_PACKAGES=(
 	regex-compat
@@ -27,5 +30,5 @@ RDEPEND=">=dev-haskell/regex-compat-0.95.2:= <dev-haskell/regex-compat-0.96:=
 	dev-texlive/texlive-latexextra:=
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.4.1.0 <dev-haskell/cabal-3.15
+	>=dev-haskell/cabal-3.4.1.0 <dev-haskell/cabal-3.17
 "
