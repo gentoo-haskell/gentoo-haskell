@@ -155,12 +155,6 @@ dev-haskell/cipher-aes128
 # Removal on 2026-12-21.
 dev-util/nixfmt
 
-# GdeVolpiano <xavier@wheredoibegin.fr> (2026-11-20)
-#
-# dev-haskell/base-noprelude is not compatible with ghc 9.* versions
-# Remove 2026-12-20
-dev-haskell/base-noprelude
-
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
 # net-libs/webkit-gtk:4 has been masked. Masking these until they (are
