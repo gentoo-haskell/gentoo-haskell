@@ -26,7 +26,7 @@ RDEPEND=">=dev-haskell/aeson-1.4.7.1:=[profile?]
 	loag? ( dev-haskell/minisat:=[profile?] )
 "
 DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.4.1.0 <dev-haskell/cabal-3.15
+	>=dev-haskell/cabal-3.4.1.0
 "
 
 src_configure() {
