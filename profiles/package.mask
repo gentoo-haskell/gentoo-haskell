@@ -95,11 +95,6 @@ dev-vcs/git-repair
 # Removal on 2026-12-28.
 dev-haskell/filepath-bytestring
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
-# Deprecated upstream
-# Removal on 2026-12-28.
-dev-haskell/clash-ffi
-
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
 # net-libs/webkit-gtk:4 has been masked. Masking these until they (are
