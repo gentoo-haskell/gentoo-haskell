@@ -18,17 +18,14 @@ IUSE="executable"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-0.15.0.0-add-executable-flag.patch"
+	"${FILESDIR}/${PN}-0.15.0.0-ghc-9.14.patch"
 )
 
 RDEPEND="dev-haskell/data-default:=[profile?]
 	dev-haskell/data-default-class:=[profile?]
 	>=dev-haskell/extra-1.7.3:=[profile?]
 	>=dev-haskell/filemanip-0.3.6.3:=[profile?] <dev-haskell/filemanip-0.4:=[profile?]
-	|| (
-		( >=dev-haskell/ghc-exactprint-1.5.0 <dev-haskell/ghc-exactprint-1.10 )
-		( >=dev-haskell/ghc-exactprint-1.12 <dev-haskell/ghc-exactprint-1.13 )
-	)
-	dev-haskell/ghc-exactprint:=[profile?]
+	>=dev-haskell/ghc-exactprint-1.5.0:=[profile?]
 	>=dev-haskell/refact-0.2:=[profile?]
 	>=dev-haskell/syb-0.7.1:=[profile?]
 	>=dev-haskell/uniplate-1.6.13:=[profile?]

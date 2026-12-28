@@ -1,0 +1,135 @@
+From: https://github.com/mpickering/apply-refact/pull/160 
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Mon, 28 Dec 2026 09:00:10 +0100
+Subject: [PATCH] Support ghc 9.14
+
+--- a/apply-refact.cabal
++++ b/apply-refact.cabal
+@@ -40,14 +40,14 @@ library
+   ghc-options:        -Wall
+   build-depends:
+     , base            >=4.16    && <5
+-    , containers      >=0.6.0.1 && <0.8
++    , containers      >=0.6.0.1 && <0.9
+     , data-default
+     , directory       >=1.3
+     , extra           >=1.7.3
+     , filemanip       >=0.3.6.3 && <0.4
+     , ghc
+     , ghc-boot-th
+-    , ghc-exactprint  ^>=1.5.0  || ^>=1.6.0 || ^>=1.7.0 || ^>=1.8.0 || ^>=1.12.0
++    , ghc-exactprint  ^>=1.5.0  || ^>=1.6.0 || ^>=1.7.0 || ^>=1.8.0 || ^>=1.12.0 || ^>=1.14.0
+     , process         >=1.6
+     , refact          >=0.2
+     , syb             >=0.7.1
+--- a/src/Refact/Compat.hs
++++ b/src/Refact/Compat.hs
+@@ -78,6 +78,9 @@ module Refact.Compat (
+   stringToStringBuffer,
+ 
+   -- * Misc
++#if MIN_VERSION_ghc(9,14,0)
++  OnOff(..),
++#endif
+   impliedXFlags,
+ 
+   -- * Non-GHC stuff
+@@ -107,6 +110,9 @@ module Refact.Compat (
+   -- * GHC 9.4 stuff
+   initParserOpts,
+ #endif
++#if MIN_VERSION_ghc(9,14,0)
++  supportedLanguagePragmas,
++#endif
+ ) where
+ 
+ import Control.Monad.Trans.State.Strict (StateT)
+--- a/src/Refact/Internal.hs
++++ b/src/Refact/Internal.hs
+@@ -42,6 +42,10 @@ import Data.Ord (comparing)
+ import Data.Tuple.Extra
+ import Debug.Trace
+ import qualified GHC
++#if MIN_VERSION_ghc(9,14,0)
++import qualified GHC.Data.List.NonEmpty as NonEmpty (head)
++import GHC.Utils.Logger (initLogger)
++#endif
+ #if MIN_VERSION_ghc(9,12,0)
+ import qualified GHC.Data.Strict as Strict
+ #endif
+@@ -85,6 +89,7 @@ import Refact.Compat
+     FlagSpec (..),
+     FunBind,
+     Module,
++    OnOff(..),
+     ReplaceWorker,
+ 
+     combineSrcSpansA,
+@@ -111,6 +116,10 @@ import Refact.Compat
+     transferEntryDP,
+     transferEntryDP',
+     commentSrcSpan,
++#if MIN_VERSION_ghc(9,14,0)
++    supportedLanguagePragmas,
++#endif
++
+ #if MIN_VERSION_ghc(9,12,0)
+ #else
+     ann,
+@@ -119,7 +128,6 @@ import Refact.Compat
+ #if MIN_VERSION_ghc(9,4,0)
+     mkGeneratedHsDocString,
+     initParserOpts,
+-#else
+ #endif
+     AnnConstraint
+   )
+@@ -610,7 +618,9 @@ stripLocalBind = \case
+     | let origMG = GHC.fun_matches origBind,
+       GHC.L locMG [GHC.L locMatch origMatch] <- GHC.mg_alts origMG,
+       let origGRHSs = GHC.m_grhss origMatch,
+-#if MIN_VERSION_ghc(9,12,0)
++#if MIN_VERSION_ghc(9,14,0)
++      GHC.L loc2 _ <- (NonEmpty.head . GHC.grhssGRHSs $ origGRHSs) ->
++#elif MIN_VERSION_ghc(9,12,0)
+       [GHC.L loc2 _] <- GHC.grhssGRHSs origGRHSs ->
+ #else
+       [GHC.L _ (GHC.GRHS _ _ (GHC.L loc2 _))] <- GHC.grhssGRHSs origGRHSs ->
+@@ -824,7 +834,9 @@ addExtensionsToFlags ::
+   IO (Either String GHC.DynFlags)
+ addExtensionsToFlags es ds fp flags = catchErrors $ do
+   (stringToStringBuffer -> buf) <- readFileUTF8' fp
+-#if MIN_VERSION_ghc(9,4,0)
++#if MIN_VERSION_ghc(9,14,0)
++  let (_, opts) = getOptions (initParserOpts flags) (supportedLanguagePragmas flags) buf fp
++#elif MIN_VERSION_ghc(9,4,0)
+   let (_, opts) = getOptions (initParserOpts flags) buf fp
+ #else
+   let opts = getOptions flags buf fp
+@@ -833,7 +845,12 @@ addExtensionsToFlags es ds fp flags = catchErrors $ do
+         flip (foldl' xopt_unset) ds
+           . flip (foldl' xopt_set) es
+           $ flags
++#if MIN_VERSION_ghc(9,14,0)
++  logger <- initLogger
++  (withPragmas, _, _) <- parseDynamicFilePragma logger withExts opts
++#elif
+   (withPragmas, _, _) <- parseDynamicFilePragma withExts opts
++#endif
+   pure . Right $ withPragmas `gopt_set` GHC.Opt_KeepRawTokenStream
+   where
+     catchErrors =
+@@ -888,8 +905,13 @@ parseExtensions = addImplied . foldl' f mempty
+     addImplied :: ([Extension], [Extension], [String]) -> ([Extension], [Extension], [String])
+     addImplied (ys, ns, is) = (ys ++ impliedOn, ns ++ impliedOff, is)
+       where
++#if MIN_VERSION_ghc(9,14,0)
++        impliedOn = [b | ext <- ys, (a, On b) <- impliedXFlags, a == ext]
++        impliedOff = [b | ext <- ys, (a, Off b) <- impliedXFlags, a == ext]
++#else
+         impliedOn = [b | ext <- ys, (a, True, b) <- impliedXFlags, a == ext]
+         impliedOff = [b | ext <- ys, (a, False, b) <- impliedXFlags, a == ext]
++#endif
+ 
+ readExtension :: String -> Maybe Extension
+ readExtension s = flagSpecFlag <$> find ((== s) . flagSpecName) xFlags
