@@ -1,0 +1,410 @@
+From: https://gitlab.haskell.org/ghc/ghc (compiler/GHC/Driver/MakeSem.hs in 9.14.2)
+Support semaphore-compat 2.0
+
+--- a/compiler/GHC/Driver/MakeAction.hs
++++ b/compiler/GHC/Driver/MakeAction.hs
+@@ -27,6 +27,9 @@
+ import GHC.Driver.Errors.Types
+ import GHC.Driver.Messager
+ import GHC.Driver.MakeSem
++#if MIN_VERSION_semaphore_compat(2,0,0)
++import System.Semaphore ( SemaphoreIdentifier )
++#endif
+ 
+ import GHC.Utils.Logger
+ import GHC.Utils.TmpFs
+@@ -49,7 +52,11 @@
+ mkWorkerLimit dflags =
+   case parMakeCount dflags of
+     Nothing -> pure $ num_procs 1
++#if MIN_VERSION_semaphore_compat(2,0,0)
++    Just (ParMakeSemaphore h) -> pure (JSemLimit h)
++#else
+     Just (ParMakeSemaphore h) -> pure (JSemLimit (SemaphoreName h))
++#endif
+     Just ParMakeNumProcessors -> num_procs <$> getNumProcessors
+     Just (ParMakeThisMany n) -> pure $ num_procs n
+   where
+@@ -65,8 +72,12 @@
+ data WorkerLimit
+   = NumProcessorsLimit Int
+   | JSemLimit
++#if MIN_VERSION_semaphore_compat(2,0,0)
++    SemaphoreIdentifier
++#else
+     SemaphoreName
+       -- ^ Semaphore name to use
++#endif
+   deriving Eq
+ 
+ -- | Environment used when compiling a module
+--- a/compiler/GHC/Driver/MakeSem.hs
++++ b/compiler/GHC/Driver/MakeSem.hs
+@@ -1,4 +1,5 @@
+ {-# LANGUAGE BlockArguments #-}
++{-# LANGUAGE CPP #-}
+ {-# LANGUAGE NamedFieldPuns #-}
+ {-# LANGUAGE RecordWildCards #-}
+ {-# LANGUAGE TupleSections #-}
+@@ -11,9 +12,11 @@
+   ( -- * JSem: parallelism semaphore backed
+     -- by a system semaphore (Posix/Windows)
+     runJSemAbstractSem
++#if !MIN_VERSION_semaphore_compat(2,0,0)
+ 
+   -- * System semaphores
+   , Semaphore, SemaphoreName(..)
++#endif
+ 
+   -- * Abstract semaphores
+   , AbstractSem(..)
+@@ -30,6 +33,17 @@
+ import GHC.Utils.Json
+ 
+ import System.Semaphore
++#if MIN_VERSION_semaphore_compat(2,0,0)
++  ( AbstractSem(..)
++  , ClientSemaphore
++  , SemaphoreIdentifier
++  , SemaphoreToken
++  , openSemaphore
++  , releaseSemaphoreToken
++  , waitOnSemaphore
++  , withAbstractSem
++  )
++#endif
+ 
+ import Control.Monad
+ import qualified Control.Monad.Catch as MC
+@@ -49,11 +63,17 @@
+ -- available from the semaphore.
+ data Jobserver
+   = Jobserver
++#if MIN_VERSION_semaphore_compat(2,0,0)
++  { jSemaphore :: !ClientSemaphore
++  , jobs :: !(TVar JobResources)
++  , activeChild :: !(TVar (Maybe (ThreadId, TMVar (Maybe MC.SomeException))))
++#else
+   { jSemaphore :: !Semaphore
+     -- ^ The semaphore which controls available resources
+   , jobs :: !(TVar JobResources)
+     -- ^ The currently pending jobs, and the resources
+     -- obtained from the semaphore
++#endif
+   }
+ 
+ data JobserverOptions
+@@ -84,6 +104,9 @@
+   , jobsWaiting :: !(OrdList (TMVar ()))
+     -- ^ Pending jobs waiting on a token, the job will be blocked on the TMVar so putting into
+     -- the TMVar will allow the job to continue.
++#if MIN_VERSION_semaphore_compat(2,0,0)
++  , heldTokens  :: [SemaphoreToken]
++#endif
+   }
+ 
+ instance Outputable JobResources where
+@@ -96,9 +119,15 @@
+           ] )
+ 
+ -- | Add one new token.
++#if MIN_VERSION_semaphore_compat(2,0,0)
++addToken :: SemaphoreToken -> JobResources -> JobResources
++addToken tok jobs@( Jobs { tokensOwned = owned, tokensFree = free, heldTokens = toks })
++  = jobs { tokensOwned = owned + 1, tokensFree = free + 1, heldTokens = tok : toks }
++#else
+ addToken :: JobResources -> JobResources
+ addToken jobs@( Jobs { tokensOwned = owned, tokensFree = free })
+   = jobs { tokensOwned = owned + 1, tokensFree = free + 1 }
++#endif
+ 
+ -- | Free one token.
+ addFreeToken :: JobResources -> JobResources
+@@ -115,11 +144,21 @@
+   $ jobs { tokensFree = free - 1 }
+ 
+ -- | Return one owned token.
++#if MIN_VERSION_semaphore_compat(2,0,0)
++removeOwnedToken :: JobResources -> (SemaphoreToken, JobResources)
++removeOwnedToken jobs@( Jobs { tokensOwned = owned, heldTokens = toks })
++  = assertPpr (owned > 1)
++      (text "removeOwnedToken:" <+> ppr owned)
++  $ case toks of
++      (t:rest) -> (t, jobs { tokensOwned = owned - 1, heldTokens = rest })
++      []       -> panic "removeOwnedToken: no held tokens"
++#else
+ removeOwnedToken :: JobResources -> JobResources
+ removeOwnedToken jobs@( Jobs { tokensOwned = owned })
+   = assertPpr (owned > 1)
+       (text "removeOwnedToken:" <+> ppr owned)
+   $ jobs { tokensOwned = owned - 1 }
++#endif
+ 
+ -- | Add one new job to the end of the list of pending jobs.
+ addJob :: TMVar () -> JobResources -> JobResources
+@@ -146,7 +185,11 @@
+   = Idle
+   -- | A thread is waiting for a token on the semaphore.
+   | Acquiring
++#if MIN_VERSION_semaphore_compat(2,0,0)
++    { activeThreadId :: ThreadId
++#else
+     { activeWaitId   :: WaitId
++#endif
+     , threadFinished :: TMVar (Maybe MC.SomeException) }
+ 
+ -- | Retrieve the 'TMVar' that signals if the current thread has finished,
+@@ -194,6 +237,21 @@
+ 
+ -- | Release all tokens owned from the semaphore (to clean up
+ -- the jobserver at the end).
++#if MIN_VERSION_semaphore_compat(2,0,0)
++drainActiveChild :: Jobserver -> IO ()
++drainActiveChild (Jobserver { activeChild = active_tvar }) = do
++  mb <- readTVarIO active_tvar
++  for_ mb $ \(tid, tmv) -> do
++    killThread tid
++    void $ atomically (takeTMVar tmv)
++    atomically $ writeTVar active_tvar Nothing
++
++releaseAllHeld :: Jobserver -> IO ()
++releaseAllHeld (Jobserver { jobs = jobs_tvar }) = do
++  Jobs { heldTokens = toks } <- readTVarIO jobs_tvar
++  forM_ toks $ \t ->
++    void $ MC.try @_ @MC.SomeException (releaseSemaphoreToken t)
++#else
+ cleanupJobserver :: Jobserver -> IO ()
+ cleanupJobserver (Jobserver { jSemaphore = sem
+                             , jobs       = jobs_tvar })
+@@ -203,6 +261,7 @@
+       -- Subtract off the implicit token: whoever spawned the ghc process
+       -- in the first place is responsible for that token.
+     releaseSemaphore sem toks_to_release
++#endif
+ 
+ -- | Dispatch the available tokens acquired from the semaphore
+ -- to the pending jobs in the job server.
+@@ -255,7 +314,11 @@
+   return a
+ 
+ renderJobResources :: String -> JobResources -> String
++#if MIN_VERSION_semaphore_compat(2,0,0)
++renderJobResources origin (Jobs own free pending _heldToks) = showSDocUnsafe $ renderJSON $
++#else
+ renderJobResources origin (Jobs own free pending) = showSDocUnsafe $ renderJSON $
++#endif
+   JSObject [ ("name", JSString origin)
+            , ("owned", JSInt own)
+            , ("free", JSInt free)
+@@ -266,6 +329,26 @@
+ -- | Spawn a new thread that waits on the semaphore in order to acquire
+ -- an additional token.
+ acquireThread :: Jobserver -> IO JobserverAction
++#if MIN_VERSION_semaphore_compat(2,0,0)
++acquireThread (Jobserver { jSemaphore = sem, jobs = jobs_tvar, activeChild = active_tvar }) = do
++    threadFinished_tmvar <- newEmptyTMVarIO
++    tid <- MC.mask_ $ do
++      tid <- forkIO $ do
++        wait_res <- MC.try @_ @MC.SomeException $ waitOnSemaphore sem
++        tracedAtomically_ "acquire_thread" do
++          (r, jb) <- case wait_res of
++            Left (e :: MC.SomeException) -> do
++              return $ (Just e, Nothing)
++            Right tok -> do
++              modifyJobResources jobs_tvar \ jobs ->
++                return (Nothing, addToken tok jobs)
++          putTMVar threadFinished_tmvar r
++          return jb
++      atomically $ writeTVar active_tvar (Just (tid, threadFinished_tmvar))
++      return tid
++    labelThread tid "acquire_thread"
++    return $ Acquiring { activeThreadId = tid
++#else
+ acquireThread (Jobserver { jSemaphore = sem, jobs = jobs_tvar }) = do
+     threadFinished_tmvar <- newEmptyTMVarIO
+     let
+@@ -287,11 +370,41 @@
+     wait_id <- forkWaitOnSemaphoreInterruptible sem wait_result_action
+     labelThread (waitingThreadId wait_id) "acquire_thread"
+     return $ Acquiring { activeWaitId   = wait_id
++#endif
+                        , threadFinished = threadFinished_tmvar }
+ 
+ -- | Spawn a thread to release ownership of one resource from the semaphore,
+ -- provided we have spare resources and no pending jobs.
+ releaseThread :: Jobserver -> IO JobserverAction
++#if MIN_VERSION_semaphore_compat(2,0,0)
++releaseThread (Jobserver { jobs = jobs_tvar }) = do
++  threadFinished_tmvar <- newEmptyTMVarIO
++  MC.mask_ do
++    mb_tok
++      <- tracedAtomically "pre_release" $
++         modifyJobResources jobs_tvar \ jobs ->
++           if guardRelease jobs
++           then let (tok, jobs') = removeOwnedToken $ removeFreeToken jobs
++                in return (Just tok, jobs')
++           else return (Nothing, jobs)
++    case mb_tok of
++      Nothing ->
++        return Idle
++      Just tok -> do
++        tid <- forkIO $ do
++          x <- MC.try @_ @MC.SomeException $ releaseSemaphoreToken tok
++          tracedAtomically_ "post-release" $ do
++            (r, jobs) <- case x of
++              Left (e :: MC.SomeException) -> do
++                modifyJobResources jobs_tvar \ jobs ->
++                  return (Just e, addToken tok jobs)
++              Right _ -> do
++                return (Nothing, Nothing)
++            putTMVar threadFinished_tmvar r
++            return jobs
++        labelThread tid "release_thread"
++        return Idle
++#else
+ releaseThread (Jobserver { jSemaphore = sem, jobs = jobs_tvar }) = do
+   threadFinished_tmvar <- newEmptyTMVarIO
+   MC.mask_ do
+@@ -320,6 +433,7 @@
+           return jobs
+       labelThread tid "release_thread"
+       return Idle
++#endif
+ 
+ -- | When there are pending jobs but no free tokens,
+ -- spawn a thread to acquire a new token from the semaphore.
+@@ -369,10 +483,17 @@
+ --  - update the number of capabilities to reflect the number
+ --    of owned tokens from the semaphore.
+ tryNoticeIdle :: JobserverOptions
++#if MIN_VERSION_semaphore_compat(2,0,0)
++              -> Jobserver
++              -> JobserverState
++              -> STM (IO JobserverState)
++tryNoticeIdle opts (Jobserver { jobs = jobs_tvar, activeChild = active_tvar }) jobserver_state
++#else
+               -> TVar JobResources
+               -> JobserverState
+               -> STM (IO JobserverState)
+ tryNoticeIdle opts jobs_tvar jobserver_state
++#endif
+   | Just threadFinished_tmvar <- activeThread_maybe $ jobserverAction jobserver_state
+   = sync_num_caps (canChangeNumCaps jobserver_state) threadFinished_tmvar
+   | otherwise
+@@ -384,6 +505,9 @@
+     sync_num_caps can_change_numcaps_tvar threadFinished_tmvar = do
+       mb_ex <- takeTMVar threadFinished_tmvar
+       for_ mb_ex MC.throwM
++#if MIN_VERSION_semaphore_compat(2,0,0)
++      writeTVar active_tvar Nothing
++#endif
+       Jobs { tokensOwned } <- readTVar jobs_tvar
+       can_change_numcaps <- readTVar can_change_numcaps_tvar
+       guard can_change_numcaps
+@@ -407,11 +531,19 @@
+               -> STM (IO JobserverState)
+ tryStopThread jobs_tvar jsj = do
+   case jobserverAction jsj of
++#if MIN_VERSION_semaphore_compat(2,0,0)
++    Acquiring { activeThreadId = tid } -> do
++     jobs <- readTVar jobs_tvar
++     guard $ null (jobsWaiting jobs)
++     return do
++       killThread tid
++#else
+     Acquiring { activeWaitId = wait_id } -> do
+      jobs <- readTVar jobs_tvar
+      guard $ null (jobsWaiting jobs)
+      return do
+        interruptWaitOnSemaphore wait_id
++#endif
+        return $ jsj { jobserverAction = Idle }
+     _ -> retry
+ 
+@@ -433,21 +565,47 @@
+       action <- atomically $ asum $ (\x -> x s) <$>
+         [ tryRelease    sjs
+         , tryAcquire    opts sjs
++#if MIN_VERSION_semaphore_compat(2,0,0)
++        , tryNoticeIdle opts sjs
++#else
+         , tryNoticeIdle opts jobs_tvar
++#endif
+         , tryStopThread jobs_tvar
+         ]
+       s <- action
+       loop s
+ 
+ -- | Create a new jobserver using the given semaphore handle.
++#if MIN_VERSION_semaphore_compat(2,0,0)
++makeJobserver :: SemaphoreIdentifier -> IO (AbstractSem, IO ())
++makeJobserver sem_ident = do
++  semaphore <- openSemaphore sem_ident >>= either MC.throwM pure
++#else
+ makeJobserver :: SemaphoreName -> IO (AbstractSem, IO ())
+ makeJobserver sem_name = do
+   semaphore <- openSemaphore sem_name
++#endif
+   let
+     init_jobs =
+       Jobs { tokensOwned = 1
+            , tokensFree  = 1
+            , jobsWaiting = NilOL
++#if MIN_VERSION_semaphore_compat(2,0,0)
++           , heldTokens  = []
++           }
++  jobs_tvar <- newTVarIO init_jobs
++  active_tvar <- newTVarIO Nothing
++  let
++    opts = defaultJobserverOptions
++    sjs = Jobserver { jSemaphore  = semaphore
++                    , jobs        = jobs_tvar
++                    , activeChild = active_tvar }
++  loop_finished_mvar <- newEmptyMVar
++  loop_tid <- forkIOWithUnmask \ unmask -> do
++    r <- try $ unmask $ jobserverLoop opts sjs
++    drainActiveChild sjs
++    releaseAllHeld sjs
++#else
+            }
+   jobs_tvar <- newTVarIO init_jobs
+   let
+@@ -457,6 +615,7 @@
+   loop_finished_mvar <- newEmptyMVar
+   loop_tid <- forkIOWithUnmask \ unmask -> do
+     r <- try $ unmask $ jobserverLoop opts sjs
++#endif
+     putMVar loop_finished_mvar $
+       case r of
+         Left e
+@@ -471,7 +630,9 @@
+     releaseSem = releaseJob jobs_tvar
+     cleanupSem = do
+       -- this is interruptible
++#if !MIN_VERSION_semaphore_compat(2,0,0)
+       cleanupJobserver sjs
++#endif
+       killThread loop_tid
+       mb_ex <- takeMVar loop_finished_mvar
+       for_ mb_ex MC.throwM
+@@ -480,12 +641,20 @@
+ 
+ -- | Implement an abstract semaphore using a semaphore 'Jobserver'
+ -- which queries the system semaphore of the given name for resources.
++#if MIN_VERSION_semaphore_compat(2,0,0)
++runJSemAbstractSem :: SemaphoreIdentifier
++                   -> (AbstractSem -> IO a)
++                   -> IO a
++runJSemAbstractSem sem_ident action = MC.mask \ unmask -> do
++  (abs, cleanup) <- makeJobserver sem_ident
++#else
+ runJSemAbstractSem :: SemaphoreName         -- ^ the system semaphore to use
+                    -> (AbstractSem -> IO a) -- ^ the operation to run
+                                             -- which requires a semaphore
+                    -> IO a
+ runJSemAbstractSem sem action = MC.mask \ unmask -> do
+   (abs, cleanup) <- makeJobserver sem
++#endif
+   r <- try $ unmask $ action abs
+   case r of
+     Left (e1 :: MC.SomeException) -> do

@@ -31,6 +31,7 @@
 <dev-haskell/text-builder-dev-0.4
 <dev-haskell/text-builder-linear-0.2
 <dev-haskell/base64-1.1
+<dev-haskell/ghc-lib-9.15
 <dev-haskell/ghc-lib-parser-9.15
 <dev-haskell/ghc-lib-parser-ex-9.15
 <dev-haskell/ghc-syntax-highlighter-0.0.16
