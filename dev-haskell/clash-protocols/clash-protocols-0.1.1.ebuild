@@ -18,6 +18,7 @@ IUSE="large-tuples"
 CABAL_CHDEPS=(
 	'Cabal >=3.12 && <3.17' 'Cabal >=3.10'
 	'hedgehog >=1.0.3 && <1.6' 'hedgehog >=1.0.3'
+	'template-haskell >=2.20 && <2.24' 'template-haskell >=2.20'
 )
 GHC_BOOTSTRAP_PACKAGES=( cabal-doctest )
 
