@@ -14,8 +14,11 @@ HOMEPAGE="https://github.com/UU-ComputerScience/uuagc"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'Cabal >= 2.0 && <3.15' 'Cabal >= 2.0'
+)
 
-RDEPEND=">=dev-haskell/cabal-2.0:=[profile?] <dev-haskell/cabal-3.15:=[profile?]
+RDEPEND=">=dev-haskell/cabal-2.0:=[profile?]
 	>=dev-haskell/uulib-0.9.14:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
 "
