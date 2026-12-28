@@ -17,7 +17,9 @@ KEYWORDS="~amd64"
 IUSE="large-tuples"
 CABAL_CHDEPS=(
 	'Cabal >=3.12 && <3.17' 'Cabal >=3.10'
-	)
+	'ghc >=9.6 && <9.13' 'ghc >=9.6'
+	'template-haskell >=2.20 && <2.24' 'template-haskell >=2.20'
+)
 
 RDEPEND=">=dev-haskell/cabal-3.10:=[profile?]
 	>=dev-haskell/circuit-notation-0.2:=[profile?] <dev-haskell/circuit-notation-0.3:=[profile?]
@@ -25,7 +27,7 @@ RDEPEND=">=dev-haskell/cabal-3.10:=[profile?]
 	>=dev-haskell/extra-1.6.17:=[profile?] <dev-haskell/extra-1.9:=[profile?]
 	>=dev-haskell/hashable-1.4.1:=[profile?] <dev-haskell/hashable-1.6:=[profile?]
 	>=dev-haskell/tagged-0.8:=[profile?] <dev-haskell/tagged-0.9:=[profile?]
-	>=dev-lang/ghc-9.6:=[profile?] <dev-lang/ghc-9.13:=[profile?]
+	>=dev-lang/ghc-9.6:=[profile?]
 	>=dev-lang/ghc-9.6.2:=
 "
 DEPEND="${RDEPEND}
