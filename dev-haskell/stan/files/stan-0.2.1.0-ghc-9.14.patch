@@ -1,0 +1,264 @@
+From: https://github.com/kowainik/stan/pull/604
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Date: Mon, 28 Dec 2026 16:55:28 +0100
+Subject: [PATCH] Compatibility with GHC 9.14.2
+
+--- a/src/Stan/Analysis/Analyser.hs
++++ b/src/Stan/Analysis/Analyser.hs
+@@ -7,6 +7,8 @@ Analysing functions by 'InspectionAnalysis' for the corresponding
+ 'Inspection'.
+ -}
+ 
++{-# LANGUAGE CPP #-}
++
+ module Stan.Analysis.Analyser
+     ( analyseAst
+     ) where
+@@ -20,19 +22,34 @@ import Stan.Analysis.Visitor (Visitor (..), VisitorState (..), addFixity, addObs
+ import Stan.Core.Id (Id)
+ import Stan.Core.List (nonRepeatingPairs)
+ import Stan.FileInfo (isExtensionDisabled)
++#if __GLASGOW_HASKELL__ >= 914
++import Stan.Ghc.Compat (RealSrcSpan, isSymOcc, nameOccName, occNameString,
++                        srcSpanStartCol, srcSpanStartLine)
++#else
+ import Stan.Ghc.Compat (RealSrcSpan, isSymOcc, nameOccName, occNameString)
++#endif
+ import Stan.Hie (eqAst)
+ import Stan.Hie.Compat (HieAST (..), HieFile (..), Identifier, NodeInfo (..), TypeIndex, nodeInfo)
+ import Stan.Hie.MatchAst (hieMatchPatternAst)
+ import Stan.Inspection (Inspection (..), InspectionAnalysis (..))
+ import Stan.NameMeta (NameMeta, ghcPrimNameFrom)
+ import Stan.Observation (Observations, mkObservation)
++#if __GLASGOW_HASKELL__ >= 914
++import Stan.Pattern.Ast (Literal (..), PatternAst (..), anyNamesToPatternAst, case', constructor,
++                         constructorNameIdentifier, dataDecl, fixity, fun, guardBranch, lambdaCase,
++                         lazyField, lazyRecordField, literalPat, opApp, patternMatchArrow, 
++                         patternMatchBranch, patternMatch_, rhs, tuple, typeSig)
++#else
+ import Stan.Pattern.Ast (Literal (..), PatternAst (..), anyNamesToPatternAst, case', constructor,
+                          constructorNameIdentifier, dataDecl, fixity, fun, guardBranch, lambdaCase,
+-                         lazyField, literalPat, opApp, patternMatchArrow, patternMatchBranch,
+-                         patternMatch_, rhs, tuple, typeSig)
++                         lazyField, literalPat, opApp, patternMatchArrow, 
++                         patternMatchBranch, patternMatch_, rhs, tuple, typeSig)
++#endif
+ import Stan.Pattern.Edsl (PatternBool (..))
+ 
++#if __GLASGOW_HASKELL__ >= 914
++import qualified Data.ByteString.Char8 as BS8 (drop, lines, take)
++#endif
+ import qualified Data.Map.Strict as Map
+ import qualified Data.Set as Set
+ import qualified Slist as S
+@@ -136,7 +153,11 @@ analyseCompare insId hie curNode =
+     geq = opName ">="
+ 
+     opName :: Text -> NameMeta
++#if __GLASGOW_HASKELL__ >= 914
++    opName = (`ghcPrimNameFrom` "GHC.Internal.Classes")
++#else
+     opName = (`ghcPrimNameFrom` "GHC.Classes")
++#endif
+ 
+     -- return True if any two pairs perform comparison of similar things
+     hasManyCompares :: [(HieAST TypeIndex, HieAST TypeIndex)] -> Bool
+@@ -209,8 +230,24 @@ analyseLazyFields insId hie curNode =
+ 
+     -- matches record fields non-recursively
+     matchField :: HieAST TypeIndex -> Slist RealSrcSpan
+-    matchField = createMatch lazyField hie
+-
++    matchField field
++      | hasBang field = mempty
++      | otherwise = createMatch lazyField hie field
++
++    hasBang :: HieAST TypeIndex -> Bool
++#if __GLASGOW_HASKELL__ >= 914
++    -- GHC 9.14 doesn't store strictness annotations in .hie files
++    -- anymore, so check for '!'
++    hasBang field = isJust $ do
++        ty <- if hieMatchPatternAst hie field lazyRecordField
++            then viaNonEmpty last (nodeChildren field)
++            else Just field
++        let tySpan = nodeSpan ty
++        line <- BS8.lines (hie_hs_src hie) !!? (srcSpanStartLine tySpan - 1)
++        guard $ BS8.take 1 (BS8.drop (srcSpanStartCol tySpan - 2) line) == "!"
++#else
++    hasBang _ = False
++#endif
+ {- | Check for occurrences of pattern matching on @_@ for sum types (except
+ literals).
+ -}
+--- a/src/Stan/Ghc/Compat.hs
++++ b/src/Stan/Ghc/Compat.hs
+@@ -18,4 +18,6 @@ import Stan.Ghc.Compat906 as Compat
+ import Stan.Ghc.Compat906 as Compat
+ #elif __GLASGOW_HASKELL__ == 912
+ import Stan.Ghc.Compat906 as Compat
++#elif __GLASGOW_HASKELL__ == 914
++import Stan.Ghc.Compat906 as Compat
+ #endif
+--- a/src/Stan/Ghc/Compat906.hs
++++ b/src/Stan/Ghc/Compat906.hs
+@@ -4,7 +4,7 @@
+ {-# OPTIONS_GHC -Wno-orphans #-}
+ 
+ module Stan.Ghc.Compat906
+-#if __GLASGOW_HASKELL__ == 906 || __GLASGOW_HASKELL__ == 908 || __GLASGOW_HASKELL__ == 910 || __GLASGOW_HASKELL__ == 912
++#if __GLASGOW_HASKELL__ == 906 || __GLASGOW_HASKELL__ == 908 || __GLASGOW_HASKELL__ == 910 || __GLASGOW_HASKELL__ == 912 || __GLASGOW_HASKELL__ == 914
+     ( -- * Modules
+       Module
+     , ModuleName
+--- a/src/Stan/Hie/Compat.hs
++++ b/src/Stan/Hie/Compat.hs
+@@ -18,4 +18,6 @@ import Stan.Hie.Compat904 as Compat
+ import Stan.Hie.Compat904 as Compat
+ #elif __GLASGOW_HASKELL__ == 912
+ import Stan.Hie.Compat904 as Compat
++#elif __GLASGOW_HASKELL__ == 914
++import Stan.Hie.Compat904 as Compat
+ #endif
+--- a/src/Stan/Hie/Compat904.hs
++++ b/src/Stan/Hie/Compat904.hs
+@@ -1,7 +1,7 @@
+ {-# LANGUAGE CPP #-}
+ 
+ module Stan.Hie.Compat904
+-#if __GLASGOW_HASKELL__ == 904 || __GLASGOW_HASKELL__ == 906 || __GLASGOW_HASKELL__ == 908 || __GLASGOW_HASKELL__== 910 || __GLASGOW_HASKELL__== 912
++#if __GLASGOW_HASKELL__ == 904 || __GLASGOW_HASKELL__ == 906 || __GLASGOW_HASKELL__ == 908 || __GLASGOW_HASKELL__== 910 || __GLASGOW_HASKELL__== 912 || __GLASGOW_HASKELL__== 914
+     ( -- * Main HIE types
+       ContextInfo (..)
+     , HieArgs (..)
+--- a/src/Stan/Hie/Debug.hs
++++ b/src/Stan/Hie/Debug.hs
+@@ -18,4 +18,6 @@ import Stan.Hie.Debug908 as Compat
+ import Stan.Hie.Debug908 as Compat
+ #elif __GLASGOW_HASKELL__ == 912
+ import Stan.Hie.Debug908 as Compat
++#elif __GLASGOW_HASKELL__ == 914
++import Stan.Hie.Debug908 as Compat
+ #endif
+--- a/src/Stan/Hie/Debug908.hs
++++ b/src/Stan/Hie/Debug908.hs
+@@ -21,7 +21,7 @@ package to dependencies and use the @pPrint@ function from the
+ -}
+ 
+ module Stan.Hie.Debug908
+-#if __GLASGOW_HASKELL__ == 908 || __GLASGOW_HASKELL__ == 910 || __GLASGOW_HASKELL__ == 912
++#if __GLASGOW_HASKELL__ == 908 || __GLASGOW_HASKELL__ == 910 || __GLASGOW_HASKELL__ == 912 || __GLASGOW_HASKELL__ == 914
+     ( debugHieFile
+     ) where
+ 
+--- a/src/Stan/NameMeta.hs
++++ b/src/Stan/NameMeta.hs
+@@ -208,9 +208,17 @@ ghcPrimNameFrom :: Text -> ModuleName -> NameMeta
+ ghcPrimNameFrom funName moduleName = NameMeta
+     { nameMetaName       = funName
+     , nameMetaModuleName = moduleName
++#if __GLASGOW_HASKELL__ >= 914
++    , nameMetaPackage    = "ghc-internal"
++#else
+     , nameMetaPackage    = "ghc-prim"
++#endif
+     }
+ 
+ -- | 'NameMeta' for primitive types.
+ primTypeMeta :: Text -> NameMeta
++#if __GLASGOW_HASKELL__ >= 914
++primTypeMeta = (`ghcPrimNameFrom` "GHC.Internal.Types")
++#else
+ primTypeMeta = (`ghcPrimNameFrom` "GHC.Types")
++#endif
+--- a/src/Stan/Pattern/Ast.hs
++++ b/src/Stan/Pattern/Ast.hs
+@@ -42,6 +42,7 @@ module Stan.Pattern.Ast
+     , wildPat
+ 
+       -- * More low-level interface
++    , lazyRecordField
+     , literalAnns
+     ) where
+ 
+@@ -273,7 +274,11 @@ someField :: Int
+ -}
+ lazyRecordField :: PatternAst
+ lazyRecordField = PatternAstNodeExact
++#if __GLASGOW_HASKELL__ >= 914
++    (one (mkNodeAnnotation "HsConDeclRecField" "HsConDeclRecField"))
++#else
+     (one (mkNodeAnnotation "ConDeclField" "ConDeclField"))
++#endif
+     [ PatternAstNode
+         (fromList
+             [ absBinds
+--- a/src/Stan/Pattern/Type.hs
++++ b/src/Stan/Pattern/Type.hs
+@@ -140,7 +140,7 @@ integerPattern = NameMeta
+ naturalPattern :: PatternType
+ naturalPattern = "Natural" `baseNameFrom` "GHC.Natural" |:: []
+ 
+-#elif __GLASGOW_HASKELL__ >= 900
++#elif __GLASGOW_HASKELL__ < 914
+ 
+ -- | 'PatternType' for 'Integer'.
+ integerPattern :: PatternType
+@@ -158,6 +158,24 @@ naturalPattern = NameMeta
+     , nameMetaPackage    = "ghc-bignum"
+     } |:: []
+ 
++#else
++
++-- | 'PatternType' for 'Integer'.
++integerPattern :: PatternType
++integerPattern = NameMeta
++    { nameMetaName       = "Integer"
++    , nameMetaModuleName = "GHC.Internal.Bignum.Integer"
++    , nameMetaPackage    = "ghc-internal"
++    } |:: []
++
++-- | 'PatternType' for 'Natural'.
++naturalPattern :: PatternType
++naturalPattern = NameMeta
++    { nameMetaName       = "Natural"
++    , nameMetaModuleName = "GHC.Internal.Bignum.Natural"
++    , nameMetaPackage    = "ghc-internal"
++    } |:: []
++
+ #endif
+ 
+ rationalPattern :: PatternType
+@@ -235,8 +253,10 @@ pairPattern = "Tuple2" `ghcPrimNameFrom` ghcTuple |:: [ (?), (?) ]
+     ghcTuple = "GHC.Tuple"
+ #elif __GLASGOW_HASKELL__ < 910
+     ghcTuple = "GHC.Tuple.Prim"
+-#else
++#elif __GLASGOW_HASKELL__ <914
+     ghcTuple = "GHC.Tuple"
++#else
++    ghcTuple = "GHC.Internal.Tuple"
+ #endif
+ 
+ {- | Type patterns for the 'Foldable' typeclass methods. Represented
+--- a/stan.cabal
++++ b/stan.cabal
+@@ -40,7 +40,7 @@ flag directory-ospath-streaming
+     Whether to use directory-ospath-streaming. Should be false with 9.6 > ghc.
+ 
+ common common-options
+-  build-depends:       base >= 4.13 && < 4.22 && (< 4.16.3.0 || >= 4.17)
++  build-depends:       base >= 4.13 && < 4.23 && (< 4.16.3.0 || >= 4.17)
+                        -- ^^ .hie files don't contain enough type
+                        -- information on ghc-9.2.[4-8] (base >=
+                        -- 4.16.3.0 && < 4.17)
+@@ -159,8 +159,8 @@ library
+                      , directory ^>= 1.3
+                      , extensions ^>= 0.0.0.1 || ^>= 0.1.0.0
+                      , filepath >= 1.4 && < 1.6
+-                     , ghc >= 8.8 && < 9.13
+-                     , ghc-boot-th >= 8.8 && < 9.13
++                     , ghc >= 8.8 && < 9.15
++                     , ghc-boot-th >= 8.8 && < 9.15
+                      , gitrev ^>= 1.3.1
+                      , microaeson ^>= 0.1.0.0
+                      , optparse-applicative >= 0.15 && < 0.20
