@@ -8,7 +8,7 @@ EAPI=8
 CABAL_HACKAGE_REVISION=3
 
 CABAL_FEATURES="lib profile haddock hoogle hscolour test-suite"
-inherit haskell-cabal
+inherit haskell-cabal pax-utils
 
 DESCRIPTION="Safely evaluate pure Haskell expressions"
 HOMEPAGE="https://github.com/TerenceNg03/mueval#readme"
@@ -19,11 +19,12 @@ KEYWORDS="~amd64"
 
 CABAL_CHDEPS=(
 	'Cabal >=3.8.1.0 && <3.15' 'Cabal >=3.8.1.0'
+	'containers >=0.6.7 && <0.8' 'containers >=0.6.7'
 	'mtl >=2.2.2 && <2.4' 'mtl >=2.2.2'
 	'unix >=2.7.3 && <2.9' 'unix >=2.7.3'
 	)
 
-RDEPEND=">=dev-haskell/cabal-3.8.1.0:=[profile?] <dev-haskell/cabal-3.15:=[profile?]
+RDEPEND=">=dev-haskell/cabal-3.8.1.0:=[profile?]
 	>=dev-haskell/extensible-exceptions-0.1.1.4:=[profile?] <dev-haskell/extensible-exceptions-0.2:=[profile?]
 	>=dev-haskell/hint-0.9.0.7:=[profile?] <dev-haskell/hint-0.10:=[profile?]
 	>=dev-haskell/quickcheck-2.14.3:=[profile?] <dev-haskell/quickcheck-2.16:=[profile?]
