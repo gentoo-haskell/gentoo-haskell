@@ -140,11 +140,6 @@ games-puzzle/bloxorz
 # Removal on 2026-12-21.
 dev-haskell/glfw
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-21)
-# Depends on cipher-aes128 which is lastrited
-# Removal on 2026-12-21.
-dev-haskell/drbg
-
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
 # net-libs/webkit-gtk:4 has been masked. Masking these until they (are
