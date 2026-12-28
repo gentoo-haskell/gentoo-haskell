@@ -100,11 +100,6 @@ dev-haskell/filepath-bytestring
 # Removal on 2026-12-28.
 dev-haskell/clash-ffi
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-27)
-# Deprecated in favour of call-stack
-# Removal on 2026-12-27.
-dev-haskell/with-location
-
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
 # net-libs/webkit-gtk:4 has been masked. Masking these until they (are
