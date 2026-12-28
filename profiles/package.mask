@@ -105,11 +105,6 @@ dev-haskell/clash-ffi
 # Removal on 2026-12-27.
 dev-haskell/with-location
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-24)
-# Depends on plugins-auto ; dead upstream
-# Removal on 2026-12-24.
-dev-haskell/happstack-plugins
-
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
 # net-libs/webkit-gtk:4 has been masked. Masking these until they (are
