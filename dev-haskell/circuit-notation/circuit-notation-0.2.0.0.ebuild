@@ -14,6 +14,12 @@ HOMEPAGE="https://github.com/cchalmers/circuit-notation"
 LICENSE="BSD"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'ghc >=9.6 && <9.13' 'ghc >=9.6'
+)
+PATCHES=(
+	"${FILESDIR}"/${P}-ghc-9.14.patch
+)
 
 RDEPEND=">=dev-haskell/clash-prelude-1.0:=[profile?]
 	dev-haskell/data-default:=[profile?]
@@ -23,7 +29,7 @@ RDEPEND=">=dev-haskell/clash-prelude-1.0:=[profile?]
 	dev-haskell/syb:=[profile?]
 	dev-haskell/unordered-containers:=[profile?]
 	>=dev-lang/ghc-9.0.2:=
-	>=dev-lang/ghc-9.6:=[profile?] <dev-lang/ghc-9.13:=[profile?]
+	>=dev-lang/ghc-9.6:=[profile?]
 "
 DEPEND="${RDEPEND}
 	>=dev-haskell/cabal-3.4.1.0

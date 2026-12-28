@@ -1,0 +1,145 @@
+From: https://github.com/cchalmers/circuit-notation/commit/c1a3be09a62710491e13c159cd927271b8211a93
+From: Martijn Bastiaan <martijn@qbaylogic.com>
+Date: Wed, 2 Sep 2026 11:29:07 +0200
+Subject: [PATCH] Add GHC 9.14 support
+
+---
+ .github/workflows/ci.yml |  1 +
+ CHANGELOG.md             |  1 +
+ cabal.project            |  7 +++++
+ circuit-notation.cabal   |  3 ++-
+ src/CircuitNotation.hs   | 55 ++++++++++++++++++++++++++++++----------
+ 5 files changed, 52 insertions(+), 15 deletions(-)
+
+
+diff --git a/src/CircuitNotation.hs b/src/CircuitNotation.hs
+index 51ecaa8..3296d9f 100644
+--- a/src/CircuitNotation.hs
++++ b/src/CircuitNotation.hs
+@@ -90,6 +90,9 @@
+ #if __GLASGOW_HASKELL__ < 908
+ import GHC.Types.Unique.Map.Extra
+ #endif
++#if __GLASGOW_HASKELL__ >= 914
++import Data.List.NonEmpty (NonEmpty (..))
++#endif
+ 
+ -- clash-prelude
+ import Clash.Prelude (Vec((:>), Nil))
+@@ -184,6 +187,24 @@
+ pattern ParPatP p <- ParPat _ p
+ #endif
+ 
++-- GHC 9.14 made the guarded right-hand sides of 'GRHSs' a 'NonEmpty' list.
++#if __GLASGOW_HASKELL__ >= 914
++pattern SingleGRHS :: a -> NonEmpty a
++pattern SingleGRHS a = a :| []
++#else
++pattern SingleGRHS :: a -> [a]
++pattern SingleGRHS a = [a]
++#endif
++
++-- GHC 9.14 dropped the type-argument list from 'HsConDetails'.
++#if __GLASGOW_HASKELL__ >= 914
++pattern PrefixConP :: [arg] -> HsConDetails arg rec
++pattern PrefixConP args = PrefixCon args
++#else
++pattern PrefixConP :: [arg] -> HsConDetails tyarg arg rec
++pattern PrefixConP args = PrefixCon [] args
++#endif
++
+ type PrintUnqualified = Outputable.NamePprCtx
+ 
+ mkErrMsg :: GHC.DynFlags -> SrcSpan -> PrintUnqualified -> Outputable.SDoc -> ErrMsg
+@@ -445,7 +466,12 @@
+ -- | Get a ghc name from a TH name that's known to be unique.
+ thName :: TH.Name -> GHC.RdrName
+ thName nm =
++#if __GLASGOW_HASKELL__ >= 914
++  -- the flag only affects names that are not fully qualified
++  case Convert.thRdrNameGuesses True nm of
++#else
+   case Convert.thRdrNameGuesses nm of
++#endif
+     [name] -> name
+     _      -> error "thName called on a non NameG Name"
+ 
+@@ -470,7 +496,7 @@
+   L _ [L _ (Match _matchX _matchContext matchPats matchGr)] <- Just alts
+ #endif
+   GRHSs _grX grHss _grLocalBinds <- Just matchGr
+-  [L _ (GRHS _ _ body)] <- Just grHss
++  SingleGRHS (L _ (GRHS _ _ body)) <- Just grHss
+   Just (matchPats, body)
+ 
+ -- | Create a simple let binding.
+@@ -551,7 +577,7 @@
+ #endif
+ 
+     grHss :: GRHSs GhcPs (GenLocated SrcSpanAnnA (HsExpr GhcPs))
+-    grHss = GRHSs emptyComments [grHs] $
++    grHss = GRHSs emptyComments (SingleGRHS grHs) $
+       (EmptyLocalBinds noExtField)
+ 
+     grHs :: LGRHS GhcPs (GenLocated SrcSpanAnnA (HsExpr GhcPs))
+@@ -649,7 +675,7 @@
+   VarPat _ (L _ rdrName) -> Ref (PortName loc (fromRdrName rdrName))
+   TuplePat _ lpat _ -> Tuple $ fmap bindSlave lpat
+   ParPatP lpat -> bindSlave lpat
+-  ConPat _ (L _ (GHC.Unqual occ)) (PrefixCon [] [lpat])
++  ConPat _ (L _ (GHC.Unqual occ)) (PrefixConP [lpat])
+     | OccName.occNameString occ `elem` fwdNames -> FwdPat lpat
+   -- empty list is done as the constructor
+   ConPat _ (L _ rdr) _
+@@ -851,14 +877,16 @@
+ 
+ patBind :: LPat GhcPs -> LHsExpr GhcPs -> HsBind GhcPs
+ patBind lhs expr =
+-#if __GLASGOW_HASKELL__ < 910
+-  PatBind noExt lhs rhs
+-#else
++#if __GLASGOW_HASKELL__ >= 914
++  PatBind noExtField lhs (HsUnannotated EpPatBind) rhs
++#elif __GLASGOW_HASKELL__ >= 910
+   PatBind noExtField lhs (HsNoMultAnn noExtField) rhs
++#else
++  PatBind noExt lhs rhs
+ #endif
+   where
+     rhs :: GRHSs GhcPs (GenLocated SrcSpanAnnA (HsExpr GhcPs))
+-    rhs = GRHSs emptyComments [gr] $
++    rhs = GRHSs emptyComments (SingleGRHS gr) $
+       EmptyLocalBinds noExtField
+ 
+     gr :: LGRHS GhcPs (GenLocated SrcSpanAnnA (HsExpr GhcPs))
+@@ -871,17 +899,14 @@
+ runCircuitFun loc = varE loc (runCircuitName ?nms)
+ 
+ 
+-prefixCon :: [arg] -> HsConDetails tyarg arg rec
+-prefixCon a = PrefixCon [] a
+-
+ taggedBundleP :: (p ~ GhcPs, ?nms :: ExternalNames) => LPat p -> LPat p
+-taggedBundleP a = noLoc (conPatIn (noLoc (tagBundlePat ?nms)) (prefixCon [a]))
++taggedBundleP a = noLoc (conPatIn (noLoc (tagBundlePat ?nms)) (PrefixConP [a]))
+ 
+ taggedBundleE :: (p ~ GhcPs, ?nms :: ExternalNames) => LHsExpr p -> LHsExpr p
+ taggedBundleE a = varE noSrcSpanA (tagBundlePat ?nms) `appE` a
+ 
+ tagP :: (p ~ GhcPs, ?nms :: ExternalNames) => LPat p -> LPat p
+-tagP a = noLoc (conPatIn (noLoc (tagName ?nms)) (prefixCon [a]))
++tagP a = noLoc (conPatIn (noLoc (tagName ?nms)) (PrefixConP [a]))
+ 
+ tagE :: (p ~ GhcPs, ?nms :: ExternalNames) => LHsExpr p -> LHsExpr p
+ tagE a = varE noSrcSpanA (tagName ?nms) `appE` a
+@@ -926,7 +951,9 @@
+ 
+ hsFunTy :: (p ~ GhcPs) => LHsType p -> LHsType p -> HsType p
+ hsFunTy =
+-#if __GLASGOW_HASKELL__ >= 910
++#if __GLASGOW_HASKELL__ >= 914
++    HsFunTy noExtField (HsUnannotated (EpArrow noAnn))
++#elif __GLASGOW_HASKELL__ >= 910
+     HsFunTy noExtField (HsUnrestrictedArrow noAnn)
+ #else
+     HsFunTy noExt (HsUnrestrictedArrow $ L NoTokenLoc HsNormalTok)
