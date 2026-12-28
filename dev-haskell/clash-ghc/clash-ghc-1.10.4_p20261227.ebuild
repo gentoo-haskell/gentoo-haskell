@@ -10,6 +10,14 @@ inherit haskell-cabal
 
 DESCRIPTION="Clash: a functional hardware description language - GHC frontend"
 HOMEPAGE="https://clash-lang.org/"
+GIT_REPO="https://github.com/clash-lang/clash-compiler"
+GIT_COMMIT="7a62d21f2e430888c9fc22c91d0ba676f0d4e2fc" # 1.10 branch, 2026-12-27
+GIT_P="clash-compiler-${GIT_COMMIT}"
+
+SRC_URI="${GIT_REPO}/archive/${GIT_COMMIT}.tar.gz -> ${GIT_P}.tar.gz"
+
+S="${WORKDIR}/${GIT_P}/${PN}"
+CABAL_FILE="${S}/${PN}.cabal"
 
 LICENSE="BSD-2"
 SLOT="0/${PV}"
