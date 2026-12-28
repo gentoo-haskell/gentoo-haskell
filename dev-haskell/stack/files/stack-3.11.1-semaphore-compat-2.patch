@@ -1,0 +1,186 @@
+FROM: https://github.com/commercialhaskell/stack/commit/4f2ac951fb538ee7346e457f12fcf3efe9dae48f
+
+--- a/src/Stack/Build/ExecuteEnv.hs
++++ b/src/Stack/Build/ExecuteEnv.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE CPP                   #-}
+ {-# LANGUAGE NoImplicitPrelude     #-}
+ {-# LANGUAGE DuplicateRecordFields #-}
+ {-# LANGUAGE NoFieldSelectors      #-}
+@@ -118,8 +119,13 @@
+ import           System.Environment ( lookupEnv )
+ import           System.FileLock
+                    ( SharedExclusive (..), withFileLock, withTryFileLock )
++#if MIN_VERSION_semaphore_compat(2,0,0)
++import           System.Semaphore
++                   ( ServerSemaphore, destroyServerSemaphore, freshSemaphore )
++#else
+ import           System.Semaphore
+                    ( Semaphore, destroySemaphore, freshSemaphore )
++#endif
+ 
+ -- | Type representing environments in which the @Setup.hs@ commands of Cabal
+ -- (the library) can be executed.
+@@ -152,7 +158,11 @@
+     -- ^ For nicer interleaved output: track the largest package name size
+   , pathEnvVar :: !Text
+     -- ^ Value of the PATH environment variable
++#if MIN_VERSION_semaphore_compat(2,0,0)
++  , semaphore :: !(Maybe ServerSemaphore)
++#else
+   , semaphore :: !(Maybe Semaphore)
++#endif
+     -- ^ The semaphore that is used for job control, if --semaphore is given
+   }
+ 
+@@ -350,9 +360,10 @@
+             prettyWarnL
+               [ "The"
+               , style Shell "--semaphore"
+-              , flow "flag was specified, which is supported by GHC 9.8.1 or \
+-                     \later with Cabal 3.12.0.0 (a boot package of GHC 9.10.1) \
+-                     \or later. GHC version"
++              , flow ( "flag was specified, which is supported by GHC 9.8.1 or "
++                     <> "later with Cabal 3.12.0.0 (a boot package of GHC 9.10.1) "
++                     <> "or later. GHC version"
++                     )
+               , fromString (versionString ghcVersion)
+               , flow "and Cabal version"
+               , fromString (versionString cabalPkgVer)
+@@ -361,7 +372,12 @@
+       semaphore <- if not buildOpts.semaphore
+         then pure Nothing
+         else if semaphoreSupported
++#if MIN_VERSION_semaphore_compat(2,0,0)
++          then liftIO (freshSemaphore semaphorePrefix jobs) >>=
++            either throwM (pure . Just)
++#else
+           then Just <$> liftIO (freshSemaphore semaphorePrefix jobs)
++#endif
+           else semaphoreUnsupportedWarning >> pure Nothing
+       inner ExecuteEnv
+         { buildOpts
+@@ -390,7 +406,11 @@
+         , pathEnvVar
+         , semaphore
+         } `finally` do
++#if MIN_VERSION_semaphore_compat(2,0,0)
++          liftIO (whenJust semaphore destroyServerSemaphore)
++#else
+           liftIO (whenJust semaphore destroySemaphore)
++#endif
+           dumpLogs logFiles totalWanted
+  where
+   toDumpPackagesByGhcPkgId = Map.fromList . map (\dp -> (dp.ghcPkgId, dp))
+@@ -765,8 +785,9 @@
+                 prettyWarnL
+                   [ flow "Package"
+                   , fromPackageName package.name
+-                  , flow "uses a custom Cabal build, but does not use a \
+-                         \custom-setup stanza"
++                  , flow ( "uses a custom Cabal build, but does not use a "
++                         <> "custom-setup stanza"
++                         )
+                   ]
+               _ -> pure ()
+ 
+@@ -788,9 +809,10 @@
+                         , style Shell "setup-depends"
+                         , flow "field, but it does not mention a"
+                         , style Current "Cabal"
+-                        , flow "dependency. Stack customizes setup using \
+-                               \Cabal, so it has added the GHC boot package as \
+-                               \a dependency."
++                        , flow ( "dependency. Stack customizes setup using "
++                               <> "Cabal, so it has added the GHC boot package as "
++                               <> "a dependency."
++                               )
+                         ]
+                       pure cabalPackageArg
+                 matchedDeps <-
+@@ -802,8 +824,9 @@
+                       x:xs -> do
+                         unless (null xs) $
+                           prettyWarnL
+-                            [ flow "Found multiple installed packages for \
+-                                   \custom-setup dep:"
++                            [ flow ( "Found multiple installed packages for "
++                                   <> "custom-setup dep:"
++                                   )
+                             , style Current (fromPackageName name) <> "."
+                             ]
+                         pure ("-package-id=" ++ ghcPkgIdString (snd x), Just (fst x))
+--- a/src/Stack/Build/ExecutePackage.hs
++++ b/src/Stack/Build/ExecutePackage.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE CPP                   #-}
+ {-# LANGUAGE NoImplicitPrelude     #-}
+ {-# LANGUAGE DuplicateRecordFields #-}
+ {-# LANGUAGE OverloadedRecordDot   #-}
+@@ -153,7 +154,14 @@
+ import           System.PosixCompat.Files
+                    ( createLink, getFileStatus, modificationTime )
+ import           System.Random ( randomIO )
++#if MIN_VERSION_semaphore_compat(2,0,0)
++import           System.Semaphore
++                   ( ServerSemaphore, clientSemaphoreName, semaphoreIdentifier
++                   , serverClientSemaphore
++                   )
++#else
+ import           System.Semaphore ( Semaphore (..), SemaphoreName (..) )
++#endif
+ 
+ -- | Generate the t'ConfigCache' value.
+ getConfigCache ::
+@@ -550,8 +558,9 @@
+                          )
+           forM_ mlocalWarnings $ \(cabalFP, warnings) ->
+             unless (null warnings) $ prettyWarn $
+-                 flow "The following modules should be added to \
+-                      \exposed-modules or other-modules in" <+>
++                 flow ( "The following modules should be added to "
++                      <> "exposed-modules or other-modules in"
++                      ) <+>
+                       pretty cabalFP
+               <> ":"
+               <> line
+@@ -560,9 +569,10 @@
+                           $ map showModuleWarning warnings
+                           )
+               <> blankLine
+-              <> flow "Missing modules in the Cabal file are likely to cause \
+-                      \undefined reference errors from the linker, along with \
+-                      \other problems."
++              <> flow ( "Missing modules in the Cabal file are likely to cause "
++                      <> "undefined reference errors from the linker, along with "
++                      <> "other problems."
++                      )
+ 
+     actualCompiler <- view actualCompilerVersionL
+     () <- announce
+@@ -1323,14 +1333,24 @@
+      (HasEnvConfig env, HasRunner env)
+   => WhichCompiler
+   -> BuildOpts
++#if MIN_VERSION_semaphore_compat(2,0,0)
++  -> Maybe ServerSemaphore
++#else
+   -> Maybe Semaphore
++#endif
+   -> RIO env [String]
+ extraBuildOptions wc bopts semaphore = do
+   colorOpt <- appropriateGhcColorFlag
+   let optsFlag = compilerOptionsCabalFlag wc
+       semaphoreFlag = maybe
+         []
++#if MIN_VERSION_semaphore_compat(2,0,0)
++        ( ("--semaphore":) . L.singleton . semaphoreIdentifier
++        . clientSemaphoreName . serverClientSemaphore
++        )
++#else
+         (("--semaphore":) . L.singleton . getSemaphoreName . semaphoreName)
++#endif
+         semaphore
+       baseOpts = maybe "" (" " ++) colorOpt
+   if bopts.testOpts.coverage
+
