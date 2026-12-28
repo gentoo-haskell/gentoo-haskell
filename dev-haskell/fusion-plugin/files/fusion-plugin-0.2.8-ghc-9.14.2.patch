@@ -1,0 +1,53 @@
+From: https://github.com/composewell/fusion-plugin/pull/75
+From: GuillaumedeVolpiano <xavier@wheredoibegin.fr>
+Subject: [PATCH] Support GHC 9.14.2
+
+--- a/src/Fusion/Plugin.hs
++++ b/src/Fusion/Plugin.hs
+@@ -63,7 +63,11 @@
+ -- Imports for specific compiler versions
+ #if MIN_VERSION_ghc(9,6,0)
+ import GHC.Core.Lint.Interactive (interactiveInScope)
++#if MIN_VERSION_ghc(9,14,2)
++import GHC.Core.Opt.Simplify.Env (SimplMode(..), SimplPhase(..), isActive)
++#else
+ import GHC.Core.Opt.Simplify.Env (SimplMode(..))
++#endif
+ import GHC.Core.Opt.Simplify (SimplifyOpts(..))
+ import GHC.Driver.Config.Core.Opt.Simplify (initSimplMode, initSimplifyOpts)
+ #endif
+@@ -320,8 +324,13 @@
+         NonRec (setAlwaysInlineOnBndr dflags b) expr
+     go x = x
+ 
+-#if MIN_VERSION_ghc(9,0,0)
++#if MIN_VERSION_ghc(9,14,2)
++#define IS_ACTIVE isActive (SimplPhase (Phase 0))
++#elif MIN_VERSION_ghc(9,0,0)
+ #define IS_ACTIVE isActive (Phase 0)
++#endif
++
++#if MIN_VERSION_ghc(9,0,0)
+ #define UNIQ_FM UniqFM Name [Fuse]
+ #define GET_NAME getName
+ #define FMAP_SND fmap snd $
+@@ -1059,7 +1068,18 @@
+   where
+     go False [] = error "Simplifier phase 0/\"main\" not found"
+     go True [] = []
+-#if MIN_VERSION_ghc(9,6,0)
++#if MIN_VERSION_ghc(9,14,2)
++    go _ (todo@(CoreDoSimplify
++        (SimplifyOpts
++            { so_mode =
++                (SimplMode
++                    { sm_phase = SimplPhase (Phase 0)
++                    , sm_names = ["main"]
++                    }
++                )
++            }
++        )):todos)
++#elif MIN_VERSION_ghc(9,6,0)
+     go _ (todo@(CoreDoSimplify
+         (SimplifyOpts
+             { so_mode =
