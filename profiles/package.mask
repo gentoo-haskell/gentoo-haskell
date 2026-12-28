@@ -70,11 +70,6 @@ dev-haskell/witherable-class
 # needs ghc-9.12
 >=dev-haskell/ghc-syntax-highlighter-0.0.13.0
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
-# Dead upstream
-# Removal on 2026-12-28.
-dev-haskell/sibe
-
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
 # net-libs/webkit-gtk:4 has been masked. Masking these until they (are
