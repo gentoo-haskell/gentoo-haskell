@@ -110,11 +110,6 @@ dev-haskell/with-location
 # Removal on 2026-12-24.
 dev-haskell/happstack-plugins
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-24)
-# Dead upstream, depends on plugins which is also dead
-# Removal on 2026-12-24.
-dev-haskell/plugins-auto
-
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
 # net-libs/webkit-gtk:4 has been masked. Masking these until they (are
