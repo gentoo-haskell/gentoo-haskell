@@ -75,11 +75,6 @@ dev-haskell/witherable-class
 # Removal on 2026-12-28.
 dev-haskell/sibe
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-28)
-# Dead upstream, superseded by effectful, polysemy, etc
-# Removal on 2026-12-28.
-dev-haskell/extensible-effects
-
 # hololeap <hololeap@protonmail.com> (2025-06-14)
 #
 # net-libs/webkit-gtk:4 has been masked. Masking these until they (are
