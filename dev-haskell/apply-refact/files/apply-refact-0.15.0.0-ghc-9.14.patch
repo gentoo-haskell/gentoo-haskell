@@ -57,15 +57,17 @@ Subject: [PATCH] Support ghc 9.14
  #if MIN_VERSION_ghc(9,12,0)
  import qualified GHC.Data.Strict as Strict
  #endif
-@@ -85,6 +89,7 @@ import Refact.Compat
+@@ -85,6 +89,9 @@ import Refact.Compat
      FlagSpec (..),
      FunBind,
      Module,
++#if MIN_VERSION_ghc(9,14,0)
 +    OnOff(..),
++#endif
      ReplaceWorker,
  
      combineSrcSpansA,
-@@ -111,6 +116,10 @@ import Refact.Compat
+@@ -111,6 +118,10 @@ import Refact.Compat
      transferEntryDP,
      transferEntryDP',
      commentSrcSpan,
@@ -76,7 +78,7 @@ Subject: [PATCH] Support ghc 9.14
  #if MIN_VERSION_ghc(9,12,0)
  #else
      ann,
-@@ -119,7 +128,6 @@ import Refact.Compat
+@@ -119,7 +130,6 @@ import Refact.Compat
  #if MIN_VERSION_ghc(9,4,0)
      mkGeneratedHsDocString,
      initParserOpts,
@@ -84,7 +86,7 @@ Subject: [PATCH] Support ghc 9.14
  #endif
      AnnConstraint
    )
-@@ -610,7 +618,9 @@ stripLocalBind = \case
+@@ -610,7 +620,9 @@ stripLocalBind = \case
      | let origMG = GHC.fun_matches origBind,
        GHC.L locMG [GHC.L locMatch origMatch] <- GHC.mg_alts origMG,
        let origGRHSs = GHC.m_grhss origMatch,
@@ -95,7 +97,7 @@ Subject: [PATCH] Support ghc 9.14
        [GHC.L loc2 _] <- GHC.grhssGRHSs origGRHSs ->
  #else
        [GHC.L _ (GHC.GRHS _ _ (GHC.L loc2 _))] <- GHC.grhssGRHSs origGRHSs ->
-@@ -824,7 +834,9 @@ addExtensionsToFlags ::
+@@ -824,7 +836,9 @@ addExtensionsToFlags ::
    IO (Either String GHC.DynFlags)
  addExtensionsToFlags es ds fp flags = catchErrors $ do
    (stringToStringBuffer -> buf) <- readFileUTF8' fp
@@ -106,7 +108,7 @@ Subject: [PATCH] Support ghc 9.14
    let (_, opts) = getOptions (initParserOpts flags) buf fp
  #else
    let opts = getOptions flags buf fp
-@@ -833,7 +845,12 @@ addExtensionsToFlags es ds fp flags = catchErrors $ do
+@@ -833,7 +847,12 @@ addExtensionsToFlags es ds fp flags = catchErrors $ do
          flip (foldl' xopt_unset) ds
            . flip (foldl' xopt_set) es
            $ flags
@@ -119,7 +121,7 @@ Subject: [PATCH] Support ghc 9.14
    pure . Right $ withPragmas `gopt_set` GHC.Opt_KeepRawTokenStream
    where
      catchErrors =
-@@ -888,8 +905,13 @@ parseExtensions = addImplied . foldl' f mempty
+@@ -888,8 +907,13 @@ parseExtensions = addImplied . foldl' f mempty
      addImplied :: ([Extension], [Extension], [String]) -> ([Extension], [Extension], [String])
      addImplied (ys, ns, is) = (ys ++ impliedOn, ns ++ impliedOff, is)
        where
