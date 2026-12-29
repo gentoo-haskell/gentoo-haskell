@@ -113,7 +113,7 @@ Subject: [PATCH] Support ghc 9.14
 +#if MIN_VERSION_ghc(9,14,0)
 +  logger <- initLogger
 +  (withPragmas, _, _) <- parseDynamicFilePragma logger withExts opts
-+#elif
++#else
    (withPragmas, _, _) <- parseDynamicFilePragma withExts opts
 +#endif
    pure . Right $ withPragmas `gopt_set` GHC.Opt_KeepRawTokenStream
