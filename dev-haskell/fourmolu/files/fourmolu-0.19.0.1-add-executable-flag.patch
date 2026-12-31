@@ -1,0 +1,26 @@
+From: hololeap <hololeap@users.noreply.github.com>
+Add an executable flag
+
+--- a/fourmolu.cabal
++++ b/fourmolu.cabal
+@@ -42,6 +42,11 @@
+   default: False
+   manual: True
+ 
++flag executable
++  description: Install the fourmolu executable
++  default: False
++  manual: True
++
+ library
+   exposed-modules:
+     Ormolu
+@@ -147,6 +152,8 @@
+       -Wall
+ 
+ executable fourmolu
++  if !flag(executable)
++    buildable: False
+   main-is: Main.hs
+   hs-source-dirs: app
+   other-modules: Paths_fourmolu

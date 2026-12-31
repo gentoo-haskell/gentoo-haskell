@@ -1,0 +1,30 @@
+From: https://github.com/fourmolu/fourmolu/commit/9217bc926ab80d20b815f0486be2184db07df4fc
+From: sternenseemann <sternenseemann@systemli.org>
+Date: Tue, 10 Mar 2026 21:13:22 +0100
+Subject: [PATCH] tests: make sure getFourmoluExe always returns an absolute
+ path (#518)
+
+Unfortunately, it is not guaranteed that Cabal gives us an absolute
+path to fourmolu (https://github.com/haskell/cabal/issues/11598).
+Since we change directory a lot, the test suite breaks without one.
+--- a/tests/Ormolu/Integration/Utils.hs
++++ b/tests/Ormolu/Integration/Utils.hs
+@@ -10,15 +10,16 @@ module Ormolu.Integration.Utils
+ where
+ 
+ import Control.Monad (when)
+-import System.Directory (findExecutable)
++import System.Directory (findExecutable, makeAbsolute)
+ import System.Environment (getEnvironment)
+ import System.Exit (ExitCode (..))
+ import System.Process (CreateProcess (..), readCreateProcessWithExitCode)
+ import System.Process qualified as Process
+ 
+ -- | Find a `fourmolu` executable on PATH.
++-- Needs to be absolute to work around https://github.com/haskell/cabal/issues/11598
+ getFourmoluExe :: IO FilePath
+-getFourmoluExe = findExecutable "fourmolu" >>= maybe (fail "Could not find fourmolu executable") return
++getFourmoluExe = findExecutable "fourmolu" >>= maybe (fail "Could not find fourmolu executable") makeAbsolute
+ 
+ -- | Like 'System.Process.readProcess', except without specifying stdin and
+ -- with better failure messages.
