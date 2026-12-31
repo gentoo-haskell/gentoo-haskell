@@ -59,3 +59,4 @@ app-portage/hackport
 <dev-haskell/cabal-gild-1.9
 <dev-haskell/wuss-2.0.2.8
 <dev-haskell/ormolu-0.10
+<dev-haskell/fourmolu-0.22
