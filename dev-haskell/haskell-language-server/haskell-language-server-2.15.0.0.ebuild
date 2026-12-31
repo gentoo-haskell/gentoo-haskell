@@ -16,10 +16,12 @@ HOMEPAGE="https://github.com/haskell/haskell-language-server#readme"
 LICENSE="Apache-2.0"
 SLOT="0/${PV}"
 KEYWORDS="~amd64"
+CABAL_CHDEPS=(
+	'fourmolu        ^>= 0.14 || ^>= 0.15 || ^>= 0.16 || ^>=0.17 || ^>=0.18 || ^>=0.19 || ^>=0.20' 'fourmolu >= 0.14'
+	'ormolu          ^>=0.5.3 || ^>= 0.6 || ^>= 0.7 || ^>=0.8' 'ormolu >=0.5.3'
+)
 
 # Disabled:
-# - hls_plugins_fourmolu: Requires masked package fourmolu
-# - hls_plugins_ormolu: Requires masked package ormolu
 # - hls_plugins_stan: Depends on ghc >8.8.1 <=9.2.3 || >=9.4.0 <9.10.0
 # - hls_plugins_case-split: Depends on ghc >=9.14
 IUSE="
@@ -39,10 +41,12 @@ IUSE="
 	+hls_plugins_explicit-fields
 	+hls_plugins_explicit-fixity
 	+hls_plugins_export
+	hls_plugins_fourmolu
 	+hls_plugins_gadt
 	hls_plugins_hlint
 	+hls_plugins_import-lens
 	+hls_plugins_notes
+	hls_plugins_ormolu
 	+hls_plugins_overloaded-record-dot
 	+hls_plugins_pragmas
 	+hls_plugins_qualify-imported-names
@@ -72,8 +76,6 @@ CABAL_TEST_REQUIRED_BINS=(
 )
 
 # Disabled:
-# hls_plugins_fourmolu? ( )
-# hls_plugins_ormolu? ( )
 # hls_plugins_stan? ( )
 # hls_plugins_case-split? (
 # 	>=dev-haskell/ghc-exactprint-1.14.1.0
@@ -197,6 +199,12 @@ RDEPEND="
 		dev-haskell/lens:=[profile?]
 		dev-haskell/text-rope:=[profile?]
 	)
+	hls_plugins_fourmolu? (
+		>=dev-haskell/fourmolu-0.14:=[profile?] <dev-haskell/fourmolu-0.22
+		dev-haskell/lens:=[profile?]
+		>=dev-haskell/process-extras-0.7.1:=[profile?]
+		dev-haskell/yaml:=[profile?]
+	)
 	hls_plugins_gadt? (
 		dev-haskell/aeson:=[profile?]
 		dev-haskell/ghc-exactprint:=[profile?]
@@ -226,6 +234,11 @@ RDEPEND="
 		>=dev-haskell/regex-tdfa-1.3.1:=[profile?]
 		dev-haskell/text-rope:=[profile?]
 		dev-haskell/unordered-containers:=[profile?]
+	)
+	hls_plugins_ormolu? (
+		dev-haskell/extra:=[profile?]
+		>=dev-haskell/ormolu-0.5.3:=[profile?] <dev-haskell/ormolu-0.10
+		>=dev-haskell/process-extras-0.7.1:=[profile?]
 	)
 	hls_plugins_overloaded-record-dot? (
 		dev-haskell/aeson:=[profile?]
@@ -316,10 +329,12 @@ src_configure() {
 		$(cabal_flag hls_plugins_explicit-fields explicitFields)
 		$(cabal_flag hls_plugins_explicit-fixity explicitFixity)
 		$(cabal_flag hls_plugins_export export)
+		$(cabal_flag hls_plugins_fourmolu fourmolu)
 		$(cabal_flag hls_plugins_gadt gadt)
 		$(cabal_flag hls_plugins_hlint hlint)
 		$(cabal_flag hls_plugins_import-lens importLens)
 		$(cabal_flag hls_plugins_notes notes)
+		$(cabal_flag hls_plugins_ormolu ormolu)
 		$(cabal_flag hls_plugins_overloaded-record-dot overloadedRecordDot)
 		$(cabal_flag hls_plugins_pragmas pragmas)
 		$(cabal_flag hls_plugins_qualify-imported-names qualifyImportedNames)
@@ -337,8 +352,6 @@ src_configure() {
 
 		# Disabled plugins
 		--flag=-caseSplit
-		--flag=-fourmolu
-		--flag=-ormolu
 		--flag=-stan
 
 		# Unwanted misc flags
