@@ -243,6 +243,7 @@ dev-haskell/country-codes
 >=dev-haskell/process-1.6.26
 >=dev-haskell/wuss-2.0.2.7
 >=dev-haskell/ormolu-0.7.5.0
+>=dev-haskell/fourmolu-0.16.0.0
 
 # hololeap <hololeap@protonmail.com> (2023-10-15)
 # This package currently depends on an outdated version of
@@ -259,7 +260,6 @@ dev-haskell/ghcide-test-utils
 # Since some other HLS plugins require >=ghc-lib-parser-9.6 we will
 # mask ormolu and fourmolu, plus their respective HLS plugins, until
 # >=text-2 is keyworded and the situation improves.
-dev-haskell/fourmolu
 dev-haskell/hls-ormolu-plugin
 dev-haskell/hls-fourmolu-plugin
 

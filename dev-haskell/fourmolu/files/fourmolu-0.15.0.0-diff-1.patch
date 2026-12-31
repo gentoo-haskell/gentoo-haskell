@@ -1,0 +1,24 @@
+Support Diff 1.0 in the tests
+
+--- a/tests/Ormolu/Config/PrinterOptsSpec.hs
++++ b/tests/Ormolu/Config/PrinterOptsSpec.hs
+@@ -12,7 +12,7 @@
+ 
+ import Control.Exception (catch)
+ import Control.Monad (forM_, when)
+-import Data.Algorithm.DiffContext (getContextDiff, prettyContextDiff)
++import Data.Algorithm.DiffContext (getContextDiff, prettyContextDiff, unnumber)
+ import Data.Char (isSpace)
+ import Data.Maybe (isJust)
+ import Data.Text (Text)
+@@ -332,8 +332,8 @@
+ getDiff :: (String, Text) -> (String, Text) -> Text
+ getDiff (s1Name, s1) (s2Name, s2) =
+   T.pack . Doc.render $
+-    prettyContextDiff (Doc.text s1Name) (Doc.text s2Name) (Doc.text . T.unpack) $
+-      getContextDiff 2 (T.lines s1) (T.lines s2)
++    prettyContextDiff (Doc.text s1Name) (Doc.text s2Name) (Doc.text . T.unpack . unnumber) $
++      getContextDiff (Just 2) (T.lines s1) (T.lines s2)
+ 
+ renderOrmoluException :: OrmoluException -> IO String
+ renderOrmoluException e =
