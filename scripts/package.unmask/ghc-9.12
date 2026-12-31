@@ -58,3 +58,4 @@ app-portage/hackport
 <games-arcade/pixelpusher-0.97
 <dev-haskell/cabal-gild-1.9
 <dev-haskell/wuss-2.0.2.8
+<dev-haskell/ormolu-0.8.1

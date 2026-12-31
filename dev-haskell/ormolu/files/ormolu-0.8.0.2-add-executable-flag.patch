@@ -1,0 +1,26 @@
+From: hololeap <hololeap@protonmail.com>
+Add an executable flag
+
+--- a/ormolu.cabal
++++ b/ormolu.cabal
+@@ -37,6 +37,11 @@
+   default: False
+   manual: True
+ 
++flag executable
++  description: Install the ormolu executable
++  default: False
++  manual: True
++
+ library
+   exposed-modules:
+     Ormolu
+@@ -128,6 +133,8 @@
+       -Wall
+ 
+ executable ormolu
++  if !flag(executable)
++    buildable: False
+   main-is: Main.hs
+   hs-source-dirs: app
+   other-modules: Paths_ormolu
