@@ -12,6 +12,6 @@ it due to missing WASM TH support.</flag>
 	</use>
 	<upstream>
 		<remote-id type="hackage">ormolu</remote-id>
-		<remote-id type="github">tweag/ormolu</remote-id>
+		<remote-id type="github">mrkkrp/ormolu</remote-id>
 	</upstream>
 </pkgmetadata>
