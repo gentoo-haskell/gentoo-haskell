@@ -25,11 +25,6 @@
 # Removal on 2027-01-01.
 dev-haskell/record-dot-preprocessor
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-11-30)
-# Deprecated
-# Removal on 2026-12-30.
-dev-haskell/witherable-class
-
 # Sergey Alirzaev <l29ah@riseup.net> (2026-12-01)
 # These package versions depend on a minimum GHC of 9.14, which is still
 # considered experimental.
