@@ -155,12 +155,6 @@ net-irc/glirc
 # 2.15 to ease burden on Portage resolver.
 >=dev-haskell/quickcheck-2.15
 
-# Jack Todaro <solpeth@posteo.org> (2025-02-01)
-# Unmaintained upstream. Depends on older version of shakespeare.
-# No reverse dependencies.
-# Removal on 2025-03-03.
-dev-haskell/country-codes
-
 # Mark Wright <gienah@gentoo.org> (2025-01-29)
 #
 # These package versions depend on a minimum GHC of 9.12, which is still
