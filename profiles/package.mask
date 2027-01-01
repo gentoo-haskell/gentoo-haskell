@@ -20,11 +20,6 @@
 >=dev-haskell/cabal-3.18
 >=dev-haskell/hooks-exe-3.18
 
-# GuillaumedeVolpiano <xavier@wheredoibegin.fr> (2026-12-02)
-# Superseded by OverloadedRecordDot / OverlodedRecordUpdate
-# Removal on 2027-01-01.
-dev-haskell/record-dot-preprocessor
-
 # Sergey Alirzaev <l29ah@riseup.net> (2026-12-01)
 # These package versions depend on a minimum GHC of 9.14, which is still
 # considered experimental.
